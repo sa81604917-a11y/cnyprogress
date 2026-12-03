@@ -40,13 +40,206 @@
       <p><strong>Film money, about $700,000 left.</strong> The county's PRIMED film incentive has about $700,000 unclaimed from a $6 million fund, and the money must be spent by December 31, 2026 or it goes back. See <a href="#nonprofits">Nonprofits, arts, and film</a> below.</p>
       <p><strong>Farm grants are running out.</strong> The county's agriculture grant fund is being spent down by the end of 2026, with money deliberately held back for late applicants. See <a href="#farmers">Farmers</a> below.</p>
       <p><strong>Festival money opens soon.</strong> The 2027 Small Festival Fund round is expected to open in January or February 2027. See <a href="#nonprofits">Nonprofits, arts, and film</a> below.</p>
+      <p><strong>Heating help is open now.</strong> HEAP runs through April 16, 2027, and funds can run out. See <a href="#energy">Help with heating and energy bills</a> below.</p>
     </div>
 
     <div class="callout">
       <h2>Start here</h2>
-      <p><a class="btn" href="#homeowners">I own a home &rarr;</a> <a class="btn" href="#business">I run a small business &rarr;</a> <a class="btn" href="#nonprofits">I run a nonprofit or festival &rarr;</a> <a class="btn" href="#farmers">I farm &rarr;</a> <a class="btn" href="#workers">I need job training &rarr;</a></p>
+      <p><a class="btn" href="#homeowners">I own a home &rarr;</a> <a class="btn" href="#business">I run a small business &rarr;</a> <a class="btn" href="#nonprofits">I run a nonprofit or festival &rarr;</a> <a class="btn" href="#farmers">I farm &rarr;</a> <a class="btn" href="#workers">I need job training &rarr;</a> <a class="btn" href="#city">I live in the City of Syracuse &rarr;</a> <a class="btn" href="#energy">I need help with heating bills &rarr;</a></p>
       <p><strong>Read this first: city or not?</strong> Some programs exclude the City of Syracuse. SHAPE-UP home repairs and the Opportunity Fund business loans are for the county outside the city. Others are city only. The Green Improvement Fund covers property in three Syracuse sewersheds. Each listing below says which it is.</p>
+      <p><strong>Not sure where to start?</strong> Try the <a href="#quiz">three-question finder</a> below. It matches you to programs, and nothing you tap leaves your browser.</p>
     </div>
+
+    <div class="callout" id="quiz">
+      <h2>Find grants that fit you</h2>
+      <p>Answer three quick questions. Nothing you tap leaves your browser. No name, no email, nothing saved.</p>
+      <div id="quiz-body"></div>
+      <noscript><p>Turn on JavaScript to use the finder, or browse the list below.</p></noscript>
+    </div>
+
+    <script>
+    (function () {
+      var body = document.getElementById("quiz-body");
+      if (!body) return;
+      var P = {
+        lead: {n: "Lead Hazard Reduction Grants", a: "Varies by hazards found", s: "Open", note: "County program. First come, first served."},
+        shapeup: {n: "SHAPE-UP home repairs", a: "Up to $15,000", s: "Open", note: "County outside the city only. Forgiven after 5 years."},
+        ramp: {n: "RAMP accessibility", a: "Up to $15,000", s: "Open", note: "Homeowners or tenants."},
+        ocni: {n: "Neighborhood Initiative home repair", a: "Up to $25,000", s: "Open", note: "Exterior work only. Bayberry has no income limits."},
+        sonyma: {n: "SONYMA down payment help", a: "Up to $30,000", s: "Open", note: "Through a participating lender."},
+        dream: {n: "Homebuyer Dream Program", a: "Up to $30,000", s: "Open", note: "Through a member bank like Solvay Bank."},
+        solvay: {n: "Solvay Bank homebuyer help", a: "Up to $10,000", s: "Open", note: "Cannot combine with other assistance."},
+        firsthome: {n: "First-time homeownership", a: "A renovated home at a subsidized price", s: "Call to join the list", note: "No homes listed right now."},
+        mainstreet: {n: "County Main Street grants", a: "Up to $500,000 per municipality", s: "Between rounds", note: "Apply through your town or village."},
+        ocof: {n: "Opportunity Fund loans", a: "Up to $100,000", s: "Open", note: "County outside the city only."},
+        commrehab: {n: "Commercial Rehabilitation", a: "Up to $15,000", s: "Open", note: "50/50 match."},
+        ocida: {n: "OCIDA tax benefits", a: "Varies, can be large", s: "Open", note: "Tax relief, not cash."},
+        growth: {n: "Growth + Equity Fund", a: "Varies", s: "Open", note: "BIPOC, women, and veteran founders."},
+        ochip: {n: "O-CHIP housing", a: "Varies", s: "Open", note: "Needs a municipal support letter."},
+        ag: {n: "Agriculture grants", a: "Up to $15,000", s: "Open, fund running out", note: "Apply before the money runs out."},
+        cnyworks: {n: "CNY Works training", a: "Up to about $7,500", s: "Open", note: "Plus help with child care, transport, and gear."},
+        festival: {n: "Small Festival Fund", a: "Up to $7,500", s: "Opens Jan-Feb 2027", note: "Nonprofit arts festivals."},
+        microgrant: {n: "MicroGrant", a: "Up to $1,000", s: "Opens spring 2027", note: "Small nonprofits and grassroots groups."},
+        homereno: {n: "Homeowner Renovation Program", a: "Up to $90,000", s: "Open", note: "City only, two neighborhoods right now."},
+        blockchallenge: {n: "Neighborhood Block Challenge", a: "Up to $2,500", s: "Call to verify", note: "Teams of three neighboring homeowners."},
+        citylead: {n: "Syracuse Lead Grant", a: "Varies by hazards found", s: "Closed for 2026", note: "Use the county lead program instead."},
+        sedco: {n: "SEDCO city business loans", a: "$15,000 to $125,000", s: "Open", note: "City businesses only."},
+        hospitality: {n: "Hospitality and Tourism grants", a: "$250,000 a year", s: "Open", note: "Capital improvements only. Reimbursable."},
+        heap: {n: "HEAP heating help", a: "Up to $990", s: "Open through Apr 16, 2027", note: "Plus up to $8,000 for a furnace replacement."},
+        empower: {n: "EmPower+ energy upgrades", a: "Up to $12,000", s: "Open", note: "Free upgrades. No lien, no payback."},
+        weatherization: {n: "Weatherization (PEACE Inc.)", a: "Free", s: "Open", note: "HEAP recipients qualify automatically."},
+        eap: {n: "National Grid bill credits", a: "Up to about $79/month", s: "Open", note: "Automatic when you get HEAP."},
+        cnycf: {n: "Community Foundation Community Grants", a: "Up to $150,000", s: "Opens Dec 21, 2026", note: "Pre-application meeting required."},
+        blackequity: {n: "Black Equity and Excellence Fund", a: "Up to $10,000", s: "Call to verify", note: "Black-led organizations."}
+      };
+      var STEPS = {
+        start: {q: "What best describes you?", options: [
+          {t: "I own a home", next: "homeLoc", set: {persona: "home"}},
+          {t: "I rent", next: "rentLoc", set: {persona: "rent"}},
+          {t: "I run a small business", next: "bizLoc", set: {persona: "biz"}},
+          {t: "I build housing", next: "devResult", set: {persona: "dev"}},
+          {t: "I run a nonprofit or put on a festival", next: "npNeed", set: {persona: "np"}},
+          {t: "I farm", next: "farmResult", set: {persona: "farm"}},
+          {t: "I need job training", next: "workResult", set: {persona: "work"}}
+        ]},
+        homeLoc: {q: "Where is your home?", options: [
+          {t: "City of Syracuse", next: "homeNeed", set: {loc: "city"}},
+          {t: "Outside the city, in Onondaga County", next: "homeNeed", set: {loc: "county"}},
+          {t: "Not sure", next: "homeNeed", set: {loc: "unsure"}}
+        ]},
+        homeNeed: {q: "What do you need most?", options: [
+          {t: "Home repairs", next: "result", set: {need: "repairs"}},
+          {t: "Help buying my first home", next: "result", set: {need: "firsthome"}},
+          {t: "Lower heating and energy bills", next: "result", set: {need: "energy"}},
+          {t: "Help with lead paint", next: "result", set: {need: "lead"}}
+        ]},
+        rentLoc: {q: "Where do you rent?", options: [
+          {t: "City of Syracuse", next: "rentNeed", set: {loc: "city"}},
+          {t: "Outside the city, in Onondaga County", next: "rentNeed", set: {loc: "county"}},
+          {t: "Not sure", next: "rentNeed", set: {loc: "unsure"}}
+        ]},
+        rentNeed: {q: "What do you need most?", options: [
+          {t: "Lower heating and energy bills", next: "result", set: {need: "energy"}},
+          {t: "Help with lead paint", next: "result", set: {need: "lead"}},
+          {t: "Help buying my first home", next: "result", set: {need: "firsthome"}}
+        ]},
+        bizLoc: {q: "Where is the business?", options: [
+          {t: "City of Syracuse", next: "bizNeed", set: {loc: "city"}},
+          {t: "Outside the city, in Onondaga County", next: "bizNeed", set: {loc: "county"}},
+          {t: "Not sure", next: "bizNeed", set: {loc: "unsure"}}
+        ]},
+        bizNeed: {q: "What do you need most?", options: [
+          {t: "Fix up a storefront or building", next: "result", set: {need: "storefront"}},
+          {t: "A loan to grow", next: "result", set: {need: "loan"}},
+          {t: "Help for a restaurant, venue, or hospitality business", next: "result", set: {need: "hospitality"}}
+        ]},
+        npNeed: {q: "What do you need?", options: [
+          {t: "Put on a festival", next: "result", set: {need: "festival"}},
+          {t: "Fund my programs", next: "result", set: {need: "programs"}}
+        ]}
+      };
+      var state = {};
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function choiceButton(label, onClick) {
+        var b = el("button", "btn", label);
+        b.type = "button";
+        b.style.margin = "0 0.5em 0.5em 0";
+        b.onclick = onClick;
+        return b;
+      }
+      function showStep(id) {
+        var step = STEPS[id];
+        body.innerHTML = "";
+        body.appendChild(el("p", null, step.q));
+        step.options.forEach(function (opt) {
+          body.appendChild(choiceButton(opt.t, function () {
+            if (opt.set) { for (var k in opt.set) state[k] = opt.set[k]; }
+            go(opt.next);
+          }));
+        });
+        if (id !== "start") {
+          body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+        }
+      }
+      function resultsFor(st) {
+        var loc = st.loc || "unsure";
+        if (st.persona === "home") {
+          if (st.need === "repairs") {
+            if (loc === "city") return ["homereno", "lead", "blockchallenge", "ocni"];
+            if (loc === "county") return ["shapeup", "ramp", "ocni", "lead"];
+            return ["lead", "ocni", "shapeup", "homereno"];
+          }
+          if (st.need === "firsthome") return ["sonyma", "dream", "solvay", "firsthome"];
+          if (st.need === "energy") return ["heap", "empower", "weatherization", "eap"];
+          if (st.need === "lead") {
+            if (loc === "city") return ["lead", "citylead"];
+            if (loc === "county") return ["lead"];
+            return ["lead", "citylead"];
+          }
+        }
+        if (st.persona === "rent") {
+          if (st.need === "energy") return ["heap", "empower", "weatherization", "eap"];
+          if (st.need === "firsthome") return ["sonyma", "dream", "solvay", "firsthome"];
+          if (st.need === "lead") {
+            if (loc === "city") return ["lead", "citylead"];
+            if (loc === "county") return ["lead"];
+            return ["lead", "citylead"];
+          }
+        }
+        if (st.persona === "biz") {
+          if (st.need === "storefront") {
+            if (loc === "city") return ["mainstreet", "commrehab", "sedco"];
+            if (loc === "county") return ["mainstreet", "commrehab"];
+            return ["mainstreet", "commrehab", "sedco"];
+          }
+          if (st.need === "loan") {
+            if (loc === "city") return ["sedco", "growth"];
+            if (loc === "county") return ["ocof", "ocida", "growth"];
+            return ["ocof", "sedco", "ocida"];
+          }
+          if (st.need === "hospitality") return ["hospitality", "mainstreet"];
+        }
+        if (st.persona === "np") {
+          if (st.need === "festival") return ["festival", "microgrant"];
+          return ["cnycf", "blackequity", "microgrant"];
+        }
+        return [];
+      }
+      function showResults(keys) {
+        body.innerHTML = "";
+        body.appendChild(el("p", null, "Your matches:"));
+        var ul = el("ul", null, null);
+        keys.forEach(function (key) {
+          var p = P[key];
+          var li = el("li", null, null);
+          var a = el("a", null, p.n);
+          a.href = "#" + key;
+          li.appendChild(a);
+          li.appendChild(document.createTextNode(": " + p.a + ". " + p.s + ". " + p.note));
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+        if (state.loc === "unsure") {
+          body.appendChild(el("p", null, "Some of these depend on whether you are inside the city line. Check your address against the program rules, or call and ask."));
+        }
+        body.appendChild(el("p", null, "Confirm by phone before you apply. If you do not know where you fit, dial 211."));
+        body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+      }
+      function go(id) {
+        if (id === "result") { showResults(resultsFor(state)); return; }
+        if (id === "devResult") { showResults(["ochip", "ocida"]); return; }
+        if (id === "farmResult") { showResults(["ag"]); return; }
+        if (id === "workResult") { showResults(["cnyworks"]); return; }
+        showStep(id);
+      }
+      go("start");
+    })();
+    </script>
 
     <h2>At a glance</h2>
 
@@ -58,22 +251,35 @@
         <tbody>
           <tr><td>County Main Street grants</td><td>Up to $500,000 per municipality</td><td>Business districts, through your town or village</td><td>Between rounds</td></tr>
           <tr><td>Green Improvement Fund</td><td>Up to $200,000</td><td>Commercial, business, and nonprofit property in three Syracuse sewersheds</td><td>Call to verify</td></tr>
+          <tr><td>Community Foundation Community Grants</td><td>Up to $150,000</td><td>Nonprofits serving Onondaga, Madison, or Cortland counties</td><td>Opens Dec 21, 2026</td></tr>
+          <tr><td>SEDCO city business loans</td><td>Up to $125,000</td><td>Commercial businesses in the City of Syracuse</td><td>Open</td></tr>
           <tr><td>Opportunity Fund loans</td><td>Up to $100,000</td><td>Small businesses outside the City of Syracuse</td><td>Open</td></tr>
+          <tr><td>Homeowner Renovation Program</td><td>Up to $90,000</td><td>City homeowners and landlords, two neighborhoods</td><td>Open</td></tr>
           <tr><td>PRIMED film incentive</td><td>About $700,000 left in the fund</td><td>Film productions shooting in the county</td><td>Closes Dec 31, 2026</td></tr>
           <tr><td>SONYMA down payment help</td><td>Up to $30,000</td><td>First-time homebuyers</td><td>Open, limited funds</td></tr>
           <tr><td>Homebuyer Dream Program</td><td>Up to $30,000</td><td>First-time homebuyers, income limits</td><td>Open, verify with bank</td></tr>
           <tr><td>Neighborhood Initiative home repair</td><td>Up to $25,000</td><td>Homeowners in named neighborhoods</td><td>Open</td></tr>
           <tr><td>Lead Hazard Reduction grants</td><td>Varies by hazards found</td><td>Pre-1978 homes with a child under 6</td><td>Open</td></tr>
+          <tr><td>Syracuse Lead Grant</td><td>Varies by hazards found</td><td>City residents with a child under 6</td><td>Closed for 2026, use county program</td></tr>
           <tr><td>SHAPE-UP home repairs</td><td>Up to $15,000</td><td>Homeowners 62+ or disabled, outside the city</td><td>Open</td></tr>
           <tr><td>RAMP accessibility</td><td>Up to $15,000</td><td>Homeowners or tenants with a disability</td><td>Open</td></tr>
           <tr><td>Commercial Rehabilitation</td><td>Up to $15,000</td><td>Commercial buildings in target districts</td><td>Open</td></tr>
           <tr><td>Agriculture grants</td><td>Up to $15,000</td><td>Commercial farms</td><td>Open, fund running out</td></tr>
+          <tr><td>EmPower+ energy upgrades</td><td>Up to $12,000</td><td>Income-eligible owners and renters</td><td>Open</td></tr>
           <tr><td>Solvay homebuyer help</td><td>Up to $10,000</td><td>First-time buyers, income limits</td><td>Open</td></tr>
+          <tr><td>Black Equity and Excellence Fund</td><td>Up to $10,000</td><td>Black-led nonprofits and grassroots groups</td><td>Call to verify</td></tr>
+          <tr><td>HEAP heating help</td><td>Up to $990, plus up to $8,000 furnace replacement</td><td>Renters and homeowners, income limits</td><td>Open through Apr 16, 2027</td></tr>
           <tr><td>CNY Works training</td><td>Up to about $7,500</td><td>County residents needing training</td><td>Open</td></tr>
           <tr><td>Small Festival Fund</td><td>Up to $7,500</td><td>Nonprofit arts festivals</td><td>Opens Jan-Feb 2027</td></tr>
+          <tr><td>Hospitality and Tourism grants</td><td>Varies, $250,000 a year</td><td>Restaurants, venues, arts and culture</td><td>Open, rolling</td></tr>
           <tr><td>OCIDA tax benefits</td><td>Varies, can be large</td><td>Businesses building or expanding</td><td>Open</td></tr>
           <tr><td>O-CHIP housing</td><td>Varies</td><td>Housing developers filling a gap</td><td>Open</td></tr>
           <tr><td>Growth + Equity Fund</td><td>Varies</td><td>Startups led by BIPOC, women, and veteran founders</td><td>Open</td></tr>
+          <tr><td>Weatherization (PEACE Inc.)</td><td>Free</td><td>Income-eligible renters and homeowners</td><td>Open</td></tr>
+          <tr><td>National Grid bill credits</td><td>Up to about $79/month</td><td>HEAP recipients</td><td>Open, automatic with HEAP</td></tr>
+          <tr><td>NYS Lead Prevention (landlords)</td><td>Varies</td><td>Multi-family rentals in five Syracuse ZIP codes</td><td>Open through Jan 8, 2027</td></tr>
+          <tr><td>LeadSafeCNY windows and doors</td><td>No-cost replacement</td><td>City landlords with low-income tenants</td><td>Open</td></tr>
+          <tr><td>Neighborhood Block Challenge</td><td>Up to $2,500</td><td>Teams of city homeowners, two neighborhoods</td><td>Call to verify</td></tr>
           <tr><td>MicroGrant</td><td>Up to $1,000</td><td>Small nonprofits and grassroots groups</td><td>Opens spring 2027</td></tr>
           <tr><td>First-time homeownership</td><td>A renovated home at a subsidized price</td><td>First-time buyers</td><td>Call to join the list</td></tr>
         </tbody>
@@ -82,79 +288,126 @@
 
     <h2 id="homeowners">For homeowners</h2>
 
-    <h3>Lead Hazard Reduction Grants</h3>
+    <h3 id="lead">Lead Hazard Reduction Grants</h3>
     <p><strong>Amount:</strong> varies by the hazards found. Covers window and door replacement, siding, porch work, and other health and safety hazards. <strong>Who:</strong> a pre-1978 home of one to four families, owner or tenant occupied, in Onondaga County, with lead hazards. A child under 6 must live there or spend significant time there. Household income at or below 80 percent of area median (for a family of four, $85,450). First come, first served. Taxes and mortgage must be current, and homeowners insurance is required. <strong>Status:</strong> open. The county notes this program is marketed mostly by word of mouth, so many eligible households never hear of it. <strong>Apply:</strong> <a href="https://onondaga.gov/cd/wp-content/uploads/sites/246/2026/08/LeadHazardGrantApp-5-2026.pdf" rel="noopener" target="_blank">application (PDF)</a>. Questions: Onondaga County Community Development, 315-435-3558.</p>
 
-    <h3>SHAPE-UP (Safe Housing Assistance for the Elderly)</h3>
+    <h3 id="shapeup">SHAPE-UP (Safe Housing Assistance for the Elderly)</h3>
     <p><strong>Amount:</strong> up to $15,000 for repairs such as roof, plumbing, heating, electrical, structure, and safety or energy items. Extra lead funds are available if a child under 6 is in the home. <strong>Who:</strong> a homeowner 62 or older or disabled, who has owned and lived in the home at least one year. Property must be in Onondaga County <strong>outside the City of Syracuse</strong>. Taxes current, home insured, income within limits (for a family of four, $85,450). <strong>Catch:</strong> this is a five year deferred loan with a lien. If you sell or move within five years, you repay it in full. It is forgiven after five years of continued occupancy. <strong>Status:</strong> open, rolling. <strong>Apply:</strong> <a href="https://onondaga.gov/cd/shapeup/" rel="noopener" target="_blank">onondaga.gov/cd/shapeup</a> or call 315-435-3558.</p>
 
-    <h3>RAMP Program (accessibility)</h3>
+    <h3 id="ramp">RAMP Program (accessibility)</h3>
     <p><strong>Amount:</strong> up to $15,000 for exterior ramps and bathroom or kitchen modifications for a disabled person. <strong>Who:</strong> homeowners <strong>or tenants</strong> in Onondaga County. Funded through the state Access to Home grant. <strong>Status:</strong> open, rolling. <strong>Apply:</strong> call Onondaga County Community Development, 315-435-3558. Program details are listed at <a href="https://onondaga.gov/cd/" rel="noopener" target="_blank">onondaga.gov/cd</a>.</p>
 
-    <h3>Neighborhood Initiative (OCNI) 1% Home Repair Loans, including the new Bayberry fund</h3>
+    <h3 id="ocni">Neighborhood Initiative (OCNI) 1% Home Repair Loans, including the new Bayberry fund</h3>
     <p><strong>Amount:</strong> up to $25,000 per homeowner, for exterior work only (roof, siding, windows, doors, porch, sidewalk, driveway, fence). In <strong>Bayberry (Liverpool)</strong>, a new $2 million revolving fund announced in August 2026 works as 70 percent loan at 1 percent (up to seven years) plus a 30 percent grant, and the grant is forgiven when the loan is repaid. Borrow $25,000 and repay $17,500. Bayberry has <strong>no income limits</strong>; you must qualify for financing. In Cicero, North Syracuse, Mattydale, East Syracuse, Strathmore, Elmwood, and North and South Valley, the standard OCNI loan is 1 percent up to $25,000 over seven years. In Solvay and the Town of Geddes, up to $25,000 at 1 percent over ten years. Three earlier OCNI rounds funded $7.6 million for 694 homes. <strong>Status:</strong> open. The Bayberry fund is brand new, so apply early. <strong>Apply:</strong> <a href="https://www.homehq.org/homeowner-loans-grants#bayberry" rel="noopener" target="_blank">homehq.org</a>. Home HeadQuarters, 625 Erie Blvd. W., Suite 100, Syracuse, 315-474-1939.</p>
 
-    <h3>SONYMA Down Payment Assistance (state program, for county buyers)</h3>
+    <h3 id="sonyma">SONYMA Down Payment Assistance (state program, for county buyers)</h3>
     <p><strong>Amount:</strong> DPAL Plus up to $30,000 for incomes at or below 60 percent of area median, home price up to $500,000, limited funds, so ask your lender if money remains. Standard DPAL up to $15,000 (the greater of $3,000 or 3 percent of the price), zero percent interest, no monthly payments, forgiven after ten years. Maximum price $566,350 for a one family home. <strong>Who:</strong> first-time buyers (veterans and Target Area buyers excepted). A homebuyer education course is required. <strong>Status:</strong> open. <strong>Apply:</strong> through a participating SONYMA lender. Info at <a href="https://hcr.ny.gov/sonyma" rel="noopener" target="_blank">hcr.ny.gov/sonyma</a> or call 1-800-382-4663.</p>
 
-    <h3>Homebuyer Dream Program (Federal Home Loan Bank, through local banks)</h3>
+    <h3 id="dream">Homebuyer Dream Program (Federal Home Loan Bank, through local banks)</h3>
     <p><strong>Amount:</strong> grants up to $30,000 for first-time buyers at or below 80 percent of area median. A Plus version covers somewhat higher incomes. <strong>Who:</strong> first-time buyer, income limits by household size, homebuyer education course before contract, mortgage through a participating member bank. <strong>Status:</strong> open. Verify current availability with the bank. <strong>Apply:</strong> Solvay Bank homeownership programs, <a href="https://www.solvaybank.com/personal/homeownership-programs/ochp.html" rel="noopener" target="_blank">solvaybank.com</a>.</p>
 
-    <h3>Solvay Bank Homebuyer's Assistance Program</h3>
+    <h3 id="solvay">Solvay Bank Homebuyer's Assistance Program</h3>
     <p><strong>Amount:</strong> up to $7,500, or up to $10,000 if at least one borrower is a full-time Onondaga County public employee. An unsecured grant toward closing costs, with a five year recapture note. It cannot be combined with other assistance. <strong>Who:</strong> first-time buyer (three year lookback), income at or below 80 percent of area median, property in a low to moderate income census tract, mortgage through Solvay Bank. <strong>Status:</strong> open. <strong>Apply:</strong> <a href="https://www.solvaybank.com/personal/homeownership-programs/ochp.html" rel="noopener" target="_blank">solvaybank.com</a>, info@solvaybank.com, 315-484-2205.</p>
 
-    <h3>First-Time Homeownership Program (renovated homes at a subsidized price)</h3>
+    <h3 id="firsthome">First-Time Homeownership Program (renovated homes at a subsidized price)</h3>
     <p><strong>Amount:</strong> a fully renovated single family home at a subsidized price. The discount is built into the price, not a cash grant. The county has sold more than 480 homes to first-time buyers since the program began. The 2026 action plan budgets $160,000 in state direct assistance for five households. <strong>Who:</strong> first-time buyer, income and household size limits, county determines eligibility, mortgage through partner lender Solvay Bank. <strong>Status:</strong> between rounds. No homes are listed as available right now. Call to get on the list. <strong>Contact:</strong> Onondaga County Community Development, 315-435-3558, <a href="https://onondaga.gov/cd/" rel="noopener" target="_blank">onondaga.gov/cd</a>.</p>
+
+    <h2 id="city">City of Syracuse</h2>
+
+    <p>These programs are for property and businesses inside the City of Syracuse. They are the city counterparts to county programs that exclude the city. If you are unsure whether an address is inside the city line, call the program contact and ask.</p>
+
+    <h3 id="homereno">Homeowner Renovation Program (city, via Syracuse Housing Strategies Corp.)</h3>
+    <p><strong>Amount:</strong> 40 to 60 percent of project costs back, up to $90,000. Tier 1 ($10,000 to $20,000 project): $4,000 to $12,000 back. Tier 2 ($20,000 to $50,000): $8,001 to $30,000. Tier 3 ($50,000 to $100,000): $20,001 to $60,000. Tier 4 ($100,000 to $150,000): $40,001 to $90,000, extremely limited. The base rate is 40 percent for all; 50 percent at 121 to 200 percent of area median income; 60 percent at or below 120 percent. <strong>Who:</strong> owner-occupied and rental properties (rentals need a valid rental certificate). The project must cost at least $10,000 and include at least two exterior components. No standalone roof or mechanical-only jobs. Taxes and water bills current, no outstanding fines or judgments. <strong>Catch:</strong> a conditional grant with no interest or fees, but secured by a promissory note and mortgage during a monitoring period. The funds may count as taxable income. <strong>Split:</strong> city only, and currently limited to two neighborhoods: Tipperary Hill and Far Westside, and Salt Springs. <strong>Status:</strong> open, rolling, first come first served. Typical approval takes 9 to 14 weeks, and you have 9 months to complete the work. <strong>Apply:</strong> start with the interest form at <a href="https://www.syr.gov/Departments/NBD/NBD-Initiatives/SYRneighborhoods/Homeowner-Renovation-Program" rel="noopener" target="_blank">syr.gov</a>, then a home inspection, then the full application. Syracuse Housing Strategies Corp., 315-448-8621, SHSC@syr.gov.</p>
+
+    <h3 id="blockchallenge">Neighborhood Block Challenge Program (city, via SHSC)</h3>
+    <p><strong>Amount:</strong> a 50 percent match, up to $2,500 per participant, for exterior street-visible work: facade, porch, steps, walkway, lighting, landscaping. <strong>Who:</strong> teams of at least three neighboring homeowners, each of whom can see another teammate's front door. Up to three participations in five years. <strong>Split:</strong> city only, same two neighborhoods as above (Tipperary Hill and Far Westside, and Salt Springs). <strong>Status:</strong> call to verify. The program is listed as open, but the first wave nearly ran out in fall 2025 and the board added $50,000. Call SHSC at 315-448-8621 before counting on it. <strong>Apply:</strong> <a href="https://www.syr.gov/Departments/NBD/NBD-Initiatives/SYRneighborhoods" rel="noopener" target="_blank">syr.gov</a>.</p>
+
+    <h3 id="citylead">Syracuse Lead Grant Program (city)</h3>
+    <p><strong>Amount:</strong> varies by hazards found. New windows, doors, siding, and porch work by EPA-certified contractors. <strong>Who:</strong> City of Syracuse tenants, landlords, and owner-occupants. A one to four family home built before 1978, a child under 6 living there or spending significant time there, household income at or below 80 percent of county median. First come, first served. <strong>Status:</strong> closed for 2026. The city page directs people to the county Lead Hazard Reduction Grant above, which is open. The city requested $4.1 million in federal Healthy Homes funds in June 2026, so a new round may open. <strong>Contact:</strong> 315-448-8710, lead@syr.gov.</p>
+
+    <h3 id="sedco">SEDCO General Financing (city business loans)</h3>
+    <p><strong>Amount:</strong> $15,000 to $125,000, 3 to 5 percent interest, terms up to 15 years. Fixed-asset financing: property purchase or rehab, machinery, equipment, furniture and fixtures. <strong>Who:</strong> commercial businesses operating within City of Syracuse limits. Two steps: an inquiry form first, then staff follow up with the right application. <strong>Split:</strong> city only. This is the city counterpart to the county Opportunity Fund, which excludes the city. City businesses go to SEDCO, suburban businesses go to OCOF. <strong>Status:</strong> open. <strong>Apply:</strong> <a href="https://www.syr.gov/Boards-and-Commissions/Municipal-Boards/SEDCO/SEDCO-Financing" rel="noopener" target="_blank">syr.gov</a>. Contact Benjamin Slate, SEDCO@syr.gov, 315-448-4741. <strong>Related:</strong> the Grow Syracuse Fund offers SBA 7A lending up to $2 million for projects above SEDCO's $125,000 cap. A SEDCO ARPA small business round also ran, but the city page no longer lists it, so call 315-448-4741 and ask if anything remains.</p>
+
+    <h3 id="nyslead">NYS Leading in Lead Prevention Program (for landlords)</h3>
+    <p><strong>Amount:</strong> a grant for lead remediation in multi-family rental properties. The per-property cap is not published. <strong>Who:</strong> owners of multi-family rental properties built before 1980 in identified areas of concern. In Syracuse: ZIP codes 13203, 13204, 13205, 13207, and 13208. <strong>Status:</strong> open. Applications accepted through January 8, 2027. <strong>Apply:</strong> <a href="https://hcr.ny.gov/leading-lead-prevention-program" rel="noopener" target="_blank">hcr.ny.gov/leading-lead-prevention-program</a>. Local administrator: Onondaga County Health Department Lead Poisoning Prevention Program, 315-435-3271.</p>
+
+    <h3 id="leadsafe">LeadSafeCNY Windows and Doors (Home HeadQuarters, for landlords)</h3>
+    <p><strong>Amount:</strong> no-cost window and door replacement in low-income rental units, paid by Home HeadQuarters through a deferred loan. The owner keeps ownership for a two-year compliance period, enforced by a lien. <strong>Who:</strong> owners of affordable rental units in the City of Syracuse housing low-income tenants. <strong>Status:</strong> open. <strong>Apply:</strong> Home HeadQuarters, <a href="https://www.homehq.org" rel="noopener" target="_blank">homehq.org</a>, 315-474-1939.</p>
+
+    <p><strong>Note:</strong> the city also receives federal block grants (CDBG, HOME, and Emergency Solutions Grants) each year and awards them to agencies and developers for affordable housing, homelessness prevention, and homebuyer assistance. Residents do not apply to the city directly. They reach the money through the funded organizations. Call 211 or the city Neighborhood and Business Development office at 315-448-8100 to find them.</p>
 
     <h2 id="business">For small businesses</h2>
 
-    <h3>County Main Street Revitalization and Beautification Grants</h3>
+    <h3 id="mainstreet">County Main Street Revitalization and Beautification Grants</h3>
     <p><strong>Amount:</strong> municipalities can apply for up to $500,000. Property owners then get facade grants. Recent examples: $19,315 for Big Dip in North Syracuse, $58,312 for a law office, and $90,000 to $160,000 each for six Manlius Street businesses in East Syracuse. The county pays 75 percent and the owner pays 25 percent. Since 2019: $22.5 million county plus about $16 million owner match, $38.5 million across 357 projects. <strong>Who:</strong> commercial and mixed-use buildings in village, hamlet, and neighborhood business districts. No open code violations, property taxes current, owner provides at least a 25 percent match. <strong>Business owners apply through their town or village</strong>, which bundles applications and submits them to the county. <strong>Status:</strong> between rounds. The 2026 rounds were awarded June through August 2026, including $2 million for 19 North Side projects. No next round date is published. Ask your municipality now so you are on the list when it opens. <strong>Contact:</strong> your town or village clerk or supervisor first. County program run by Onondaga County Community Development, 315-435-3558, CD@ongov.net.</p>
 
-    <h3>Opportunity Fund (OCOF) Small Business Loans</h3>
+    <h3 id="ocof">Opportunity Fund (OCOF) Small Business Loans</h3>
     <p><strong>Amount:</strong> Community Impact Fund up to $100,000 (3 to 5 percent, up to ten years). Small Business Assistance Fund up to $25,000 (3 to 5 percent, five years). Micro-Enterprise Fund up to $5,000 (2 percent, two years, <strong>forgivable up to $5,000</strong> for micro-enterprises meeting the criteria). Application fee $100 or $250, non-refundable. <strong>Who:</strong> businesses physically in Onondaga County <strong>excluding the City of Syracuse</strong>, with 50 or fewer employees, in operation at least one year (501(c)(3) organizations two years in limited cases). Covers capital upgrades, equipment, technology, inventory, and pre-development (maximum 20 percent). <strong>Status:</strong> open. The county promoted it again in October 2026. <strong>Apply:</strong> <a href="https://ongoved.com/wp-content/uploads/2024/08/OCOF-Application-FINAL.pdf" rel="noopener" target="_blank">application (PDF)</a>. Office of Economic Development, economicdevelopment@ongov.net, 315-435-3770, <a href="https://ongoved.com" rel="noopener" target="_blank">ongoved.com</a>.</p>
 
-    <h3>Commercial Rehabilitation Program</h3>
+    <h3 id="commrehab">Commercial Rehabilitation Program</h3>
     <p><strong>Amount:</strong> a 50/50 matching grant, maximum $15,000. Jobs range from $5,000 to $100,000. Exterior, structural, and weatherization work only. <strong>Who:</strong> commercial buildings in target business districts in low to moderate income areas. <strong>Status:</strong> open, rolling. <strong>Apply:</strong> Onondaga County Community Development, 315-435-3558, CD@ongov.net, <a href="https://onondaga.gov/cd/" rel="noopener" target="_blank">onondaga.gov/cd</a>.</p>
 
-    <h3>OCIDA Tax Benefits (PILOT and tax exemptions)</h3>
+    <h3 id="ocida">OCIDA Tax Benefits (PILOT and tax exemptions)</h3>
     <p><strong>Amount:</strong> varies and can be very large, depending on project size. This is tax relief, not a cash grant: payment in lieu of taxes agreements plus sales, mortgage-recording, and property tax exemptions. <strong>Who:</strong> businesses undertaking construction, expansion, or equipment projects in Onondaga County. Applicants must use 100 percent local contractors and labor unless waived. Application fee $1,000 plus a $2,500 legal fee. Applications are due ten business days before a board meeting. <strong>Status:</strong> open, rolling. <strong>Apply:</strong> <a href="https://ongoved.com/wp-content/uploads/2024/05/CES-I-Application.pdf" rel="noopener" target="_blank">application (PDF)</a>. OCIDA, 335 Montgomery St., Floor 2M, Syracuse, NY 13202, 315-435-3770, <a href="https://ongoved.com" rel="noopener" target="_blank">ongoved.com</a>.</p>
     <p><strong>Note:</strong> IDA tax breaks are negotiated deals approved by a board, not grants any resident can apply for and receive by meeting published criteria. That is why this page separates them from the application-based programs above. The county legislature, which approves IDA-related actions, can ask who received what and why.</p>
 
-    <h3>CenterState CEO Growth + Equity Fund</h3>
+    <h3 id="hospitality">Hospitality and Tourism Support Initiative</h3>
+    <p><strong>Amount:</strong> the county fund is $1 million, with a $250,000 annual allocation. Twin Trees received $25,000. <strong>Who:</strong> non-hotel businesses in the hospitality sector: restaurants, banquet facilities, sporting facilities, arts and culture. County-wide, no city or suburb split. <strong>What it pays for:</strong> only capital improvements, according to the live application page. McMahon told reporters Twin Trees could also use it for marketing and technology, but the application still says only capital improvements are eligible. When pressed he said there is flexibility in any program. That gap between what was said and what the application says is the heart of the favoritism question, so the page states it plainly. <strong>How it works:</strong> rolling applications, approval by the County Legislature is required, and it is reimbursable. The business must do the work, sign a contract, and submit receipts before any money is paid. Twin Trees had not received any money as of the November 13 announcement because its application was incomplete. <strong>Funds:</strong> about $40,000 was left in the 2026 allocation before Twin Trees, so little remains for 2026. $250,000 is budgeted for 2027. <strong>Status:</strong> open, rolling. <strong>Apply:</strong> <a href="https://www.ongoved.com/hospitality-support-initiative-application" rel="noopener" target="_blank">application</a>. Supporting documents in PDF to LenRauch@ongov.net. Office of Economic Development, 335 Montgomery St., Floor 2M, Syracuse, 315-435-3770, economicdevelopment@ongov.net.</p>
+
+    <h3 id="growth">CenterState CEO Growth + Equity Fund</h3>
     <p><strong>Amount:</strong> varies. Mini ignition grants (example: $5,000), low-interest loans, and quasi-equity (convertible notes) for working capital, hiring, equipment, and space. <strong>Who:</strong> startups led by BIPOC, women, and veteran founders from historically marginalized populations and neighborhoods, engaged in CenterState CEO programs such as Up Start. Also tech startups and projects in distressed neighborhoods. <strong>Status:</strong> open. <strong>Apply:</strong> engage through the Up Start small business program first, at <a href="https://centerstateceo.com" rel="noopener" target="_blank">centerstateceo.com</a>.</p>
     <p><strong>Related, larger:</strong> the GENIUS NY accelerator offers a $1 million grand prize plus four $500,000 investments for uncrewed aerial systems, robotics, and internet-of-things startups, in an annual competition run through CenterState CEO's Tech Garden. That is state money, not county money, but it is the biggest startup pot in the region.</p>
 
     <h2 id="developers">For housing developers</h2>
 
-    <h3>Onondaga County Housing Initiative Program (O-CHIP)</h3>
+    <h3 id="ochip">Onondaga County Housing Initiative Program (O-CHIP)</h3>
     <p><strong>Amount:</strong> varies by project. Gap financing for housing development, with no published cap. The county expanded it by $2 million in 2023. Recent projects include 57 units at Fayette Park. <strong>Who:</strong> housing developers and projects that fill a gap. Priority goes to senior housing, ADA-accessible units, rentals, denser infill, brownfields, and condos. You must have a support letter from the municipality and show financial need. <strong>Status:</strong> open, rolling. The application form is live. <strong>Apply:</strong> <a href="https://onondaga.gov/cd/wp-content/uploads/sites/246/2025/07/O-CHIPApplication.pdf" rel="noopener" target="_blank">application (PDF)</a>, submitted to martinskahen@ongov.net. Criteria: <a href="https://onondaga.gov/cd/wp-content/uploads/sites/246/2025/07/O-CHIP-Criteria.pdf" rel="noopener" target="_blank">O-CHIP criteria (PDF)</a>.</p>
 
     <h2 id="farmers">For farmers</h2>
 
-    <h3>Agricultural Grant Program</h3>
+    <h3 id="ag">Agricultural Grant Program</h3>
     <p><strong>Amount:</strong> up to $15,000 per farm for agritourism or agricultural production projects. Cost sharing is encouraged. <strong>Who:</strong> commercial farm operations in Onondaga County. Startups are considered case by case. Agritourism means the farm plus tourism or education. <strong>Status:</strong> open, but act now. County budget minutes from September 23, 2026 say about $100,000 to $125,000 has been funded so far, applications are still coming in, and the county will be spending the rest of the fund this year, with funds deliberately held back so late applications could still be considered. Applications are accepted until the money runs out. <strong>Apply:</strong> <a href="https://agriculture.onondaga.gov/wp-content/uploads/2026/06/2026-Agriculture-Grant-Application.pdf" rel="noopener" target="_blank">application (PDF)</a>. Planning Department, 315-435-2611, agriculture@ongov.net, <a href="https://agriculture.onondaga.gov/blog/" rel="noopener" target="_blank">agriculture.onondaga.gov</a>.</p>
     <p><strong>Related:</strong> the Onondaga County Soil and Water Conservation District runs the state's Agricultural Environmental Management program, technical help plus cost sharing for water quality practices. A $720,000 state base funding contract runs 2026 through 2028. Farmers should contact the District directly. The District also administers the Skaneateles Lake Watershed Agricultural Program.</p>
 
     <h2 id="workers">For workers and job seekers</h2>
 
-    <h3>CNY Works, Individual Training Accounts and employer training</h3>
+    <h3 id="cnyworks">CNY Works, Individual Training Accounts and employer training</h3>
     <p><strong>Amount:</strong> training vouchers up to about $7,500 for approved certifications and micro-credentials, for example CNA. Plus supportive services such as child care, car repair, boots and gear, textbooks, and transport. For employers: on-the-job training wage reimbursement, and Incumbent Worker Training for workers employed six months or more, in in-demand occupations such as health care, education, manufacturing and advanced manufacturing, and construction. <strong>Who:</strong> county residents needing reskilling or upskilling. The federal Workforce Innovation and Opportunity Act money is the resource of last resort, so you must exhaust other funding first. Program year runs July 1 through June 30. <strong>Status:</strong> open. <strong>Apply:</strong> fill out a service request at <a href="https://cnyworks.com" rel="noopener" target="_blank">cnyworks.com</a>. The team follows up within three days. Or call 315-473-8250.</p>
+
+    <h2 id="energy">Help with heating and energy bills</h2>
+
+    <h3 id="heap">HEAP (Home Energy Assistance Program)</h3>
+    <p><strong>Amount:</strong> a regular benefit of $21 to $990 depending on your heating source: $990 for oil, kerosene, or propane; $700 for wood, pellets, coal, or corn; $400 for natural gas or electric heat; $45 or $50 if heat is included in rent; $21 if you live in subsidized housing. Add-ons: $61 for the lowest-income households, $35 if someone in the household is under 6, 60 or older, or permanently disabled. Emergency HEAP (opens January 4, 2027): $185 to $990. Heating Equipment Repair and Replacement: up to $4,000 for a repair, $8,000 for a replacement. Clean and Tune: up to $400. <strong>Who:</strong> renters and homeowners, county-wide, no city or suburb split. Gross monthly income limits for 2026-27: one person $3,563; two $4,659; three $5,756; four $6,852. SNAP, Temporary Assistance, and Code A SSI recipients qualify automatically. <strong>Status:</strong> open now. Regular HEAP opened November 2, 2026 and runs to April 16, 2027. Emergency HEAP opens January 4, 2027. First come, first served, and funds can run out. <strong>Apply:</strong> online at <a href="https://www.mybenefits.ny.gov" rel="noopener" target="_blank">myBenefits.ny.gov</a>; in person at DSS, 421 Montgomery St., 2nd floor, Syracuse, Monday to Friday 8am to 4pm; or by mail. Local: DSS Energy Assistance Unit, 315-435-8295. Age 60 or older, disabled, or Code A SSI: Office for Aging HEAP Unit, 315-435-2362. State hotline: 1-800-342-3009.</p>
+
+    <h3 id="empower">NYSERDA EmPower+ (free energy upgrades)</h3>
+    <p><strong>Amount:</strong> low-income households (up to 60 percent of state median income): up to 100 percent of eligible costs, capped at $12,000 per project upstate. Moderate-income (up to 80 percent of state or area median): 50 percent of costs, capped at $6,000 upstate. Plus up to $1,600 in federal HEAR funding for air sealing, insulation, and ventilation on top of the caps. A no-cost home energy assessment and no-cost direct-install items such as detectors and weatherstripping. No lien, no payback if you move. <strong>Who:</strong> income-eligible owners and renters of one to four family homes, county-wide. HEAP, SNAP, SSI, or public assistance recipients qualify with an award letter. Covers air sealing, insulation, heat pumps, heat pump water heaters, and electrical panel and wiring upgrades. <strong>Status:</strong> open. <strong>Apply:</strong> create an account at <a href="https://myenergy.ny.gov" rel="noopener" target="_blank">myenergy.ny.gov</a>, or call NYSERDA at 866-697-3732. Regional Clean Energy Hubs help with applications and finding contractors.</p>
+
+    <h3 id="weatherization">Weatherization Assistance Program (free, via PEACE Inc.)</h3>
+    <p><strong>Amount:</strong> varies by home. All services are free to the occupant. Work includes sealing cracks, attic and wall insulation, heating system repair or replacement, efficient lighting and refrigeration, and health and safety fixes. <strong>Who:</strong> income-eligible renters, homeowners, and rental property owners, county-wide. Households receiving HEAP, SSI, or public assistance are automatically eligible. <strong>Status:</strong> open. <strong>Apply:</strong> the local provider is PEACE Inc. (People's Equal Action and Community Effort), Department of Energy and Housing Services, 717 Erie Blvd. W., Syracuse, 315-470-3315, energy@peace-caa.org, <a href="https://www.peace-caa.org/programs/energyhousing/" rel="noopener" target="_blank">peace-caa.org</a>.</p>
+
+    <h3 id="eap">National Grid Energy Affordability Program (monthly bill credits)</h3>
+    <p><strong>Amount:</strong> a monthly credit on the National Grid bill for 18 months. Upstate rates effective December 1, 2026. Electric heat: $36.99 to $78.60 per month depending on tier. Gas heat: $3.00 to $37.12 per month. Tiers depend on your HEAP grant and add-ons. <strong>Who:</strong> National Grid customers who receive a HEAP grant or take part in another qualifying assistance program. No city or county split; it follows the utility account. <strong>Status:</strong> open. You are automatically enrolled when a HEAP grant is added to your National Grid account. If you get HEAP through a fuel vendor rather than National Grid, self-enroll online, by email to Affordability@nationalgrid.com, or by calling 1-866-305-1915.</p>
 
     <h2 id="nonprofits">For nonprofits, arts, and film</h2>
 
-    <h3>Small Festival Fund (county funded, through CNY Arts)</h3>
+    <h3 id="festival">Small Festival Fund (county funded, through CNY Arts)</h3>
     <p><strong>Amount:</strong> up to $7,500 per festival, from a $100,000 total pool. <strong>Who:</strong> 501(c)(3) nonprofits in Onondaga County producing an arts or cultural festival with a budget of $99,000 to $100,000 or less. <strong>Status:</strong> closed for 2026. The deadline was February 27, 2026. Expect a 2027 round opening around January or February 2027. <strong>Contact:</strong> <a href="https://cnyarts.org" rel="noopener" target="_blank">cnyarts.org</a>, grants@cnyarts.org. Jeremy Stoller, Grants Manager, jstoller@cnyarts.org, 315-435-2158. Applications go through <a href="https://cnyarts.submittable.com/submit/" rel="noopener" target="_blank">cnyarts.submittable.com</a>.</p>
 
-    <h3>MicroGrant (county funded, through CNY Arts)</h3>
+    <h3 id="microgrant">MicroGrant (county funded, through CNY Arts)</h3>
     <p><strong>Amount:</strong> up to $1,000, from a $20,000 total pool. <strong>Who:</strong> nonprofits <em>and</em> unincorporated grassroots groups with budgets under $20,000, with an Onondaga County address, for arts and culture programming. Applicants must attend a CNY Arts grant seminar. <strong>Status:</strong> closed for 2026. Round 2 deadline was September 9, 2026, with awards announced by October 21, 2026. The 2027 rounds likely open in spring 2027. <strong>Contact:</strong> guidelines at <a href="https://cnyarts.org/assets/2026-MicroGrant-Guidelines.pdf" rel="noopener" target="_blank">cnyarts.org (PDF)</a>. Apply at <a href="https://cnyarts.submittable.com/submit/" rel="noopener" target="_blank">cnyarts.submittable.com</a>. Contacts as above.</p>
 
-    <h3>PRIMED Film Incentive (county ARPA funds, through CNY Arts)</h3>
+    <h3 id="cnycf">Central New York Community Foundation, Community Grants</h3>
+    <p><strong>Amount:</strong> $10,000 to $150,000 per grant. <strong>Who:</strong> 501(c)(3) nonprofits, schools, municipalities, or groups with a 501(c)(3) fiscal sponsor, serving residents of Onondaga, Madison, or Cortland counties. A pre-application meeting with foundation staff is required, and it cannot take place within 10 business days of the deadline. <strong>Status:</strong> next round opens soon. The Winter and Spring round (arts and culture, environment, animals, civic engagement, education) opens December 21, 2026 and closes February 19, 2027. The Summer and Fall round (health, human services, economic development) opens July 12, 2027 and closes August 20, 2027. <strong>Apply:</strong> register in the grants portal at <a href="https://cnycf.org/receive/grants/deadlines/" rel="noopener" target="_blank">cnycf.org</a>. Phone 315-422-9538, grants@cnycf.org.</p>
+
+    <h3 id="blackequity">Black Equity and Excellence Fund (Central New York Community Foundation)</h3>
+    <p><strong>Amount:</strong> grassroots organizations and businesses with a fiscal sponsor: $10,000 and under. Larger pilot and program grants exist. <strong>Who:</strong> Black-led organizations, or organizations accountable to the Black community, serving residents of Onondaga or Madison counties, working on Black leadership and advancement, legacy and generational wealth, economic development, and systemic change. A 501(c)(3) or fiscal sponsor is required. <strong>Status:</strong> call to verify. The program page describes rolling engagement through a staff meeting, but no 2026-27 deadline was confirmed. <strong>Contact:</strong> Darrell Buckingham, Senior Program Officer, 315-883-5559, dbuckingham@cnycf.org.</p>
+
+    <h3 id="primed">PRIMED Film Incentive (county ARPA funds, through CNY Arts)</h3>
     <p><strong>Amount:</strong> the county allocated $6 million. About $5.3 million is obligated or spent, and <strong>about $700,000 remains as of May 2026</strong>. <strong>Who:</strong> professional film productions shooting in Onondaga County. Letters of inquiry and applications are accepted. <strong>Status:</strong> open but urgent. The ARPA money must be spent by December 31, 2026. The county stopped actively marketing the incentive so as not to over-promise, and at least two productions pulled out, leaving the balance. If no production claims it, the money goes back. <strong>Contact:</strong> CNY Arts, which administers PRIME, at <a href="https://cnyarts.org" rel="noopener" target="_blank">cnyarts.org</a>. County ARPA information: <a href="https://americanrescueplan.onondaga.gov/" rel="noopener" target="_blank">americanrescueplan.onondaga.gov</a>.</p>
 
     <h2 id="green">Green infrastructure</h2>
 
-    <h3>Save the Rain, Green Improvement Fund</h3>
+    <h3 id="gif">Save the Rain, Green Improvement Fund</h3>
     <p><strong>Amount:</strong> up to $200,000 per applicant, up to 100 percent of eligible costs. $11.6 million has gone to 98 private property projects so far. <strong>Who:</strong> owners of commercial, business, or nonprofit property in the Clinton, Midland, and Harbor Brook combined sewersheds in the City of Syracuse, installing green infrastructure such as rain gardens, porous pavement, green roofs, bioswales, and cisterns. Awards are based on gallons of stormwater captured per dollar. <strong>Status:</strong> call to verify. The fund is listed as active in state reports and in a 2026 developer guide, but the last county press release opening applications was May 2019. Call before assuming it is open. <strong>Apply:</strong> <a href="https://savetherain.us/programs/green-improvement-fund/" rel="noopener" target="_blank">savetherain.us/programs/green-improvement-fund</a>. General information at <a href="https://savetherain.us" rel="noopener" target="_blank">savetherain.us</a>, or the County Department of Water Environment Protection at <a href="https://onondaga.gov/wep/facilities/" rel="noopener" target="_blank">onondaga.gov/wep</a>.</p>
     <p><strong>Related:</strong> a separate Suburban Green Infrastructure Program funds green infrastructure on <em>municipal</em> property outside the City of Syracuse. Municipalities apply through the Department of Water Environment Protection. Free rain barrels are also available to Syracuse homeowners in the sewershed after a short workshop. See savetherain.us.</p>
 
@@ -167,11 +420,12 @@
       <li><strong>First-time buyers:</strong> complete a homebuyer education course before you sign a contract. Apply for assistance through your lender, not directly to the county or state.</li>
       <li><strong>Small businesses:</strong> proof you have been in operation at least one year, employee count, and what the money will pay for. For Main Street grants, talk to your town or village first. They submit the application, not you.</li>
       <li><strong>Everyone:</strong> one phone number answers most housing questions: Onondaga County Community Development, 315-435-3558. For business questions: the Office of Economic Development, 315-435-3770.</li>
+      <li><strong>Not sure where you fit:</strong> dial 211 (1-844-245-1922, <a href="https://211cny.com" rel="noopener" target="_blank">211cny.com</a>). They can point you to the right program.</li>
     </ul>
 
     <h2>Combining programs</h2>
 
-    <p>Some of these stack. A first-time buyer can combine SONYMA down payment help with a county subsidized home. Note that Solvay Bank's homebuyer grant cannot be combined with other assistance, so ask your lender which combination works best for you. SHAPE-UP repair money and lead hazard money can go to the same house. Main Street grants and NY Main Street grants have both funded the same East Syracuse businesses. A CNY Works training voucher can pair with employer on-the-job training. Ask the program contact what combines before you apply.</p>
+    <p>Some of these stack. A first-time buyer can combine SONYMA down payment help with a county subsidized home. Note that Solvay Bank's homebuyer grant cannot be combined with other assistance, so ask your lender which combination works best for you. SHAPE-UP repair money and lead hazard money can go to the same house. Main Street grants and NY Main Street grants have both funded the same East Syracuse businesses. A CNY Works training voucher can pair with employer on-the-job training. HEAP, EmPower+, and National Grid bill credits stack: a HEAP grant automatically enrolls you in bill credits, and HEAP recipients qualify for EmPower+ upgrades. Ask the program contact what combines before you apply.</p>
 
     <h2>Money with no public application</h2>
 
