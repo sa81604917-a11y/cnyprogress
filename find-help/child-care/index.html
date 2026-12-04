@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script data-goatcounter="https://cnyprogress.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script defer data-domain="sa81604917-a11y.github.io" src="https://plausible.io/js/script.js"></script>
+  <title>Could I Get Help Paying for Child Care?</title>
+  <meta name="description" content="A short checker for Onondaga County families: see if you may qualify for the Child Care Assistance Program, what to have ready, and where to apply.">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="../../">Sunny Aslam, MD</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../../">Home</a>
+        <a href="../../data-center-deals/">Data Center Toolkit</a>
+        <a href="../../cny-medical-debt/">Medical Debt</a>
+        <a href="../../county-grants/">County Grants</a>
+        <a href="../../ai-safety/">AI Safety</a>
+        <a href="../../addiction-and-access/">Addiction &amp; Access</a>
+        <a href="../../news-updates/">News</a>
+        <a href="../../about-me/">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Could I Get Help Paying for Child Care?</h1>
+    <p class="updated">Verified December 3, 2026. Part of <a href="../">Find Help in CNY</a>.</p>
+
+    <p>New York pays part of the child care bill for working families through the Child Care Assistance Program, called CCAP. In Onondaga County, the program is run by the county Department of Social Services. Many families who qualify never apply. When the state expanded eligibility, it said only about 12 percent of eligible families were using the program.</p>
+
+    <p>Most families who qualify pay a small weekly share, called a family share, and the county pays the rest straight to the provider. For example, a family of four earning $116,492 a year would pay $16 a week. A family of four earning $40,000 a year would pay $1 a week.</p>
+
+    <div class="callout">
+      <h2>Three things that are not the same</h2>
+      <p><strong>1. Eligible for help.</strong> Your income, your child's age, and your reason for care fit the rules. The checker below tests this.</p>
+      <p><strong>2. Funding available.</strong> The county has money to open your case. In June 2025 the money ran short and new families went on a waitlist. The county reopened applications in June 2026, after the state budget added more than $55 million, and the state listed Onondaga in October 2026 among counties that cleared their waitlists. Funding is still limited, so call the county to confirm applications are being accepted.</p>
+      <p><strong>3. A provider has space.</strong> The program pays the bill. It does not create an open seat. Start both steps at the same time: apply for help and look for a provider.</p>
+    </div>
+
+    <div class="callout" id="quiz">
+      <h2>Check in four questions</h2>
+      <p>Answer four quick questions. Nothing you tap leaves your browser. No name, no email, nothing saved. This checker is a rough guide, not a decision. Only the county can say if you qualify.</p>
+      <div id="quiz-body"></div>
+      <noscript><p>Turn on JavaScript to use the checker, or read the program details below and call the county at 315-435-5683.</p></noscript>
+    </div>
+
+    <script>
+    (function () {
+      var body = document.getElementById("quiz-body");
+      if (!body) return;
+      var LIMITS = {
+        2: {label: "2", limit: "$79,214"},
+        3: {label: "3", limit: "$97,853"},
+        4: {label: "4", limit: "$116,492"},
+        5: {label: "5", limit: "$135,131"},
+        6: {label: "6", limit: "$153,770"},
+        7: {label: "7 or more", limit: "$157,264"}
+      };
+      var RESULTS = {
+        mayqualify: {
+          title: "You may qualify. It is worth applying.",
+          html: "<p>This is not a promise. Only the county can decide, and it looks at more than income. But on your answers, you fit the basic rules, so apply.</p>" +
+            "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>Take the state's 10 minute questionnaire at <a href=\"https://hs.ocfs.ny.gov/CCAPeligibility/\" rel=\"noopener\" target=\"_blank\">hs.ocfs.ny.gov/CCAPeligibility</a>. It is available in 13 languages.</li>" +
+            "<li>Apply online at <a href=\"https://www.ny.gov/childcare\" rel=\"noopener\" target=\"_blank\">ny.gov/childcare</a>, or call the county at 315-435-5683 and ask for an application. You can apply by mail, and you can pick up an application at 421 Montgomery St, 5th Floor, Syracuse.</li>" +
+            "<li>Look for a provider at the same time. Call Child Care Solutions CNY at 315-446-1220 for a free list of licensed providers, or visit <a href=\"https://www.childcaresolutionscny.org/\" rel=\"noopener\" target=\"_blank\">childcaresolutionscny.org</a>.</li>" +
+            "</ol>" +
+            "<p>Gather the documents in the checklist below before you apply. The county decides within 30 days after your application is complete.</p>"
+        },
+        above: {
+          title: "Your income is probably above the limit for this program.",
+          html: "<p>The Child Care Assistance Program has an income limit by household size. If your income is above it, the county will turn the application down.</p>" +
+            "<p><strong>Other options:</strong></p>" +
+            "<ul>" +
+            "<li>The Workforce Development Institute runs a child care subsidy for working families in Onondaga County who earn too much for the county program. See <a href=\"https://wdiny.org/Explore-Our-Work/Child-Care-Program/Commonly-Asked-Questions\" rel=\"noopener\" target=\"_blank\">wdiny.org</a> and ask for a screening.</li>" +
+            "<li>Check what else you may qualify for at <a href=\"https://www.mybenefits.ny.gov\" rel=\"noopener\" target=\"_blank\">myBenefits.ny.gov</a>.</li>" +
+            "<li>Dial 211 and ask what help with child care costs exists for your income. They know the local programs.</li>" +
+            "</ul>" +
+            "<p>If your income is close to the limit, or it may drop soon, it is still worth calling the county at 315-435-5683 and asking. Limits change every June 1.</p>"
+        },
+        age: {
+          title: "This program covers children under 13, and older children only in some cases.",
+          html: "<p>Your child must be under 13. A child 13 to 17 qualifies only with special needs, and a child under 19 qualifies if still in secondary school with special needs or under court supervision.</p>" +
+            "<p>If your child is 13 or older without special needs, this program is not the right one. Dial 211 and ask about school-age care, summer programs, and other help for your child's age. If your income is high for this program, the Workforce Development Institute subsidy may still help: see <a href=\"https://wdiny.org/Explore-Our-Work/Child-Care-Program/Commonly-Asked-Questions\" rel=\"noopener\" target=\"_blank\">wdiny.org</a>.</p>"
+        },
+        reason: {
+          title: "You need a qualifying reason for care.",
+          html: "<p>The program pays for care so a parent can work, go to school or a training program, look for work, or while receiving public assistance. If none of those fits right now, the county will turn the application down.</p>" +
+            "<p>If your situation is about to change, for example you start a job or a class next month, apply when it changes. If you are not sure your reason counts, call the county at 315-435-5683 and ask before you fill out the forms. You can also dial 211 for other kinds of help.</p>"
+        },
+        notsure: {
+          title: "Not sure is a fine answer.",
+          html: "<p>Use the state's questionnaire. It takes about 10 minutes and is available in 13 languages: <a href=\"https://hs.ocfs.ny.gov/CCAPeligibility/\" rel=\"noopener\" target=\"_blank\">hs.ocfs.ny.gov/CCAPeligibility</a>. It tells you if you may be able to get care at low or no cost, then points you to the county to apply.</p>" +
+            "<p>Or call a person. Child Care Solutions CNY helps families with the assistance application for free: 315-446-1220, extension 303, or toll free 888-729-7290. The county Day Care office is 315-435-5683.</p>"
+        }
+      };
+      var STEPS = {
+        start: {q: "How many people are in your household, including you and the children?", options: [
+          {t: "2 people", next: "income", set: {size: 2}},
+          {t: "3 people", next: "income", set: {size: 3}},
+          {t: "4 people", next: "income", set: {size: 4}},
+          {t: "5 people", next: "income", set: {size: 5}},
+          {t: "6 people", next: "income", set: {size: 6}},
+          {t: "7 or more people", next: "income", set: {size: 7}}
+        ]},
+        income: {q: function (st) {
+            var L = LIMITS[st.size];
+            return "For a household of " + L.label + ", the income limit is " + L.limit + " a year before taxes (June 2026 through May 2027). Is your household income below that?";
+          }, options: [
+          {t: "Yes, below it", next: "age", set: {income: "below"}},
+          {t: "No, above it", next: "result-above", set: {income: "above"}},
+          {t: "Not sure", next: "result-notsure", set: {income: "unsure"}}
+        ]},
+        age: {q: "How old is the child who needs care? If more than one child needs care, answer for the youngest.", options: [
+          {t: "Under 13", next: "reason", set: {age: "under13"}},
+          {t: "13 to 17, with special needs", next: "reason", set: {age: "special"}},
+          {t: "13 or older, no special needs", next: "result-age", set: {age: "tooold"}},
+          {t: "Not sure", next: "result-notsure", set: {age: "unsure"}}
+        ]},
+        reason: {q: "Why do you need child care?", options: [
+          {t: "I work at least 10 hours a week", next: "result-mayqualify", set: {reason: "work"}},
+          {t: "I go to school or a training program", next: "result-mayqualify", set: {reason: "school"}},
+          {t: "I am looking for work", next: "result-mayqualify", set: {reason: "seeking"}},
+          {t: "I receive public assistance", next: "result-mayqualify", set: {reason: "assistance"}},
+          {t: "None of these right now", next: "result-reason", set: {reason: "none"}}
+        ]}
+      };
+      var state = {};
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function choiceButton(label, onClick) {
+        var b = el("button", "btn", label);
+        b.type = "button";
+        b.style.margin = "0 0.5em 0.5em 0";
+        b.onclick = onClick;
+        return b;
+      }
+      function showStep(id) {
+        var step = STEPS[id];
+        body.innerHTML = "";
+        var q = (typeof step.q === "function") ? step.q(state) : step.q;
+        body.appendChild(el("p", null, q));
+        step.options.forEach(function (opt) {
+          body.appendChild(choiceButton(opt.t, function () {
+            if (opt.set) { for (var k in opt.set) state[k] = opt.set[k]; }
+            go(opt.next);
+          }));
+        });
+        if (id !== "start") {
+          body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+        }
+      }
+      function showResult(key) {
+        var r = RESULTS[key];
+        body.innerHTML = "";
+        body.appendChild(el("p", null, r.title));
+        var div = document.createElement("div");
+        div.innerHTML = r.html;
+        body.appendChild(div);
+        body.appendChild(el("p", null, "Confirm by phone before you apply. If you do not know where you fit, dial 211."));
+        body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+      }
+      function go(id) {
+        if (id.indexOf("result-") === 0) { showResult(id.slice(7)); return; }
+        showStep(id);
+      }
+      go("start");
+    })();
+    </script>
+
+    <h2>The program in plain language</h2>
+
+    <p>The Child Care Assistance Program (CCAP) helps families pay for licensed child care while a parent works, goes to school, gets training, looks for work, or receives public assistance. The state Office of Children and Family Services runs it, and the county Department of Social Services decides who qualifies and pays the provider.</p>
+
+    <p>You can choose any licensed day care center, registered family day care, licensed group family day care, registered school-age program, or approved legally exempt provider, as long as the provider accepts payment from the county. You pay a weekly family share based on your income. The county pays the rest.</p>
+
+    <h3>Income limits</h3>
+
+    <p>Your household income must be below 85 percent of the state median income for your household size. These are the limits from June 1, 2026 through May 31, 2027. They change every June 1.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">People in your household</th><th scope="col">Income limit, per year before taxes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2</td><td>$79,214</td></tr>
+          <tr><td>3</td><td>$97,853</td></tr>
+          <tr><td>4</td><td>$116,492</td></tr>
+          <tr><td>5</td><td>$135,131</td></tr>
+          <tr><td>6</td><td>$153,770</td></tr>
+          <tr><td>7</td><td>$157,264</td></tr>
+          <tr><td>8</td><td>$160,759</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>A household of one has a limit of $60,576, but a household applying for child care has at least two people: a parent and a child.</p>
+
+    <h3>What the weekly family share looks like</h3>
+
+    <p>Examples from the county, effective June 1, 2026 through May 31, 2027. Your exact share depends on your income and family size, and the county tells you the amount in your approval notice.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Family of four earning</th><th scope="col">Weekly family share</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>$40,000 a year</td><td>$1</td></tr>
+          <tr><td>$60,000 a year</td><td>$5</td></tr>
+          <tr><td>$80,000 a year</td><td>$9</td></tr>
+          <tr><td>$100,000 a year</td><td>$13</td></tr>
+          <tr><td>$116,492 a year (the top of the limit)</td><td>$16</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What to have ready</h2>
+
+    <p>People give up on applications over paperwork, not eligibility. Gather these before you apply:</p>
+
+    <ul>
+      <li>Photo ID for everyone in the household</li>
+      <li>Birth certificates for the children</li>
+      <li>Social Security cards</li>
+      <li>Proof of all income, such as recent pay stubs</li>
+      <li>Proof of where you live</li>
+      <li>Your work or school schedule</li>
+      <li>Divorce, separation, or custody papers, if they apply to you</li>
+    </ul>
+
+    <p>You can email documents to the county at DayCareDocs@dfa.state.ny.us. Ask the county office what else it needs for your case.</p>
+
+    <h2>What to expect</h2>
+
+    <ul>
+      <li>The county decides within 30 days after your application is complete. If it needs more paperwork, it sends a letter saying what is missing.</li>
+      <li>If you qualify, the help lasts 12 months, as long as you keep doing the activity that qualified you and your income stays below the limit.</li>
+      <li>You pay your weekly family share to the provider. The county pays the rest.</li>
+      <li>If you are turned down, ask the county why in writing, and ask what would change the answer. You can also dial 211 for other options.</li>
+    </ul>
+
+    <h2>If the answer is no</h2>
+
+    <p>If your income is above the limit, or your child is too old for this program, two other doors are worth trying:</p>
+
+    <ul>
+      <li><strong>Workforce Development Institute child care subsidy.</strong> For working families in Onondaga County who earn too much for the county program. Ask for a screening at <a href="https://wdiny.org/Explore-Our-Work/Child-Care-Program/Commonly-Asked-Questions" rel="noopener" target="_blank">wdiny.org</a>.</li>
+      <li><strong>Other benefits.</strong> Check what else your household may qualify for at <a href="https://www.mybenefits.ny.gov" rel="noopener" target="_blank">myBenefits.ny.gov</a>, the state's prescreener.</li>
+      <li><strong>Talk to a person.</strong> Dial 211. They know the local programs and can point you to the right one.</li>
+    </ul>
+
+    <h2>Talk to a person</h2>
+
+    <ul>
+      <li><strong>Onondaga County DSS, Day Care Services:</strong> 315-435-5683. Office at 421 Montgomery St, 5th Floor, Syracuse, NY 13202. Monday to Friday, 8am to 4pm. County page: <a href="https://onondaga.gov/dss/childcare" rel="noopener" target="_blank">onondaga.gov/dss/childcare</a>.</li>
+      <li><strong>Child Care Solutions CNY:</strong> free help finding a licensed provider, and free help with the assistance application. Call 315-446-1220, extension 303, or toll free 888-729-7290. Monday to Friday, 8:30am to 4:30pm. <a href="https://www.childcaresolutionscny.org/" rel="noopener" target="_blank">childcaresolutionscny.org</a>.</li>
+      <li><strong>State questionnaire and application:</strong> check if you may qualify at <a href="https://hs.ocfs.ny.gov/CCAPeligibility/" rel="noopener" target="_blank">hs.ocfs.ny.gov/CCAPeligibility</a>, then apply at <a href="https://www.ny.gov/childcare" rel="noopener" target="_blank">ny.gov/childcare</a>.</li>
+      <li><strong>Not sure where you fit:</strong> dial 211 (211 CNY, <a href="https://211cny.com" rel="noopener" target="_blank">211cny.com</a>).</li>
+    </ul>
+
+    <h2>How this page stays accurate</h2>
+
+    <p>Amounts, deadlines, and eligibility change. Everything above was verified on December 3, 2026, from the county child care page, the state Office of Children and Family Services, and the county's 2027 budget statement. Income limits run June 1, 2026 through May 31, 2027 and change every June 1. Confirm by phone before you apply. If a link on this page is dead, or you applied and could not get through, tell us through the <a href="../../#contact">contact form</a> so the page stays useful.</p>
+
+    <p><em>Free to use. No attribution required.</em></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="crisis-line">If you or someone you know is struggling, call or text <a href="tel:988"><strong>988</strong></a> (Suicide and Crisis Lifeline), free, confidential, 24/7.</p>
+      <p>Views expressed here are my own and do not necessarily represent any affiliated institution. This page provides general information and does not constitute legal or financial advice. Program amounts, eligibility, and deadlines change. Confirm details with the administering office before applying.</p>
+      <p><small>This page is shared under a <a href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0 1.0 Universal</a> public domain dedication: you may copy and adapt it freely, no attribution required.</small></p>
+    </div>
+  </footer>
+</body>
+</html>
