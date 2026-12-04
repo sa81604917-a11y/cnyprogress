@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script data-goatcounter="https://cnyprogress.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script defer data-domain="sa81604917-a11y.github.io" src="https://plausible.io/js/script.js"></script>
+  <title>My Benefits Were Denied, Cut, or Delayed. What Now?</title>
+  <meta name="description" content="A short guide for Onondaga County: your SNAP, Temporary Assistance, Medicaid, or HEAP benefits were denied, cut, or delayed. How to ask for a fair hearing, the deadlines, aid continuing, and who to call.">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="../../">Sunny Aslam, MD</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../../">Home</a>
+        <a href="../../find-help/">Find Help</a>
+        <a href="../../county-grants/">County Grants</a>
+        <a href="../../cny-medical-debt/">Medical Debt</a>
+        <a href="../../data-center-deals/">Data Center Toolkit</a>
+        <a href="../../ai-safety/">AI Safety</a>
+        <a href="../../addiction-and-access/">Addiction &amp; Access</a>
+        <a href="../../news-updates/">News</a>
+        <a href="../../about-me/">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>My Benefits Were Denied, Cut, or Delayed. What Now?</h1>
+    <p class="updated">Verified December 4, 2026. Part of <a href="../">Find Help in CNY</a>.</p>
+
+    <p>If the county said no to your SNAP, Temporary Assistance, Medicaid, or HEAP, or cut your benefits, or never answered at all, you can appeal. The appeal is called a fair hearing. A state hearing officer, not the county, decides it. It is free, and you do not need a lawyer.</p>
+
+    <p>Two clocks start the day your notice is dated. One is the deadline to ask for a hearing at all. The other is the short window to keep your benefits coming while you wait. Read this page today, and ask for the hearing right away.</p>
+
+    <div class="callout">
+      <h2>The two deadlines</h2>
+      <p><strong>To ask for a hearing:</strong> 60 days from the date on the notice for Temporary Assistance, Medicaid, and HEAP. 90 days for SNAP. The date on your notice controls. If your notice says a different number, go by the notice.</p>
+      <p><strong>To keep your benefits while you wait (aid continuing):</strong> ask before the date the change takes effect. That date is on the notice, usually about 10 days after the notice date. Say the words "aid continuing" when you ask. If you ask after that date, your benefits can stop while you wait for the hearing.</p>
+      <p><strong>If you already got aid continuing and then lose the hearing,</strong> the county can ask you to pay back the benefits you received while you waited.</p>
+    </div>
+
+    <div class="callout" id="quiz">
+      <h2>Check in two questions</h2>
+      <p>Answer two quick questions. Nothing you tap leaves your browser. No name, no email, nothing saved. This checker is a rough guide, not a decision. Only your notice and the state can say where you stand.</p>
+      <div id="quiz-body"></div>
+      <noscript><p>Turn on JavaScript to use the checker, or read the deadlines above and call the state fair hearing line at 1-800-342-3334.</p></noscript>
+    </div>
+
+    <script>
+    (function () {
+      var body = document.getElementById("quiz-body");
+      if (!body) return;
+      var RESULTS = {
+        early: {
+          title: "You are inside both windows. Ask today, and say aid continuing.",
+          html: "<p>You can still ask for a hearing, and you can still ask for your benefits to keep coming while you wait. Do it today. The aid continuing window closes fast.</p>" +
+            "<ol>" +
+            "<li>Ask for a fair hearing online at <a href=\"https://otda.ny.gov/hearings/request/\" rel=\"noopener\" target=\"_blank\">otda.ny.gov/hearings/request</a>, or call 1-800-342-3334. Have your notice with you.</li>" +
+            "<li>Say the words \"aid continuing\" when you ask. That is the phrase that keeps your benefits going until the hearing decision.</li>" +
+            "<li>If the county said you were missing documents, send them now with NYDocSubmit (see below). A hearing does not fix a missing paper, but the paper can fix the case.</li>" +
+            "</ol>"
+        },
+        intime: {
+          title: "You can still ask for a hearing, but aid continuing is probably gone.",
+          html: "<p>You are still inside the deadline to ask for a hearing. Ask now, before that deadline passes too.</p>" +
+            "<ol>" +
+            "<li>Ask for a fair hearing online at <a href=\"https://otda.ny.gov/hearings/request/\" rel=\"noopener\" target=\"_blank\">otda.ny.gov/hearings/request</a>, or call 1-800-342-3334. Have your notice with you.</li>" +
+            "<li>Ask for aid continuing anyway. If the change has not taken effect yet, you may still get it. If it has, your benefits will stay stopped while you wait, but the hearing can still restore them.</li>" +
+            "<li>If the county said you were missing documents, send them now with NYDocSubmit (see below).</li>" +
+            "</ol>" +
+            "<p>If money is tight while you wait, dial 211 and ask about food pantries and emergency help.</p>"
+        },
+        late: {
+          title: "The deadline on your notice has passed. Ask anyway, and get free legal help.",
+          html: "<p>Do not give up. Ask for the hearing anyway. Late requests are sometimes accepted, especially if you never got the notice, or got it late, or had a good reason for the delay. Say why you are late when you ask.</p>" +
+            "<ol>" +
+            "<li>Ask for a fair hearing online at <a href=\"https://otda.ny.gov/hearings/request/\" rel=\"noopener\" target=\"_blank\">otda.ny.gov/hearings/request</a>, or call 1-800-342-3334.</li>" +
+            "<li>Call Legal Services of Central New York at 1-877-777-6152 for free help. Tell them the deadline passed and why. They handle benefit appeals.</li>" +
+            "<li>If the county said you were missing documents, send them now with NYDocSubmit (see below). You can also reapply for the benefit, which starts a new case with a new notice.</li>" +
+            "</ol>" +
+            "<p>If you need food or help now, dial 211.</p>"
+        }
+      };
+      var STEPS = {
+        start: {q: "Which benefit is this about?", options: [
+          {t: "SNAP (food stamps)", next: "when", set: {program: "snap"}},
+          {t: "Temporary Assistance, Medicaid, or HEAP", next: "when", set: {program: "other"}}
+        ]},
+        when: {q: function (st) {
+            if (st.program === "snap") {
+              return "SNAP gives you 90 days from the date on the notice to ask for a hearing. When is your notice dated?";
+            }
+            return "Temporary Assistance, Medicaid, and HEAP give you 60 days from the date on the notice to ask for a hearing. When is your notice dated?";
+          }, options: [
+          {t: "Less than 10 days ago", next: "result-early", set: {when: "early"}},
+          {t: "10 days ago or more, but still inside the deadline", next: "result-intime", set: {when: "intime"}},
+          {t: "Past the deadline on the notice", next: "result-late", set: {when: "late"}}
+        ]}
+      };
+      var state = {};
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function choiceButton(label, onClick) {
+        var b = el("button", "btn", label);
+        b.type = "button";
+        b.style.margin = "0 0.5em 0.5em 0";
+        b.onclick = onClick;
+        return b;
+      }
+      function showStep(id) {
+        var step = STEPS[id];
+        body.innerHTML = "";
+        var q = (typeof step.q === "function") ? step.q(state) : step.q;
+        body.appendChild(el("p", null, q));
+        step.options.forEach(function (opt) {
+          body.appendChild(choiceButton(opt.t, function () {
+            if (opt.set) { for (var k in opt.set) state[k] = opt.set[k]; }
+            go(opt.next);
+          }));
+        });
+        if (id !== "start") {
+          body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+        }
+      }
+      function showResult(key) {
+        var r = RESULTS[key];
+        body.innerHTML = "";
+        body.appendChild(el("p", null, r.title));
+        var div = document.createElement("div");
+        div.innerHTML = r.html;
+        body.appendChild(div);
+        body.appendChild(el("p", null, "Confirm by phone before you act. If you do not know where you fit, dial 211."));
+        body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+      }
+      function go(id) {
+        if (id.indexOf("result-") === 0) { showResult(id.slice(7)); return; }
+        showStep(id);
+      }
+      go("start");
+    })();
+    </script>
+
+    <h2>Step by step: what to do first</h2>
+
+    <ol>
+      <li><strong>Find the notice and read it.</strong> The notice says what the county decided, why, the date it was issued, and the date the change takes effect. Those two dates set your deadlines. Keep the notice. You will need it for every step below.</li>
+      <li><strong>Check why you were denied or cut.</strong> The most common reason is a missing document, not ineligibility. If the notice says it needs proof of income, identity, rent, or something else, send it right away with NYDocSubmit (below). Fixing the missing paper can fix the case, and it helps even if you also ask for a hearing.</li>
+      <li><strong>Ask for a case conference if you want to talk to the county first.</strong> A case conference is a meeting with a county supervisor to review your case. You can ask for one at any time, even after you have asked for a fair hearing. Call 315-435-2700 and follow the prompts for your program. A conference does not stop the hearing deadline, so ask for the hearing too.</li>
+      <li><strong>Ask for a fair hearing.</strong> Do this as soon as you can, and no later than the deadline on your notice. You can ask in any of these ways:
+        <ul>
+          <li><strong>Online:</strong> the Fair Hearing Online Request Form at <a href="https://otda.ny.gov/hearings/request/" rel="noopener" target="_blank">otda.ny.gov/hearings/request</a>. This is the fastest route, and it gives you a confirmation. The form is in 13 languages.</li>
+          <li><strong>Phone:</strong> 1-800-342-3334. Have your notice with you when you call. Call volume can be very high. If you cannot get through, use the online form or fax.</li>
+          <li><strong>Fax:</strong> send both sides of your notice to 518-473-6735.</li>
+          <li><strong>Mail:</strong> send a copy of both sides of your notice to Office of Administrative Hearings, New York State Office of Temporary and Disability Assistance, P.O. Box 1930, Albany, NY 12201-1930. Keep a copy for yourself. Mail is the slowest route, so use it only if the deadline is not close.</li>
+        </ul>
+      </li>
+      <li><strong>Say "aid continuing" when you ask.</strong> If you ask before the change takes effect, your benefits should keep coming unchanged until the hearing decision. Say the words. Do not just say you want to keep your benefits.</li>
+      <li><strong>Keep proof you asked.</strong> Save the online confirmation, or write down the date, time, and name of the person you spoke to. If you fax, keep the fax confirmation. If you mail, keep a copy and note the mailing date.</li>
+    </ol>
+
+    <h2>Send missing documents with NYDocSubmit</h2>
+
+    <p>NYDocSubmit is a free app from New York State. It lets you take a photo of a document with your phone and send it to the county Department of Social Services. Onondaga County takes part. It works for SNAP, HEAP, Temporary Assistance, and Medicaid.</p>
+
+    <p><strong>Get the app:</strong> <a href="https://apps.apple.com/us/app/nydocsubmit/id1433968438" rel="noopener" target="_blank">Apple App Store</a> or <a href="https://play.google.com/store/apps/details?id=gov.ny.its.cto.NYDocSubmit&amp;hl=en" rel="noopener" target="_blank">Google Play</a>. Search for "NYDocSubmit" (one word). It is free. You need a NY.gov ID to sign in. Make one at <a href="https://my.ny.gov" rel="noopener" target="_blank">my.ny.gov</a> if you do not have one.</p>
+
+    <p><strong>What it accepts:</strong> proof of identity, citizenship or immigration status, proof of income, medical papers, proof of who lives with you, proof of where you live, resources, housing and utility costs, and your Social Security number or proof you applied for one. Photos can be JPG, JPEG, PNG, or PDF.</p>
+
+    <p><strong>How to use it:</strong> pick your language, pick Onondaga County, pick the program, pick the document type, take a photo of the document or pick one from your phone, enter your name and phone, enter one identifier (Social Security number, client ID number, case number, or date of birth), check it, and send. You get a tracking number on the screen. Write it down. No receipt is emailed.</p>
+
+    <p><strong>What it cannot do:</strong> do not use it to send a first application for SNAP, HEAP, Temporary Assistance, or Medicaid. Do not use it for a SNAP interim report, change report, or periodic report, or for a recertification for SNAP, HEAP, or Temporary Assistance. You can use it for a Medicaid recertification. The app is not watched for emergencies. If you have an emergency, call the county directly.</p>
+
+    <p><strong>If the app does not work for you,</strong> you can bring paper copies to DSS at 421 Montgomery St., Syracuse, fax them, or mail them. Do not let an app problem eat your deadline.</p>
+
+    <h2>What happens at the hearing</h2>
+
+    <p>After you ask, the state sends you a notice by mail with the date, time, and place of your hearing. Many hearings are by phone. If you want an in-person hearing, say so when you ask.</p>
+
+    <ul>
+      <li><strong>You can bring someone.</strong> A friend, family member, or lawyer can come with you. Free legal help is listed below.</li>
+      <li><strong>Bring your papers.</strong> Bring the notice, any letters from the county, and any documents that prove your side, such as pay stubs, rent receipts, or medical papers. Bring copies to leave behind.</li>
+      <li><strong>You can ask to see your file.</strong> You have the right to look at the county's file on your case before the hearing. Ask the county for it when you get your hearing notice.</li>
+      <li><strong>The hearing officer listens to both sides.</strong> You explain why the county's decision was wrong. The county explains its side. The hearing officer decides and mails you the decision.</li>
+      <li><strong>If you cannot make the hearing date,</strong> contact the Office of Administrative Hearings right away and ask to reschedule. If you miss the hearing without asking, you can lose by default.</li>
+      <li><strong>If you need an interpreter,</strong> ask for one when you request the hearing. It is free.</li>
+      <li><strong>If the county does not follow the decision,</strong> call the Office of Administrative Hearings at 1-800-342-3334.</li>
+    </ul>
+
+    <h2>If the answer is still no</h2>
+
+    <ul>
+      <li><strong>Reapply.</strong> If your situation changed, or you now have the missing document, you can apply again. A new application starts a new case with a new notice and a new deadline.</li>
+      <li><strong>Check what else you may qualify for</strong> at <a href="https://www.mybenefits.ny.gov" rel="noopener" target="_blank">myBenefits.ny.gov</a>, the state's prescreener.</li>
+      <li><strong>Dial 211</strong> for food pantries, emergency help, and other local programs while you wait.</li>
+    </ul>
+
+    <h2>Talk to a person</h2>
+
+    <ul>
+      <li><strong>State fair hearing line (Office of Administrative Hearings):</strong> 1-800-342-3334. Fax 518-473-6735. This is the number to request a hearing, reschedule, or check a decision. Hours 8am to 4pm. Hearing impaired: call New York Relay at 711 and ask the operator to call 1-877-502-6155.</li>
+      <li><strong>Onondaga County DSS case conference:</strong> 315-435-2700. Follow the prompts for your program. A case conference reviews your case with a county supervisor. It does not stop the hearing deadline.</li>
+      <li><strong>Onondaga County DSS Fair Hearings Unit:</strong> for documents to prepare for a hearing you already requested, or general information. It does not schedule, reschedule, or cancel hearings, and it does not give status updates. For those, call the state line above. County fair hearings page: <a href="https://onondaga.gov/dss/fairhearings/" rel="noopener" target="_blank">onondaga.gov/dss/fairhearings</a>.</li>
+      <li><strong>Legal Services of Central New York (free legal help):</strong> helpline 1-877-777-6152, Syracuse office 315-703-6500, 221 S. Warren St., Suite 300, Syracuse. Apply online at <a href="https://www.lscny.org/intake" rel="noopener" target="_blank">lscny.org/intake</a>.</li>
+      <li><strong>Volunteer Lawyers Project of CNY (free legal help):</strong> 315-471-3409, 221 S. Warren St., Suite 200, Syracuse, <a href="https://www.vlpcny.org" rel="noopener" target="_blank">vlpcny.org</a>.</li>
+      <li><strong>HEAP questions:</strong> county Energy Assistance Unit 315-435-8295, Monday to Friday, 8am to 4pm.</li>
+      <li><strong>Not sure where you fit:</strong> dial 211 (211 CNY, <a href="https://211cny.com" rel="noopener" target="_blank">211cny.com</a>).</li>
+    </ul>
+
+    <h2>How this page stays accurate</h2>
+
+    <p>Deadlines, phone numbers, and program rules change. Everything above was verified on December 4, 2026, from the New York State Office of Temporary and Disability Assistance, the Onondaga County Department of Social Services fair hearings page, the Legal Services of Central New York and Volunteer Lawyers Project of CNY websites, and 211 New York. Confirm by phone before you act, and go by the deadline printed on your own notice if it differs from this page. If a link on this page is dead, or you asked for a hearing and could not get through, tell us through the <a href="../../#contact">contact form</a> so the page stays useful.</p>
+
+    <p><em>Free to use. No attribution required.</em></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="crisis-line">If you or someone you know is struggling, call or text <a href="tel:988"><strong>988</strong></a> (Suicide and Crisis Lifeline), free, confidential, 24/7.</p>
+      <p>Views expressed here are my own and do not necessarily represent any affiliated institution. This page provides general information and does not constitute legal or financial advice. Program amounts, eligibility, and deadlines change. Confirm details with the administering office before applying.</p>
+      <p><small>This page is shared under a <a href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0 1.0 Universal</a> public domain dedication: you may copy and adapt it freely, no attribution required.</small></p>
+    </div>
+  </footer>
+</body>
+</html>
