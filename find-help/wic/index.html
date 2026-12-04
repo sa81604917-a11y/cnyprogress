@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script data-goatcounter="https://cnyprogress.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script defer data-domain="sa81604917-a11y.github.io" src="https://plausible.io/js/script.js"></script>
+  <title>Could WIC Help Feed Your Family?</title>
+  <meta name="description" content="A short checker for Onondaga County: WIC food benefits for pregnant people, new parents, and children under 5. Income limits, what to bring, and where to apply.">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="../../">Sunny Aslam, MD</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../../">Home</a>
+        <a href="../../find-help/">Find Help</a>
+        <a href="../../county-grants/">County Grants</a>
+        <a href="../../cny-medical-debt/">Medical Debt</a>
+        <a href="../../data-center-deals/">Data Center Toolkit</a>
+        <a href="../../ai-safety/">AI Safety</a>
+        <a href="../../addiction-and-access/">Addiction &amp; Access</a>
+        <a href="../../news-updates/">News</a>
+        <a href="../../about-me/">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Could WIC Help Feed Your Family?</h1>
+    <p class="updated">Verified December 3, 2026. Part of <a href="../">Find Help in CNY</a>.</p>
+
+    <p>WIC is a free nutrition program for pregnant people, new parents, and children under 5. It helps buy healthy food, supports breastfeeding, and connects families to other help. It is not SNAP, and many families get both. About 56 percent of the people who qualify for WIC use it. Most of the missing ones are older children: only about a quarter of eligible 4-year-olds are enrolled. This page sorts your situation first, then shows you what to do.</p>
+
+    <div class="callout">
+      <h2>If your child is 4, apply now</h2>
+      <p>WIC ends on a child's 5th birthday. Coverage falls as children get older: about 82 percent of eligible infants are enrolled, but only about 27 percent of eligible 4-year-olds. If your child is 4 and you think you may qualify, do not wait.</p>
+    </div>
+
+    <div class="callout" id="quiz">
+      <h2>Check in three questions</h2>
+      <p>Answer three quick questions. Nothing you tap leaves your browser. No name, no email, nothing saved. This checker is a rough guide, not a decision. Only the WIC office can say if you qualify.</p>
+      <div id="quiz-body"></div>
+      <noscript><p>Turn on JavaScript to use the checker, or read the program details below and call or text the county WIC office at 315-435-3304.</p></noscript>
+    </div>
+
+    <script>
+    (function () {
+      var body = document.getElementById("quiz-body");
+      if (!body) return;
+      var LIMITS = {
+        1: {label: "1", limit: "$2,461"},
+        2: {label: "2", limit: "$3,337"},
+        3: {label: "3", limit: "$4,212"},
+        4: {label: "4", limit: "$5,088"},
+        5: {label: "5", limit: "$5,964"},
+        6: {label: "6", limit: "$6,839"},
+        7: {label: "7", limit: "$7,715"},
+        8: {label: "8 or more", limit: "$8,591"}
+      };
+      var RESULTS = {
+        mayqualify: {
+          title: "You may qualify. Apply, it costs nothing to check.",
+          html: "<p>This is not a promise. Only the WIC office can decide. But on your answers, you fit the basic rules, so apply.</p>" +
+            "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>Text or call the Onondaga County WIC office at 315-435-3304. Free translation is available in more than 270 languages. You can also apply online through the county WIC page, or walk in.</li>" +
+            "<li>Gather the documents in the checklist below before your appointment.</li>" +
+            "<li>Meet with WIC by phone or in person. The first appointment takes 30 to 60 minutes, in two parts. If you qualify, your benefits go on an eWIC card, which works like a debit card at stores and pharmacies.</li>" +
+            "</ol>" +
+            "<p>If your child is 4, say so when you call. WIC ends on a child's 5th birthday, and the office can move fast.</p>"
+        },
+        automatic: {
+          title: "You probably qualify automatically.",
+          html: "<p>If anyone in your household gets Medicaid, SNAP, TANF, certain levels of the Essential Plan, or Head Start or Early Head Start, you skip the WIC income test. The office still checks that you live in New York, that you are in a WIC category, and your nutrition needs.</p>" +
+            "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>Text or call the Onondaga County WIC office at 315-435-3304. Free translation is available in more than 270 languages. You can also apply online through the county WIC page, or walk in.</li>" +
+            "<li>Bring proof of the benefit you get, such as your Medicaid card or SNAP notice, plus the documents in the checklist below.</li>" +
+            "<li>Meet with WIC by phone or in person. The first appointment takes 30 to 60 minutes, in two parts. If you qualify, your benefits go on an eWIC card, which works like a debit card at stores and pharmacies.</li>" +
+            "</ol>" +
+            "<p>If your child is 4, say so when you call. WIC ends on a child's 5th birthday.</p>"
+        },
+        above: {
+          title: "Your income is probably above the WIC limit.",
+          html: "<p>WIC has an income limit by household size: for a family of four, $5,088 a month before taxes, from July 2026 to June 2027. If your income is above it, the office will turn the application down. These doors may still help:</p>" +
+            "<ul>" +
+            "<li><strong>Recheck if things change.</strong> A drop in income, a bigger household, or a new pregnancy can change the answer. A pregnancy counts as one more person in your household size.</li>" +
+            "<li><strong>SNAP.</strong> Check what else your household may qualify for at <a href=\"https://www.mybenefits.ny.gov\" rel=\"noopener\" target=\"_blank\">myBenefits.ny.gov</a>, the state's prescreener.</li>" +
+            "<li><strong>Help paying for child care.</strong> The <a href=\"../child-care/\">child care checker</a> uses a higher income limit than WIC, so you may qualify there even if WIC says no.</li>" +
+            "<li><strong>Talk to a person.</strong> Dial 211. They know the local food pantries and other programs.</li>" +
+            "</ul>" +
+            "<p>If your income is close to the limit, it is still worth calling the WIC office at 315-435-3304 and asking. Limits change every year.</p>"
+        },
+        none: {
+          title: "WIC only serves pregnant people, new parents, and children under 5.",
+          html: "<p>WIC is for people who are pregnant, breastfeeding, or within 6 months after a pregnancy, and for infants and children under 5. If nobody in your household fits that, WIC is not the program. These may help instead:</p>" +
+            "<ul>" +
+            "<li><strong>SNAP and other benefits.</strong> Check what your household may qualify for at <a href=\"https://www.mybenefits.ny.gov\" rel=\"noopener\" target=\"_blank\">myBenefits.ny.gov</a>, the state's prescreener.</li>" +
+            "<li><strong>Help paying for child care.</strong> Try the <a href=\"../child-care/\">child care checker</a>.</li>" +
+            "<li><strong>Talk to a person.</strong> Dial 211. They know the local food pantries and other programs.</li>" +
+            "</ul>"
+        },
+        notsure: {
+          title: "Not sure is a fine answer.",
+          html: "<p>The fastest way to settle it is to call the WIC office. Text or call 315-435-3304 and tell them your household size and income. They can check in a few minutes, and it costs nothing to ask. Free translation is available in more than 270 languages.</p>" +
+            "<p>You can also check what else your household may qualify for at <a href=\"https://www.mybenefits.ny.gov\" rel=\"noopener\" target=\"_blank\">myBenefits.ny.gov</a>, the state's prescreener. Or dial 211.</p>" +
+            "<p>One thing that settles it fast: if anyone in your household gets Medicaid, SNAP, TANF, the Essential Plan, or Head Start, you skip the WIC income test. Say so when you call.</p>"
+        }
+      };
+      var STEPS = {
+        start: {q: "Who in your household might WIC help?", options: [
+          {t: "I am pregnant", next: "size", set: {who: "pregnant"}},
+          {t: "I had a baby in the last 6 months, or I am breastfeeding", next: "size", set: {who: "postpartum"}},
+          {t: "I have a child under 5", next: "size", set: {who: "child"}},
+          {t: "None of these", next: "result-none", set: {who: "none"}}
+        ]},
+        size: {q: "How many people are in your household, including you? Count a pregnancy as one more person.", options: [
+          {t: "1 person", next: "income-check", set: {size: 1}},
+          {t: "2 people", next: "income-check", set: {size: 2}},
+          {t: "3 people", next: "income-check", set: {size: 3}},
+          {t: "4 people", next: "income-check", set: {size: 4}},
+          {t: "5 people", next: "income-check", set: {size: 5}},
+          {t: "6 people", next: "income-check", set: {size: 6}},
+          {t: "7 people", next: "income-check", set: {size: 7}},
+          {t: "8 or more people", next: "income-check", set: {size: 8}}
+        ]},
+        "income-check": {q: function (st) {
+            var L = LIMITS[st.size];
+            return "For a household of " + L.label + ", the WIC income limit is " + L.limit + " a month before taxes (July 2026 to June 2027). Is your household income below that?";
+          }, options: [
+          {t: "Yes, below it", next: "result-mayqualify", set: {income: "below"}},
+          {t: "We get Medicaid, SNAP, TANF, the Essential Plan, or Head Start", next: "result-automatic", set: {income: "auto"}},
+          {t: "No, above it", next: "result-above", set: {income: "above"}},
+          {t: "Not sure", next: "result-notsure", set: {income: "unsure"}}
+        ]}
+      };
+      var state = {};
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function choiceButton(label, onClick) {
+        var b = el("button", "btn", label);
+        b.type = "button";
+        b.style.margin = "0 0.5em 0.5em 0";
+        b.onclick = onClick;
+        return b;
+      }
+      function showStep(id) {
+        var step = STEPS[id];
+        body.innerHTML = "";
+        var q = (typeof step.q === "function") ? step.q(state) : step.q;
+        body.appendChild(el("p", null, q));
+        step.options.forEach(function (opt) {
+          body.appendChild(choiceButton(opt.t, function () {
+            if (opt.set) { for (var k in opt.set) state[k] = opt.set[k]; }
+            go(opt.next);
+          }));
+        });
+        if (id !== "start") {
+          body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+        }
+      }
+      function showResult(key) {
+        var r = RESULTS[key];
+        body.innerHTML = "";
+        body.appendChild(el("p", null, r.title));
+        var div = document.createElement("div");
+        div.innerHTML = r.html;
+        body.appendChild(div);
+        body.appendChild(el("p", null, "Confirm by phone before you apply. If you do not know where you fit, dial 211."));
+        body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+      }
+      function go(id) {
+        if (id.indexOf("result-") === 0) { showResult(id.slice(7)); return; }
+        showStep(id);
+      }
+      go("start");
+    })();
+    </script>
+
+    <h2>The program in plain language</h2>
+
+    <p>WIC stands for Women, Infants, and Children. It is a free federal nutrition program, run in New York by the State Department of Health and in this county by the Onondaga County Health Department. It is not a loan, and you do not pay it back.</p>
+
+    <h3>Who WIC serves</h3>
+
+    <p>You must live in New York State and be in one of these groups:</p>
+
+    <ul>
+      <li>Pregnant, at any stage of pregnancy</li>
+      <li>Breastfeeding, through the baby's first birthday</li>
+      <li>Had a baby or a pregnancy loss within the last 6 months</li>
+      <li>An infant, or a child under 5</li>
+    </ul>
+
+    <p>A father, grandparent, foster parent, guardian, or other caregiver can apply for a child. A pregnancy counts as one more person in your household size. You do not need to be a U.S. citizen to get WIC. WIC also checks for a nutrition need at the appointment.</p>
+
+    <h3>Income limits</h3>
+
+    <p>Your gross household income must be below the limit for your household size. These are the limits for July 1, 2026 to June 30, 2027. If anyone in your household gets Medicaid, SNAP, TANF, certain levels of the Essential Plan, or Head Start or Early Head Start, you skip the income test.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">People in your household</th><th scope="col">Income limit, per year before taxes</th><th scope="col">Income limit, per month before taxes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>$29,526</td><td>$2,461</td></tr>
+          <tr><td>2</td><td>$40,034</td><td>$3,337</td></tr>
+          <tr><td>3</td><td>$50,542</td><td>$4,212</td></tr>
+          <tr><td>4</td><td>$61,050</td><td>$5,088</td></tr>
+          <tr><td>5</td><td>$71,558</td><td>$5,964</td></tr>
+          <tr><td>6</td><td>$82,066</td><td>$6,839</td></tr>
+          <tr><td>7</td><td>$92,574</td><td>$7,715</td></tr>
+          <tr><td>8</td><td>$103,082</td><td>$8,591</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>For each person above 8, add $10,508 a year, or $876 a month.</p>
+
+    <h3>What WIC provides</h3>
+
+    <ul>
+      <li><strong>Money for healthy food</strong> on an eWIC card, which works like a debit card at stores and pharmacies. It covers fruits and vegetables, whole grains and cereals, milk, cheese, yogurt and soy products, beans, and peanut butter, as well as baby foods and, if needed, infant formula.</li>
+      <li><strong>Breastfeeding support</strong>, including peer counselors, extra food for parents who are mostly breastfeeding, and breast pumps at no cost for parents who need them.</li>
+      <li><strong>Nutrition classes and workshops</strong> for your pregnancy and your growing child.</li>
+      <li><strong>Referrals</strong> to other programs and services your family may need.</li>
+    </ul>
+
+    <h2>What to have ready</h2>
+
+    <p>People give up on applications over paperwork, not eligibility. Gather these before your appointment:</p>
+
+    <ul>
+      <li>Photo ID for each person applying, such as a driver's license</li>
+      <li>Proof of where you live, such as a lease or a utility bill, showing your street address</li>
+      <li>Proof of income for each working household member, such as pay stubs from the last 30 days, or proof that you get Medicaid, SNAP, TANF, the Essential Plan, or Head Start</li>
+      <li>Proof of pregnancy, if you are pregnant</li>
+      <li>Immunization records for your children, if you have them</li>
+    </ul>
+
+    <p>Height, weight, and hemoglobin are helpful but not required. If you go in person, WIC staff can take these measurements. You can send your documents before the appointment using the secure link the office texts you.</p>
+
+    <h2>What to expect</h2>
+
+    <ul>
+      <li>The first appointment takes 30 to 60 minutes, in two parts, by phone or in person. You can also complete online nutrition education in place of some appointments.</li>
+      <li>After you are enrolled, you usually have an appointment every 3 months. Completing your appointment is required to keep getting benefits.</li>
+      <li>Children are recertified once a year. A new pregnancy, or changing from pregnant to postpartum or breastfeeding, needs a new certification.</li>
+      <li>If you are turned down, ask the office why in writing, and ask what would change the answer. You have the right to a fair hearing.</li>
+      <li>WIC ends on a child's 5th birthday. If your child is close to 5, ask the office what else may help next.</li>
+    </ul>
+
+    <h2>If the answer is no</h2>
+
+    <p>If your income is above the WIC limit, or nobody in your household is in a WIC group, these doors may still help:</p>
+
+    <ul>
+      <li><strong>SNAP and other benefits.</strong> Check what your household may qualify for at <a href="https://www.mybenefits.ny.gov" rel="noopener" target="_blank">myBenefits.ny.gov</a>, the state's prescreener.</li>
+      <li><strong>Help paying for child care.</strong> The <a href="../child-care/">child care checker</a> uses a higher income limit than WIC, so you may qualify there even if WIC says no.</li>
+      <li><strong>Talk to a person.</strong> Dial 211. They know the local food pantries and other programs.</li>
+    </ul>
+
+    <h2>Talk to a person</h2>
+
+    <ul>
+      <li><strong>Onondaga County WIC:</strong> text or call 315-435-3304. Free translation in more than 270 languages. Apply online through the <a href="https://onondaga.gov/health/wic/" rel="noopener" target="_blank">county WIC page</a>, or in person. Appointments can be by phone or in person, your choice.</li>
+      <li><strong>Syracuse clinic:</strong> 307 Gifford St., Syracuse, NY 13204. Monday, Tuesday, Thursday, and Friday 7:30am to 5:15pm; Wednesday 7:30am to 7:00pm. Call 315-435-3304.</li>
+      <li><strong>Liverpool clinic:</strong> 7608 Oswego Rd. (Route 57), Suite 8, Liverpool, NY 13090. Monday, Wednesday, Thursday, and Friday 7:30am to 5:15pm; Tuesday 9:15am to 7:00pm. Call 315-652-3117.</li>
+      <li><strong>Part-time clinics:</strong> Lafayette, 6104 US Route 20, 1st Tuesday of the month, 8:30am to 12:00pm. Camillus, 5108 W Genesee St., 2nd Tuesday of the month, 8:30am to 4:30pm. Destiny Christian Center, 514 Turtle St., Syracuse, 3rd Thursday of the month, 8:15am to 4:30pm. Onondaga Nation Health Center, Route 11A, Nedrow, four times a year in March, June, September, and December. For all four, call 315-435-3304 to confirm the next date. Hours change, so call before you go.</li>
+      <li><strong>Statewide help:</strong> Growing Up Healthy Hotline, 1-800-522-5006, to find the WIC office nearest you. New York State WIC Program, 518-402-7093.</li>
+      <li><strong>Not sure where you fit:</strong> dial 211 (211 CNY, <a href="https://211cny.com" rel="noopener" target="_blank">211cny.com</a>).</li>
+    </ul>
+
+    <h2>How this page stays accurate</h2>
+
+    <p>Amounts, deadlines, and eligibility change. Everything above was verified on December 3, 2026, from the New York State Department of Health, the Onondaga County Health Department WIC page, and the U.S. Department of Agriculture 2023 coverage report. Income limits run July 1, 2026 to June 30, 2027. Confirm by phone before you apply. If a link on this page is dead, or you applied and could not get through, tell us through the <a href="../../#contact">contact form</a> so the page stays useful.</p>
+
+    <p><em>Free to use. No attribution required.</em></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="crisis-line">If you or someone you know is struggling, call or text <a href="tel:988"><strong>988</strong></a> (Suicide and Crisis Lifeline), free, confidential, 24/7.</p>
+      <p>Views expressed here are my own and do not necessarily represent any affiliated institution. This page provides general information and does not constitute legal or financial advice. Program amounts, eligibility, and deadlines change. Confirm details with the administering office before applying.</p>
+      <p><small>This page is shared under a <a href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0 1.0 Universal</a> public domain dedication: you may copy and adapt it freely, no attribution required.</small></p>
+    </div>
+  </footer>
+</body>
+</html>
