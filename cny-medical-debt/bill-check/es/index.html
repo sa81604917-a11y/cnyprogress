@@ -39,7 +39,7 @@
       <a class="site-title" href="../../../">Sunny Aslam, MD</a>
       <nav class="site-nav" aria-label="Principal">
         <a href="../../../">Inicio</a>
-        <a href="../../../find-help/">Buscar ayuda</a>
+        <a href="../../../find-help/es/">Buscar ayuda</a>
         <a href="../../../county-grants/">Subvenciones del condado</a>
         <a href="../../">Deuda médica</a>
         <a href="../../../data-center-deals/">Data Center Toolkit</a>
@@ -55,7 +55,7 @@
   <main class="wrap">
     <p class="lang-note"><a href="../">English version (all 50 states)</a></p>
     <h1>Revisión de facturas médicas</h1>
-    <p class="updated">Herramienta gratuita para neoyorquinos &middot; Solo Nueva York &middot; Actualizada en octubre de 2026</p>
+    <p class="updated">Herramienta gratuita para neoyorquinos &middot; Solo Nueva York &middot; Actualizada en noviembre de 2026</p>
 
     <div class="privacy-note">
       <strong>Privado por diseño.</strong> Todo lo que ingrese permanece en su navegador, en su propio dispositivo. No se envía a ningún lado, no se almacena y nadie lo ve. No ingrese su nombre, fecha de nacimiento ni ningún número de cuenta o factura. Esta herramienta no los necesita ni los quiere.
@@ -112,7 +112,7 @@
         <input type="number" id="householdSize" min="1" max="15" step="1" inputmode="numeric" value="1">
 
         <label for="income">¿Aproximadamente cuánto gana su hogar al año, antes de impuestos? ($)</label>
-        <p class="hint">Un número aproximado está bien. Solo se usa para verificar los límites de ayuda financiera.</p>
+        <p class="hint">Un número aproximado está bien. Solo se usa para verificar los límites de ayuda financiera. Usa las pautas federales de pobreza de 2026.</p>
         <input type="number" id="income" min="0" step="100" inputmode="decimal" placeholder="p. ej. 45000">
       </fieldset>
 
@@ -145,7 +145,7 @@
     <div class="callout">
       <h3>¿Necesita una persona, no una herramienta?</h3>
       <p><strong>En el centro de Nueva York:</strong> ACR Health es un recurso local de Community Health Advocates. Community Health Advocates es el programa designado de asistencia al consumidor de atención médica del estado de Nueva York y ofrece ayuda gratuita con facturas médicas, problemas de seguro y deuda médica.<br>
-      <strong>ACR Health:</strong> <a href="tel:13154752430">315-475-2430</a> &middot; <a href="https://acrhealth.org/">acrhealth.org</a> &middot; 627 W. Genesee Street, Syracuse (lunes a viernes, 8:30 AM&ndash;4:30 PM)</p>
+      <strong>ACR Health:</strong> <a href="tel:13154752430">315-475-2430</a> &middot; <a href="https://acrhealth.org/">acrhealth.org</a> &middot; 627 W. Genesee Street, Syracuse (lunes a viernes, de 8:30 AM a 4:30 PM)</p>
       <p><strong>En el resto del estado de Nueva York:</strong> Community Health Advocates ayuda a los neoyorquinos en todo el estado sin costo.<br>
       <strong>Línea de ayuda de CHA:</strong> <a href="tel:18886145400">1-888-614-5400</a> &middot; <a href="https://communityhealthadvocates.org/">communityhealthadvocates.org</a></p>
     </div>
@@ -155,7 +155,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="crisis-line">Si tú o alguien que conoces está en crisis, llama o envía un mensaje de texto al <a href="tel:988"><strong>988</strong></a> (Línea de Prevención del Suicidio y Crisis): gratis, confidencial, las 24 horas.</p>
+      <p class="crisis-line">Si usted o alguien que conoce está pasando por un momento difícil, llame o envíe un mensaje de texto al <a href="tel:988"><strong>988</strong></a> (Línea de Prevención del Suicidio y Crisis), gratis, confidencial, las 24 horas.</p>
       <p>Las opiniones expresadas aquí son las mías y no necesariamente representan a ninguna institución afiliada. Este sitio web ofrece información general y no establece una relación de tratamiento ni ofrece asesoría médica individual. La información compartida aquí es para educación general y no constituye asesoría médica, legal ni financiera individual.</p>
       <p><small> Esta herramienta se comparte bajo una <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es">dedicación al dominio público Creative Commons CC0 1.0 Universal</a>: puede copiarla y adaptarla libremente, sin necesidad de atribución.</small></p>
     </div>
@@ -231,7 +231,11 @@
         "Si la factura sería una dificultad, no cuesta nada preguntar.";
       faWarn = true;
     }
-    cards.push({ head: faHead, body: faBody, warn: faWarn });
+    // Fuentes legales de Nueva York (las mismas que usa la versión en inglés).
+    var faHtml = "<p>" + faBody + "</p>" +
+      '<p class="hint">Fuentes legales: <a href="https://ag.ny.gov/press-release/2026/attorney-general-james-releases-guidance-help-new-yorkers-access-hospital">ag.ny.gov</a>, ' +
+      '<a href="https://www.lohud.com/story/news/2026/08/24/hospital-bill-financial-assistance-free-discounted-care/91437417007/">lohud.com</a>.</p>';
+    cards.push({ head: faHead, body: faHtml, warn: faWarn, html: true });
 
     // ---- 2. Monto estimado ----
     var estBody;
@@ -254,7 +258,7 @@
         estBody += " <strong>Nota:</strong> el monto que debe es mayor que el total facturado, lo cual es inusual. Solo eso amerita una llamada a la oficina de facturación.";
       }
     }
-    cards.push({ head: "Su monto estimado", body: estBody, warn: false, html: true });
+    cards.push({ head: "Su monto estimado (Nueva York)", body: estBody, warn: false, html: true });
 
     // ---- 3. Señales de alerta y próximos pasos ----
     var steps = [];
@@ -267,7 +271,7 @@
     if (insured === "yes" && eob === "none") {
       steps.push("<strong>Busque su Explicación de Beneficios.</strong> Su aseguradora debió enviarle una por esta atención. Muestra lo que pagó la aseguradora y lo que realmente es su parte. Revise el sitio web de su aseguradora o llame al número de su tarjeta.");
     }
-    if (faApplied === "no" && income > 0 && pctFpl <= 400) {
+    if (faApplied === "no" && income > 0) {
       steps.push("<strong>Solicite ahora la asistencia financiera del hospital.</strong> Según la ley de Nueva York, el hospital debe tener una política escrita y una solicitud. Pida ambas a la oficina de asistencia financiera. Puede solicitarla incluso después de recibir la factura.");
     }
     if (insured === "no") {
@@ -303,7 +307,7 @@
         : "por encima de los límites de ingresos estándar (más del 400% del nivel de pobreza)")
       : "no evaluado (no se ingresó el ingreso)";
     var summaryLines = [
-      "Resumen de revisión de factura (" + new Date().toLocaleDateString("es-US") + ")",
+      "Resumen de revisión de factura (Nueva York, " + new Date().toLocaleDateString("es-US") + ")",
       "- Tipo de atención: " + (careLabels[document.getElementById("careType").value] || "Otra cosa"),
       "- Total facturado: " + money(billed),
       "- Monto que la factura dice que debo: " + money(owe),
