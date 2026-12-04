@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script data-goatcounter="https://cnyprogress.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script defer data-domain="sa81604917-a11y.github.io" src="https://plausible.io/js/script.js"></script>
+  <title>Could I Get Help Buying Food? (SNAP)</title>
+  <meta name="description" content="A short checker for Onondaga County: see if you may qualify for SNAP food benefits, what the income limits are, how to apply, and who to call for help.">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="../../">Sunny Aslam, MD</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../../">Home</a>
+        <a href="../../find-help/">Find Help</a>
+        <a href="../../county-grants/">County Grants</a>
+        <a href="../../cny-medical-debt/">Medical Debt</a>
+        <a href="../../data-center-deals/">Data Center Toolkit</a>
+        <a href="../../ai-safety/">AI Safety</a>
+        <a href="../../addiction-and-access/">Addiction &amp; Access</a>
+        <a href="../../news-updates/">News</a>
+        <a href="../../about-me/">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Could I Get Help Buying Food? (SNAP)</h1>
+    <p class="updated">Verified December 4, 2026. Part of <a href="../">Find Help in CNY</a>.</p>
+
+    <p>SNAP, the Supplemental Nutrition Assistance Program, puts money on an EBT card each month to buy food at grocery stores. The card works like a debit card. It is not a loan, and you do not pay it back. In New York, about 877,000 people who were likely eligible were not enrolled in 2024, leaving about $1.1 billion in federal food benefits unclaimed each year. This page helps you check if you may be one of them, then shows you how to apply.</p>
+
+    <div class="callout">
+      <h2>Rules are changing. Read this first if you already get SNAP</h2>
+      <p>A federal law signed July 4, 2025, known as H.R.1, changed SNAP. It widened work requirements and narrowed who can get benefits. The New York Health Foundation estimates more than 300,000 New York households are at risk of losing some or all of their SNAP benefits by the end of 2026. If you already get SNAP, answer your mail from DSS, go to your interview, and report changes on time. If you lost benefits under the new work rules, you can reapply. The current 36 month count started October 1, 2026, so earlier months do not count against you now. Ask DSS or a navigator what the new rules mean for you. Do not assume you are out for good.</p>
+    </div>
+
+    <div class="callout">
+      <h2>If you need food today</h2>
+      <p><strong>Do not wait for SNAP to eat.</strong> Food pantries can help right away, with no application like SNAP. Find one near you at <a href="https://syracusefoodaccess.com" rel="noopener" target="_blank">syracusefoodaccess.com</a>, or dial 211 and ask for the nearest pantry. You can use a pantry and still apply for SNAP.</p>
+      <p><strong>Very low on money?</strong> Tell DSS when you apply. You may qualify for expedited SNAP, with a first benefit within 7 days. See the checker below.</p>
+    </div>
+
+    <div class="callout" id="quiz">
+      <h2>Check in three questions</h2>
+      <p>Answer three quick questions. Nothing you tap leaves your browser. No name, no email, nothing saved. This checker is a rough guide, not a decision. Only the county can say if you qualify.</p>
+      <div id="quiz-body"></div>
+      <noscript><p>Turn on JavaScript to use the checker, or read the program details below and call Onondaga County DSS at 315-435-2700.</p></noscript>
+    </div>
+
+    <script>
+    (function () {
+      var body = document.getElementById("quiz-body");
+      if (!body) return;
+      var LIMITS = {
+        1: {label: "1", limit: "$1,729"},
+        2: {label: "2", limit: "$2,345"},
+        3: {label: "3", limit: "$2,960"},
+        4: {label: "4", limit: "$3,575"},
+        5: {label: "5", limit: "$4,191"},
+        6: {label: "6", limit: "$4,806"},
+        7: {label: "7", limit: "$5,421"},
+        8: {label: "8 or more", limit: "$6,037"}
+      };
+      var RESULTS = {
+        expedited: {
+          title: "You may qualify, and you may get help fast. Apply now.",
+          html: "<p>This is not a promise. Only the county can decide. But on your answers, you fit the basic income rule and you need food now, so apply right away and tell DSS you need expedited help.</p>" +
+            "<p><strong>What expedited means:</strong> if your household has less than $150 in monthly gross income and $100 or less in cash and bank accounts, or your income plus cash is less than your rent and utilities, or you are a migrant or seasonal farmworker with little or no money, your first benefit must be available within 7 calendar days of the day you apply. Onondaga County says its first benefit can arrive within 5 days. You still have to finish the full application and interview.</p>" +
+            "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>Apply online at <a href=\"https://www.mybenefits.ny.gov\" rel=\"noopener\" target=\"_blank\">myBenefits.ny.gov</a>, or go to DSS, 421 Montgomery St., 2nd floor, Syracuse, Monday to Friday, 8am to 4pm. You can also call 315-435-2700 to ask for an application by mail.</li>" +
+            "<li>Say the words \"expedited SNAP\" when you apply, and say you have little or no money for food.</li>" +
+            "<li>Use a food pantry while you wait. Find one at <a href=\"https://syracusefoodaccess.com\" rel=\"noopener\" target=\"_blank\">syracusefoodaccess.com</a>, or dial 211.</li>" +
+            "</ol>" +
+            "<p>If a navigator can help you apply, that is free. See \"Talk to a person\" below.</p>"
+        },
+        may: {
+          title: "You may qualify. Apply, it costs nothing to check.",
+          html: "<p>This is not a promise. Only the county can decide. But on your answers, you fit the basic income rule, so apply. The only way to know for sure is to file an application.</p>" +
+            "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>Apply online at <a href=\"https://www.mybenefits.ny.gov\" rel=\"noopener\" target=\"_blank\">myBenefits.ny.gov</a>, in person at DSS, 421 Montgomery St., 2nd floor, Syracuse, Monday to Friday, 8am to 4pm, or by phone at 315-435-2700 to ask for an application by mail.</li>" +
+            "<li>Gather the documents in the checklist below before you apply.</li>" +
+            "<li>Complete the interview. It can be by phone or in person, whichever you prefer. The county decides within 30 days of getting your application.</li>" +
+            "</ol>" +
+            "<p>Your benefit depends on your income and expenses after deductions. Most households get less than the maximum. The maximums are in the table below.</p>"
+        },
+        above: {
+          title: "Your income is probably above the basic limit, but do not stop here.",
+          html: "<p>The basic limit is only one of three limits New York uses. The limit is higher if someone in your household works for pay, is 60 or older or disabled, or you pay for child care. See the full table below. Deductions for rent, utilities, child care, and medical costs can also bring your countable income down.</p>" +
+            "<p><strong>What to do:</strong></p>" +
+            "<ul>" +
+            "<li>Check the full income table below against your situation. If any higher limit fits you, apply.</li>" +
+            "<li>Ask a SNAP Navigator to check your numbers for free. They can tell you if you may be eligible. Find one at <a href=\"https://hungersolutionsny.org/find-food-help/\" rel=\"noopener\" target=\"_blank\">hungersolutionsny.org/find-food-help</a>.</li>" +
+            "<li>Use a food pantry now, and ask about WIC if you have a child under 5 or are pregnant. Dial 211 for both.</li>" +
+            "<li>If your income drops, apply then. You can apply any time of year.</li>" +
+            "</ul>"
+        },
+        urgentabove: {
+          title: "You need food now. Get pantry help today, and still get your numbers checked.",
+          html: "<p><strong>First, food today.</strong> Find a pantry at <a href=\"https://syracusefoodaccess.com\" rel=\"noopener\" target=\"_blank\">syracusefoodaccess.com</a>, or dial 211 and ask for the nearest pantry. Pantries do not need a SNAP application.</p>" +
+            "<p>Your income looks above the basic SNAP limit, but that limit is only one of three. The limit is higher if someone in your household works for pay, is 60 or older or disabled, or you pay for child care. Deductions for rent, utilities, and child care can also bring your countable income down. Ask a SNAP Navigator to check your numbers for free at <a href=\"https://hungersolutionsny.org/find-food-help/\" rel=\"noopener\" target=\"_blank\">hungersolutionsny.org/find-food-help</a>, or call DSS at 315-435-2700. If your income drops, apply for SNAP then.</p>"
+        },
+        urgentunsure: {
+          title: "You need food now. Get pantry help today, and let a person check SNAP for you.",
+          html: "<p><strong>First, food today.</strong> Find a pantry at <a href=\"https://syracusefoodaccess.com\" rel=\"noopener\" target=\"_blank\">syracusefoodaccess.com</a>, or dial 211 and ask for the nearest pantry.</p>" +
+            "<p><strong>Next, SNAP.</strong> You do not have to figure out the income rules alone. A SNAP Navigator can check your numbers for free and help you apply. Find one at <a href=\"https://hungersolutionsny.org/find-food-help/\" rel=\"noopener\" target=\"_blank\">hungersolutionsny.org/find-food-help</a>. Or call DSS at 315-435-2700 and say you need food now and want to apply. If you qualify for expedited help, your first benefit must be available within 7 calendar days of the day you apply.</p>"
+        },
+        notsure: {
+          title: "Not sure is a fine answer.",
+          html: "<p>Check what you may qualify for at <a href=\"https://www.mybenefits.ny.gov\" rel=\"noopener\" target=\"_blank\">myBenefits.ny.gov</a>, the state's prescreener. Or call a person: a SNAP Navigator can check your numbers for free at <a href=\"https://hungersolutionsny.org/find-food-help/\" rel=\"noopener\" target=\"_blank\">hungersolutionsny.org/find-food-help</a>, or call DSS at 315-435-2700, or dial 211.</p>" +
+            "<p>One thing that settles it fast: if anyone in your household gets Temporary Assistance, Supplemental Security Income, or similar help, say so when you call. It can change which income test applies to you.</p>"
+        }
+      };
+      var STEPS = {
+        start: {q: "Do you have little or no money for food right now?", options: [
+          {t: "Yes, I need food now", next: "size", set: {urgent: "yes"}},
+          {t: "No, I can wait a bit", next: "size", set: {urgent: "no"}}
+        ]},
+        size: {q: "How many people are in your household, including you? Count people who buy and cook food together.", options: [
+          {t: "1 person", next: "income-check", set: {size: 1}},
+          {t: "2 people", next: "income-check", set: {size: 2}},
+          {t: "3 people", next: "income-check", set: {size: 3}},
+          {t: "4 people", next: "income-check", set: {size: 4}},
+          {t: "5 people", next: "income-check", set: {size: 5}},
+          {t: "6 people", next: "income-check", set: {size: 6}},
+          {t: "7 people", next: "income-check", set: {size: 7}},
+          {t: "8 or more people", next: "income-check", set: {size: 8}}
+        ]},
+        "income-check": {q: function (st) {
+            var L = LIMITS[st.size];
+            return "For a household of " + L.label + ", the basic SNAP gross income limit is " + L.limit + " a month before taxes (Oct 1, 2026 to Sep 30, 2027). The limit is higher if someone in your household works for pay, is 60 or older or disabled, or you pay for child care. Is your household income below the basic limit?";
+          }, options: [
+          {t: "Yes, below it", next: "result-pick", set: {income: "below"}},
+          {t: "No, above it", next: "result-pick", set: {income: "above"}},
+          {t: "Not sure", next: "result-pick", set: {income: "unsure"}}
+        ]}
+      };
+      var state = {};
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function choiceButton(label, onClick) {
+        var b = el("button", "btn", label);
+        b.type = "button";
+        b.style.margin = "0 0.5em 0.5em 0";
+        b.onclick = onClick;
+        return b;
+      }
+      function pickResult() {
+        if (state.income === "below") return state.urgent === "yes" ? "expedited" : "may";
+        if (state.income === "above") return state.urgent === "yes" ? "urgentabove" : "above";
+        return state.urgent === "yes" ? "urgentunsure" : "notsure";
+      }
+      function showStep(id) {
+        var step = STEPS[id];
+        body.innerHTML = "";
+        var q = (typeof step.q === "function") ? step.q(state) : step.q;
+        body.appendChild(el("p", null, q));
+        step.options.forEach(function (opt) {
+          body.appendChild(choiceButton(opt.t, function () {
+            if (opt.set) { for (var k in opt.set) state[k] = opt.set[k]; }
+            go(opt.next);
+          }));
+        });
+        if (id !== "start") {
+          body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+        }
+      }
+      function showResult(key) {
+        var r = RESULTS[key];
+        body.innerHTML = "";
+        body.appendChild(el("p", null, r.title));
+        var div = document.createElement("div");
+        div.innerHTML = r.html;
+        body.appendChild(div);
+        body.appendChild(el("p", null, "Confirm by phone before you apply. If you do not know where you fit, dial 211."));
+        body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+      }
+      function go(id) {
+        if (id === "result-pick") { showResult(pickResult()); return; }
+        if (id.indexOf("result-") === 0) { showResult(id.slice(7)); return; }
+        showStep(id);
+      }
+      go("start");
+    })();
+    </script>
+
+    <h2>The program in plain language</h2>
+
+    <p>SNAP is a federal program run in New York by the state Office of Temporary and Disability Assistance, known as OTDA, through your county DSS. Benefits go on an EBT card each month. You can use them at grocery stores and farmers markets that take EBT, and for approved online grocery orders. You cannot use them for alcohol, tobacco, vitamins, medicines, hot prepared food, or non-food items. Most households get less than the maximum. Your amount depends on your income and expenses after deductions.</p>
+
+    <h3>Income limits</h3>
+
+    <p>New York does not use one income limit. It uses three gross income limits, and the one that applies depends on your household. Gross income is income before taxes or other deductions. Net income is what is left after deductions the program allows, such as rent, utilities, child care, and medical costs for older or disabled members. Households that do not meet the gross test may still need to pass the net test. The figures below run from October 1, 2026 to September 30, 2027.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">People in your household</th><th scope="col">Gross limit, per month, no earned income (130%)</th><th scope="col">Gross limit, per month, with earned income (150%)</th><th scope="col">Gross limit, per month, older or disabled member, or child care costs (200%)</th><th scope="col">Net limit, per month (100%)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>$1,729</td><td>$1,995</td><td>$2,660</td><td>$1,330</td></tr>
+          <tr><td>2</td><td>$2,345</td><td>$2,705</td><td>$3,607</td><td>$1,804</td></tr>
+          <tr><td>3</td><td>$2,960</td><td>$3,415</td><td>$4,553</td><td>$2,277</td></tr>
+          <tr><td>4</td><td>$3,575</td><td>$4,125</td><td>$5,500</td><td>$2,750</td></tr>
+          <tr><td>5</td><td>$4,191</td><td>$4,835</td><td>$6,447</td><td>$3,224</td></tr>
+          <tr><td>6</td><td>$4,806</td><td>$5,545</td><td>$7,393</td><td>$3,697</td></tr>
+          <tr><td>7</td><td>$5,421</td><td>$6,255</td><td>$8,340</td><td>$4,170</td></tr>
+          <tr><td>8</td><td>$6,037</td><td>$6,965</td><td>$9,287</td><td>$4,644</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>For each person above 8, add $616 to the 130% limit, $710 to the 150% limit, $947 to the 200% limit, and $474 to the net limit. If everyone in your household is 60 or older or disabled, the county may look only at net income. Ask DSS or a navigator. Most households no longer have to pass a savings or resource test to get SNAP.</p>
+
+    <h3>Maximum monthly benefit</h3>
+
+    <p>These are the most a household can get. Most households get less, because the benefit drops as net income rises. The minimum benefit for one and two person households is $25 a month.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">People in your household</th><th scope="col">Maximum benefit, per month</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>$306</td></tr>
+          <tr><td>2</td><td>$562</td></tr>
+          <tr><td>3</td><td>$808</td></tr>
+          <tr><td>4</td><td>$1,023</td></tr>
+          <tr><td>5</td><td>$1,217</td></tr>
+          <tr><td>6</td><td>$1,463</td></tr>
+          <tr><td>7</td><td>$1,616</td></tr>
+          <tr><td>8</td><td>$1,841</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>For each person above 8, add $225 a month. The total is capped at $3,887 a month for very large households.</p>
+
+    <h3>Who can get SNAP</h3>
+
+    <ul>
+      <li><strong>Anyone can apply.</strong> You do not need to be sure you qualify to file an application.</li>
+      <li><strong>Citizens and some lawfully present immigrants can get SNAP.</strong> The list of which immigrants qualify narrowed under the federal law signed July 4, 2025. For example, New York City's human resources agency notes that refugees and people granted asylum lost SNAP eligibility on April 1, 2026. If immigration status is a worry, ask a navigator or DSS before you decide not to apply.</li>
+      <li><strong>Parents who do not qualify can still apply for their eligible children.</strong> Only the people applying for benefits need a Social Security number, or proof they applied for one.</li>
+      <li><strong>College students have extra rules.</strong> A student in college at least half time, age 18 to 49, must also meet one extra condition, such as working at least 20 hours a week, being in work study, caring for a young child, or being in a qualifying career program at SUNY, CUNY, or an Educational Opportunity Center. Ask a navigator if you are a student.</li>
+      <li><strong>Work rules apply to many adults.</strong> Most adults age 16 to 59 must follow general SNAP work rules. Adults age 18 to 64 without a child under 14 in the household may also face the ABAWD time limit: 80 hours a month of work, training, or volunteering, or benefits stop after 3 months in a 36 month period. Many people are excused, for example if they are pregnant, care for a young child or an incapacitated person, get disability benefits, or cannot work 80 hours a month for a health reason. Onondaga County has no waiver from this rule. If you think you should be excused, tell DSS right away.</li>
+    </ul>
+
+    <h2>How to apply</h2>
+
+    <ul>
+      <li><strong>Online:</strong> apply at <a href="https://www.mybenefits.ny.gov" rel="noopener" target="_blank">myBenefits.ny.gov</a>. You can also check your case there.</li>
+      <li><strong>In person:</strong> DSS, TA/SNAP Intake, 2nd floor, John H. Mulroy Civic Center, 421 Montgomery St., Syracuse. Monday to Friday, 8am to 4pm. You can fill in an application the same day if you have your name, address, phone number, and signature on it.</li>
+      <li><strong>By phone:</strong> call DSS at 315-435-2700 to ask for an application by mail. You can return it by mail or drop it off in person.</li>
+      <li><strong>By mail or fax:</strong> print an application from OTDA, or ask DSS to mail you one.</li>
+      <li><strong>Upload documents:</strong> use the NYDocSubmit app, free in the Apple App Store and Google Play, to send documents to DSS securely.</li>
+    </ul>
+
+    <h2>What to have ready</h2>
+
+    <p>People give up on applications over paperwork, not eligibility. Gather these before you apply:</p>
+
+    <ul>
+      <li>Photo ID for each household member</li>
+      <li>Proof of where you live, such as a lease, a rent receipt, or a utility bill</li>
+      <li>Pay stubs for the most recent four weeks, or other proof of income, for everyone in the household</li>
+      <li>Proof of other income, such as Social Security, disability, unemployment, or child support</li>
+      <li>Proof of rent or mortgage, heating and utility costs</li>
+      <li>Proof of child care costs, if you pay for child care</li>
+      <li>Medical bills, if someone in the household is 60 or older or disabled</li>
+      <li>Immigration papers, if you are not a U.S. citizen</li>
+      <li>Social Security numbers for the people applying for benefits, or proof they applied for one</li>
+    </ul>
+
+    <p>This page never asks for your Social Security number or any document. Only give those to DSS or through myBenefits or NYDocSubmit.</p>
+
+    <h2>What to expect</h2>
+
+    <ul>
+      <li>After you apply, you will have an interview. It can be by phone or in person, whichever you prefer.</li>
+      <li>The county decides within 30 days of getting your application. If it needs more paperwork, it will tell you what is missing.</li>
+      <li>If you qualify for expedited help, your first benefit must be available within 7 calendar days of the day you apply. Onondaga County says its first benefit can arrive within 5 days.</li>
+      <li>If you qualify, benefits go on an EBT card each month. Keep your card and PIN safe. Never share your PIN. DSS will never ask for it by phone, text, or email.</li>
+      <li>Report changes in income within 10 days after the end of the month the change happened.</li>
+      <li>You will need to recertify, or renew, before your benefits end. Send the recertification application 30 days before your benefits are set to expire.</li>
+      <li>If you are turned down, ask DSS why in writing, and ask what would change the answer. You can ask for a fair hearing to appeal.</li>
+    </ul>
+
+    <h2>If the answer is no</h2>
+
+    <p>If your income is above the limit, or you are turned down, these doors may still help:</p>
+
+    <ul>
+      <li><strong>Food pantries.</strong> Find one near you at <a href="https://syracusefoodaccess.com" rel="noopener" target="_blank">syracusefoodaccess.com</a>, or dial 211. The Food Bank of Central New York supplies pantries across the county.</li>
+      <li><strong>WIC.</strong> If you are pregnant or have a child under 5, WIC can help with food, breastfeeding support, and referrals. Ask a navigator or dial 211.</li>
+      <li><strong>School meals and Summer EBT.</strong> Children 18 and under can get free summer meals at libraries, parks, and community centers. Summer EBT helps eligible families buy food in the summer.</li>
+      <li><strong>HEAP and utility help.</strong> If you get SNAP, you may also qualify for heating help and a monthly utility bill discount. See our <a href="../heat/">heat help page</a>.</li>
+      <li><strong>Reapply if things change.</strong> If your income drops, or someone in your household loses work, apply again. You can apply any time of year.</li>
+      <li><strong>Talk to a person.</strong> Dial 211. They know the local programs and can point you to the right one.</li>
+    </ul>
+
+    <h2>Talk to a person</h2>
+
+    <ul>
+      <li><strong>Onondaga County DSS, SNAP:</strong> 315-435-2700. Office at 421 Montgomery St., 2nd floor, Syracuse. Monday to Friday, 8am to 4pm. Apply online at <a href="https://www.mybenefits.ny.gov" rel="noopener" target="_blank">myBenefits.ny.gov</a>.</li>
+      <li><strong>SNAP Undercare (questions about an existing case):</strong> 315-435-2929.</li>
+      <li><strong>State OTDA hotline:</strong> 1-800-342-3009.</li>
+      <li><strong>SNAP Navigators (free, confidential help applying):</strong> Hunger Solutions New York runs the SNAP Navigator program, formerly the Nutrition Outreach and Education Program. Navigators can tell you if you may be eligible, help with documents, and help you complete and submit your application. Find one by ZIP code or county at <a href="https://hungersolutionsny.org/find-food-help/" rel="noopener" target="_blank">hungersolutionsny.org/find-food-help</a>.</li>
+      <li><strong>Not sure where you fit:</strong> dial 211 (211 CNY, <a href="https://211cny.com" rel="noopener" target="_blank">211cny.com</a>).</li>
+      <li><strong>Food near you now:</strong> <a href="https://syracusefoodaccess.com" rel="noopener" target="_blank">syracusefoodaccess.com</a>.</li>
+    </ul>
+
+    <h2>How this page stays accurate</h2>
+
+    <p>Amounts, deadlines, and eligibility change. Everything above was verified on December 4, 2026, from OTDA, Onondaga County DSS, Hunger Solutions New York, and the New York Health Foundation. Income limits and maximum benefits run from October 1, 2026 to September 30, 2027. One note: the OTDA SNAP page itself still showed the prior year figures when checked on December 4, 2026, so the 2026 to 2027 figures here come from the OTDA standards as published in the Hunger Solutions New York budgeting guide and confirmed against Erie County DSS and USDA figures. Confirm by phone before you apply. If a link on this page is dead, or you applied and could not get through, tell us through the <a href="../../#contact">contact form</a> so the page stays useful.</p>
+
+    <p><em>Free to use. No attribution required.</em></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="crisis-line">If you or someone you know is struggling, call or text <a href="tel:988"><strong>988</strong></a> (Suicide and Crisis Lifeline), free, confidential, 24/7.</p>
+      <p>Views expressed here are my own and do not necessarily represent any affiliated institution. This page provides general information and does not constitute legal or financial advice. Program amounts, eligibility, and deadlines change. Confirm details with the administering office before applying.</p>
+      <p><small>This page is shared under a <a href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0 1.0 Universal</a> public domain dedication: you may copy and adapt it freely, no attribution required.</small></p>
+    </div>
+  </footer>
+</body>
+</html>
