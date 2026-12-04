@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script data-goatcounter="https://cnyprogress.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script defer data-domain="sa81604917-a11y.github.io" src="https://plausible.io/js/script.js"></script>
+  <title>My Insurance Said No, or the Bill Is a Surprise</title>
+  <meta name="description" content="A short checker for Onondaga County: what to do about a surprise medical bill or a denied insurance claim, including New York surprise bill protections and the DFS external appeal process.">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="../../">Sunny Aslam, MD</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../../">Home</a>
+        <a href="../../find-help/">Find Help</a>
+        <a href="../../county-grants/">County Grants</a>
+        <a href="../../cny-medical-debt/">Medical Debt</a>
+        <a href="../../data-center-deals/">Data Center Toolkit</a>
+        <a href="../../ai-safety/">AI Safety</a>
+        <a href="../../addiction-and-access/">Addiction &amp; Access</a>
+        <a href="../../news-updates/">News</a>
+        <a href="../../about-me/">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>My Insurance Said No, or the Bill Is a Surprise</h1>
+    <p class="updated">Verified December 3, 2026. Part of <a href="../">Find Help in CNY</a>.</p>
+
+    <p>A surprise bill and a denied claim are two different problems, with different fixes. A surprise bill is when an out-of-network provider treats you at an in-network hospital, or your in-network doctor refers you to an out-of-network provider. A denial is when your plan refuses to pay for care, usually saying it was not medically necessary or was out of network. This page sorts your situation first, then shows you the route that fits.</p>
+
+    <div class="callout" id="quiz">
+      <h2>Check in two questions</h2>
+      <p>Answer two quick questions. Nothing you tap leaves your browser. No name, no email, nothing saved. This checker is a rough guide, not a decision. Only your plan and the Department of Financial Services can say what applies to you.</p>
+      <div id="quiz-body"></div>
+      <noscript><p>Turn on JavaScript to use the checker, or read the two routes below and call Community Health Advocates at 888-614-5400, option 3.</p></noscript>
+    </div>
+
+    <script>
+    (function () {
+      var body = document.getElementById("quiz-body");
+      if (!body) return;
+      var RESULTS = {
+        "surprise-ny": {
+          title: "This looks like a surprise bill under New York law. You should owe only your in-network cost-sharing.",
+          html: "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>Call your health plan and say: this is a surprise bill, the provider was out of network at an in-network facility. Ask them to reprocess it at in-network cost-sharing. Write down the date, the name of the person you spoke with, and the reference number.</li>" +
+            "<li>Send a Surprise Medical Bill Certification Form to your health plan and to the provider, with a copy of the bill. The form is on the Department of Financial Services surprise bills page. If your in-network doctor referred you to the out-of-network provider, you must send this form. In other surprise bill cases, you should send it.</li>" +
+            "<li>Do not pay the balance above your in-network cost-sharing while this is being sorted out.</li>" +
+            "<li>If the provider keeps billing you, file a complaint with the Department of Financial Services, or call Community Health Advocates at 888-614-5400, option 3, for free help.</li>" +
+            "</ol>" +
+            "<p>Under New York law, the rest of the bill is settled between the provider and the plan through the Department of Financial Services independent dispute resolution process. That dispute is not yours to pay.</p>"
+        },
+        "surprise-federal": {
+          title: "This looks like a surprise bill under the federal No Surprises Act. You should owe only your in-network cost-sharing.",
+          html: "<p>Your plan is self-funded by your employer or union, so federal law protects you instead of New York law. The rule is the same: you owe only your in-network copayment, coinsurance, or deductible.</p>" +
+            "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>Call your health plan and say: this is a surprise bill under the No Surprises Act, the provider was out of network at an in-network facility. Ask them to reprocess it at in-network cost-sharing. Write down the date, the name of the person you spoke with, and the reference number.</li>" +
+            "<li>Do not pay the balance above your in-network cost-sharing while this is being sorted out.</li>" +
+            "<li>If the provider keeps billing you, call the federal No Surprises Help Desk at 1-800-985-3059, or call Community Health Advocates at 888-614-5400, option 3, for free help.</li>" +
+            "</ol>" +
+            "<p>If you are covered under the New York State Empire Plan or the New York State Student Employee Health Plan, the New York surprise bill protections apply to you instead. Check your insurance card: if it says fully insured, New York law applies.</p>"
+        },
+        "surprise-uninsured": {
+          title: "You are uninsured, so a different dispute route applies.",
+          html: "<p>If you got a good faith estimate before the care and the bill came in at least $400 higher than that estimate, you can dispute it through the federal patient-provider dispute process. You must ask for the review within 120 days of getting the bill. An independent reviewer looks at the estimate, the bill, and information from the provider.</p>" +
+            "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>Find the good faith estimate and compare it with the bill.</li>" +
+            "<li>Call the federal No Surprises Help Desk at 1-800-985-3059 to start the dispute.</li>" +
+            "<li>Also check <a href=\"../hospital-bills/\">whether the hospital bill may qualify for financial assistance</a>. New York hospitals must offer free care under 200 percent of the poverty level and discounted care up to 400 percent.</li>" +
+            "</ol>" +
+            "<p>Community Health Advocates can help you with this too, at 888-614-5400, option 3. The help is free.</p>"
+        },
+        denial: {
+          title: "This is a denial. Appeal it, and watch the four month deadline.",
+          html: "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>File an internal appeal with your health plan first. Your denial letter tells you how. Ask your doctor to write a letter saying why the care was needed.</li>" +
+            "<li>If the plan still says no, you can appeal to the Department of Financial Services. This is called an external appeal. You must send it within 4 months of the plan's final adverse determination, the decision from your first internal appeal. If the plan offers a second level of internal appeal, you do not have to file one, but the 4 month clock still runs from the first decision.</li>" +
+            "<li>File online through the Department of Financial Services portal, or mail the application to the Department of Financial Services, 99 Washington Avenue, Box 177, Albany, NY 12210, or fax it to 1-800-332-2729. For help, call 1-800-400-8882.</li>" +
+            "<li>There may be a $25 fee, but no more than $75 in one plan year. There is no fee if you are covered under Medicaid, Child Health Plus, Family Health Plus, or the Essential Plan, or if the fee would be a hardship. The fee is returned to you if the appeal agent overturns the denial.</li>" +
+            "</ol>" +
+            "<p>A standard external appeal is decided within 30 days. An expedited appeal is decided within 72 hours, or 24 hours for a formulary drug, if a delay would seriously risk your health. Your doctor must complete a physician attestation for an expedited appeal.</p>"
+        },
+        both: {
+          title: "You have two problems to work, and they use two different routes.",
+          html: "<p><strong>For the surprise bill part:</strong> call your plan and say it is a surprise bill, and send a Surprise Medical Bill Certification Form to your plan and the provider with a copy of the bill. You should owe only your in-network cost-sharing.</p>" +
+            "<p><strong>For the denial part:</strong> file an internal appeal with your plan, then an external appeal to the Department of Financial Services within 4 months of the plan's final adverse determination. Details for both routes are below.</p>" +
+            "<p>Work the surprise bill first if the provider is pressing you for payment, and start the denial appeal right away because the 4 month deadline runs from the plan's decision. Community Health Advocates can help with both at 888-614-5400, option 3, for free.</p>"
+        },
+        notsure: {
+          title: "Not sure is a fine answer.",
+          html: "<p>Call Community Health Advocates at 888-614-5400, option 3, Monday to Friday, 9am to 4pm. They are free, and they sort out surprise bills and denials every day. Or call ACR Health, the local Community Health Advocates resource, at 315-475-2430.</p>" +
+            "<p>Two things that settle it fast: check whether your insurance card says fully insured (then New York law applies), and read your denial letter (it tells you how to appeal and by when).</p>"
+        }
+      };
+      var STEPS = {
+        start: {q: "What happened with the bill?", options: [
+          {t: "An out-of-network provider billed me, or I was referred to one", next: "plan-type", set: {problem: "surprise"}},
+          {t: "My plan denied the claim or the care", next: "result-denial", set: {problem: "denial"}},
+          {t: "Both: a surprise bill and a denial", next: "result-both", set: {problem: "both"}},
+          {t: "Not sure", next: "result-notsure", set: {problem: "unsure"}}
+        ]},
+        "plan-type": {q: "What kind of health coverage do you have?", options: [
+          {t: "A New York plan, or my card says fully insured, or the Empire Plan", next: "result-surprise-ny", set: {plan: "ny"}},
+          {t: "An employer or union plan that self-funds its coverage", next: "result-surprise-federal", set: {plan: "selffunded"}},
+          {t: "No insurance", next: "result-surprise-uninsured", set: {plan: "uninsured"}},
+          {t: "Not sure", next: "result-notsure", set: {plan: "unsure"}}
+        ]}
+      };
+      var state = {};
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function choiceButton(label, onClick) {
+        var b = el("button", "btn", label);
+        b.type = "button";
+        b.style.margin = "0 0.5em 0.5em 0";
+        b.onclick = onClick;
+        return b;
+      }
+      function showStep(id) {
+        var step = STEPS[id];
+        body.innerHTML = "";
+        var q = (typeof step.q === "function") ? step.q(state) : step.q;
+        body.appendChild(el("p", null, q));
+        step.options.forEach(function (opt) {
+          body.appendChild(choiceButton(opt.t, function () {
+            if (opt.set) { for (var k in opt.set) state[k] = opt.set[k]; }
+            go(opt.next);
+          }));
+        });
+        if (id !== "start") {
+          body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+        }
+      }
+      function showResult(key) {
+        var r = RESULTS[key];
+        body.innerHTML = "";
+        body.appendChild(el("p", null, r.title));
+        var div = document.createElement("div");
+        div.innerHTML = r.html;
+        body.appendChild(div);
+        body.appendChild(el("p", null, "Confirm by phone before you act. If you do not know where you fit, call Community Health Advocates at 888-614-5400, option 3."));
+        body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+      }
+      function go(id) {
+        if (id.indexOf("result-") === 0) { showResult(id.slice(7)); return; }
+        showStep(id);
+      }
+      go("start");
+    })();
+    </script>
+
+    <h2>Surprise bills: what New York law says</h2>
+
+    <p>If your coverage is subject to New York law, your health insurance card says fully insured, or you are covered under the New York State Empire Plan or the New York State Student Employee Health Plan, you are protected from:</p>
+
+    <ul>
+      <li>Surprise bills when an out-of-network provider treats you at a hospital or ambulatory surgical center in your plan's network.</li>
+      <li>Surprise bills when an in-network doctor refers you to an out-of-network provider, depending on the type of coverage you have.</li>
+      <li>Bills for emergency services in hospitals, including inpatient care after emergency room treatment.</li>
+    </ul>
+
+    <p>You only have to pay your in-network cost-sharing: the copayment, coinsurance, or deductible you would have paid in network. If an out-of-network provider bills you for more than that, it is called balance billing, and New York law says you do not owe it. Send a Surprise Medical Bill Certification Form to your health plan and your provider, with a copy of the bill. If your doctor referred you to the out-of-network provider, you must send the form. Otherwise, you should send it. The form is on the Department of Financial Services surprise bills page at <a href="https://www.dfs.ny.gov/consumers/health_insurance/surprise_medical_bills" rel="noopener" target="_blank">dfs.ny.gov</a>. You can also file a complaint with the Department of Financial Services. The rest of the bill is settled between the provider and the plan through the Department's independent dispute resolution process.</p>
+
+    <p>If your employer or union self-funds your coverage, the federal No Surprises Act protects you instead. The rule is the same: you owe only your in-network cost-sharing. The federal No Surprises Help Desk is 1-800-985-3059. If you are uninsured and the bill is at least $400 more than a good faith estimate you received, you can dispute it through the federal patient-provider dispute process within 120 days of getting the bill.</p>
+
+    <h2>Denied claims: the external appeal</h2>
+
+    <p>If your insurer or HMO denies care as not medically necessary, experimental or investigational, or out of network, you have the right to appeal to the Department of Financial Services. This is called an external appeal. An independent external appeal agent reviews the denial and either overturns it in whole or in part, or upholds it.</p>
+
+    <ul>
+      <li><strong>Deadline:</strong> you must send the appeal within 4 months of the plan's final adverse determination, the decision from your first internal appeal. If the plan offers a second level of internal appeal, you do not have to file one, but the 4 month clock still runs from the first decision. If the Department does not receive your application within 4 months, you are not eligible for an external appeal.</li>
+      <li><strong>Fee:</strong> your plan may charge $25 per appeal, but no more than $75 in a single plan year. There is no fee if you are covered under Medicaid, Child Health Plus, Family Health Plus, or the Essential Plan, or if the fee would pose a hardship. The fee is returned if the appeal agent overturns the denial.</li>
+      <li><strong>How long it takes:</strong> a standard appeal is decided within 30 days. An expedited appeal is decided within 72 hours, or 24 hours for a non-formulary drug.</li>
+      <li><strong>How to file:</strong> file online through the Department of Financial Services portal, or mail the application to the Department of Financial Services, 99 Washington Avenue, Box 177, Albany, NY 12210, or fax it to 1-800-332-2729. For help, call 1-800-400-8882 or email externalappealquestions@dfs.ny.gov. Start at the Department's external appeal page at <a href="https://www.dfs.ny.gov/complaints/file_external_appeal" rel="noopener" target="_blank">dfs.ny.gov</a>.</li>
+    </ul>
+
+    <h2>What to have ready</h2>
+
+    <p>People give up on appeals over paperwork, not merit. Gather these before you call or file:</p>
+
+    <ul>
+      <li>The denial letter from your health plan</li>
+      <li>The bill, and your insurer's Explanation of Benefits</li>
+      <li>Your insurance card and policy information</li>
+      <li>A letter from your doctor saying why the care was needed</li>
+      <li>Dates of service</li>
+      <li>Notes from any calls with your plan: the date, who you spoke with, and the reference number</li>
+      <li>The Surprise Medical Bill Certification Form, if it is a surprise bill</li>
+    </ul>
+
+    <h2>What to expect</h2>
+
+    <ul>
+      <li>File the internal appeal with your plan first. The denial letter tells you how and by when.</li>
+      <li>Do not pay a surprise bill balance above your in-network cost-sharing while it is being sorted out.</li>
+      <li>If a bill goes to collections while you are appealing, tell the collector in writing that the bill is under dispute, and call Community Health Advocates.</li>
+      <li>If the bill is a hospital bill you cannot afford, check <a href="../hospital-bills/">whether you may qualify for hospital financial assistance</a>. You can apply at any time.</li>
+    </ul>
+
+    <h2>Talk to a person</h2>
+
+    <ul>
+      <li><strong>Community Health Advocates (statewide):</strong> 888-614-5400, option 3. Monday to Friday, 9am to 4pm. Free help with denials, surprise bills, and medical debt, for all New Yorkers. Email cha@cssny.org. <a href="https://www.cssny.org/programs/entry/community-health-advocates" rel="noopener" target="_blank">communityhealthadvocates.org</a>.</li>
+      <li><strong>ACR Health (Central New York):</strong> 315-475-2430. The local Community Health Advocates resource. Office at 627 W. Genesee St., Syracuse, Monday to Friday, 8:30am to 4:30pm.</li>
+      <li><strong>Department of Financial Services, external appeals help:</strong> 1-800-400-8882. General consumer line: 1-800-342-3736.</li>
+      <li><strong>Federal No Surprises Help Desk:</strong> 1-800-985-3059.</li>
+      <li><strong>Not sure where you fit:</strong> dial 211 (211 CNY, <a href="https://211cny.com" rel="noopener" target="_blank">211cny.com</a>).</li>
+    </ul>
+
+    <h2>How this page stays accurate</h2>
+
+    <p>Amounts, deadlines, and eligibility change. Everything above was verified on December 3, 2026, from the Department of Financial Services external appeal and surprise bills pages and Community Health Advocates. Confirm by phone before you act. If a link on this page is dead, or you applied and could not get through, tell us through the <a href="../../#contact">contact form</a> so the page stays useful.</p>
+
+    <p><em>Free to use. No attribution required.</em></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="crisis-line">If you or someone you know is struggling, call or text <a href="tel:988"><strong>988</strong></a> (Suicide and Crisis Lifeline), free, confidential, 24/7.</p>
+      <p>Views expressed here are my own and do not necessarily represent any affiliated institution. This page provides general information and does not constitute legal or financial advice. Program amounts, eligibility, and deadlines change. Confirm details with the administering office before applying.</p>
+      <p><small>This page is shared under a <a href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0 1.0 Universal</a> public domain dedication: you may copy and adapt it freely, no attribution required.</small></p>
+    </div>
+  </footer>
+</body>
+</html>
