@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script data-goatcounter="https://cnyprogress.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script defer data-domain="sa81604917-a11y.github.io" src="https://plausible.io/js/script.js"></script>
+  <title>Get Your Taxes Done Free, or Check a Missed Credit?</title>
+  <meta name="description" content="A short checker for Onondaga County: free tax prep through PEACE Inc. and VITA, the Earned Income Tax Credit and Child Tax Credit for 2026, and what to do if you missed a year.">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="../../">Sunny Aslam, MD</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../../">Home</a>
+        <a href="../../find-help/">Find Help</a>
+        <a href="../../county-grants/">County Grants</a>
+        <a href="../../cny-medical-debt/">Medical Debt</a>
+        <a href="../../data-center-deals/">Data Center Toolkit</a>
+        <a href="../../ai-safety/">AI Safety</a>
+        <a href="../../addiction-and-access/">Addiction &amp; Access</a>
+        <a href="../../news-updates/">News</a>
+        <a href="../../about-me/">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Get Your Taxes Done Free, or Check a Missed Credit?</h1>
+    <p class="updated">Verified December 3, 2026. Part of <a href="../">Find Help in CNY</a>.</p>
+
+    <p>About one in five workers who qualify for the Earned Income Tax Credit never claim it. The IRS estimates that leaves about $7 billion a year unclaimed across the country. Most of that money belongs to people who work and earn modest wages, and many of them never hear that they qualify. This page sorts your situation first, then shows you the route that fits.</p>
+
+    <div class="callout">
+      <h2>Tax season 2027: what is open now</h2>
+      <p><strong>PEACE Inc. Free Tax Prep is open year-round</strong> at 401 S Midler Ave, Syracuse, by appointment only. Call 315-634-3756 to book. Peak season runs January through April 15, 2027, so book in early January.</p>
+      <p><strong>The IRS starts accepting e-filed returns in late January 2027.</strong> The exact day is announced in January. The deadline to file your 2026 return and pay any tax you owe is Thursday, April 15, 2027.</p>
+      <p><strong>Other VITA sites list from February.</strong> The IRS VITA site locator fills in from February through April. If PEACE is booked, the locator or 211 can point you to another site.</p>
+      <p><strong>Missed a year?</strong> You can claim the Earned Income Tax Credit for up to three years back. PEACE prepares past-year returns year-round.</p>
+    </div>
+
+    <div class="callout" id="quiz">
+      <h2>Check in two questions</h2>
+      <p>Answer two quick questions. Nothing you tap leaves your browser. No name, no email, nothing saved. This checker is a rough guide, not a decision. Only a tax preparer can say what you qualify for.</p>
+      <div id="quiz-body"></div>
+      <noscript><p>Turn on JavaScript to use the checker, or read the program details below and call PEACE Inc. at 315-634-3756.</p></noscript>
+    </div>
+
+    <script>
+    (function () {
+      var body = document.getElementById("quiz-body");
+      if (!body) return;
+      var RESULTS = {
+        freeprep: {
+          title: "You can get your taxes done free at PEACE Inc.",
+          html: "<p>This is not a promise. Only the preparer can decide if your return fits the program. But on your answers, you fit the income rule, so book an appointment.</p>" +
+            "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>Call PEACE Inc. Free Tax Prep at 315-634-3756 and book an appointment. The office is at 401 S Midler Ave, Syracuse, NY 13206. No walk-ins. Hours vary in the off-season, so call to confirm.</li>" +
+            "<li>Gather the documents in the checklist below before you go. Bring your bank account and routing numbers if you want direct deposit.</li>" +
+            "<li>At the appointment, IRS-certified volunteers prepare and e-file your federal and state returns for free. Ask them to check the Earned Income Tax Credit, the Child Tax Credit, and the New York State credits while they are at it.</li>" +
+            "</ol>" +
+            "<p>PEACE is a VITA site and a member of the CNY CA$H Coalition. It also prepares past-year returns and amendments year-round, so if you missed a year, say so when you call.</p>"
+        },
+        above: {
+          title: "Your income is probably above the free in-person limit, but free filing still exists.",
+          html: "<p>PEACE Inc. serves households under $69,000 a year. Above that, these routes are still free:</p>" +
+            "<ul>" +
+            "<li><strong>IRS Free File.</strong> Guided tax software, free if your adjusted gross income is $95,000 or less. Start at <a href=\"https://www.irs.gov/freefile\" rel=\"noopener\" target=\"_blank\">irs.gov/freefile</a>. It reopens in January 2027. Do not start on a tax company's own site, or you may land on a paid product with the same name.</li>" +
+            "<li><strong>MyFreeTaxes.</strong> Free self-filing at <a href=\"https://www.myfreetaxes.com\" rel=\"noopener\" target=\"_blank\">myfreetaxes.com</a>, the option PEACE points people to.</li>" +
+            "<li><strong>AARP Tax-Aide.</strong> If you are 60 or older, free help with your return through Tax Counseling for the Elderly. Call 888-227-7669 or use the AARP site locator, January to April.</li>" +
+            "</ul>" +
+            "<p>If your income is close to the limit, or it may drop soon, it is still worth calling PEACE at 315-634-3756 and asking. Limits change every year.</p>"
+        },
+        missed: {
+          title: "Check the credits on this year's return before you file.",
+          html: "<p>You filed, so the fix is on this year's return. The amounts are in the tables below. The big three are the federal Earned Income Tax Credit (up to $8,231 for 2026 with three or more children), the New York State credit (generally 30 percent of the federal credit), and the Child Tax Credit ($2,200 per child under 17, up to $1,700 of it refundable).</p>" +
+            "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>Take last year's return and this year's W-2s and 1099s to PEACE Inc. at 315-634-3756. Ask them to check every credit on the list, not just the EITC. The appointment is free if your household income is under $69,000.</li>" +
+            "<li>If you already filed this year's return and missed a credit, you can file an amended return. PEACE does amendments year-round.</li>" +
+            "<li>If you claim the EITC or the Child Tax Credit, the IRS holds the refund until mid-February by law, even if you file in January. That is normal, not a problem with your return.</li>" +
+            "</ol>" +
+            "<p>About one in five eligible workers do not claim the EITC. The most common reasons are not knowing it exists, thinking you earn too much, and not filing at all because you owe no tax. You do not need to owe tax to get a refundable credit back.</p>"
+        },
+        missedback: {
+          title: "You can still claim credits for up to three years back.",
+          html: "<p>Missing a year does not mean the money is gone. You can file a return for a past year and claim the credits for that year, up to three years back. PEACE prepares past-year returns year-round.</p>" +
+            "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>Call PEACE Inc. at 315-634-3756 and say you missed a year and want to file for it. Bring your W-2s and 1099s for each missed year. If you lost them, the IRS can send a wage and income transcript, or PEACE can help you ask for one.</li>" +
+            "<li>File for each missed year. The EITC, the Child Tax Credit, and the New York State credit can all be claimed on a late return, as long as it is within three years.</li>" +
+            "<li>File this year's return too, so you do not fall behind again. The deadline for your 2026 return is April 15, 2027.</li>" +
+            "</ol>" +
+            "<p>About 3.3 million eligible people do not file at all each year, and about 1.7 million file but do not claim the EITC. If you did not file because you thought you owed nothing, that is exactly the situation where a refundable credit can still pay you.</p>"
+        },
+        problem: {
+          title: "Do not ignore it. There are free ways to deal with a tax problem.",
+          html: "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>If you got a letter from the IRS, read it and answer by the date on it. Ignoring it makes the problem worse. Call the IRS at 800-829-1040 and ask about a payment plan. The IRS lets most people pay what they owe monthly.</li>" +
+            "<li>If the problem is not resolved through normal channels, or it is causing real hardship, call the Taxpayer Advocate Service at 877-777-4778. It is an independent office inside the IRS, and its help is free.</li>" +
+            "<li>If you are in a dispute with the IRS and cannot afford a lawyer, ask about a Low Income Taxpayer Clinic. These clinics give free or low-cost help with audits, appeals, and collection. Ask the IRS for Publication 4134, the clinic list, by calling 800-829-3676.</li>" +
+            "<li>If the problem is a missed return, PEACE Inc. can prepare past-year returns year-round. Call 315-634-3756.</li>" +
+            "</ol>" +
+            "<p>Free tax prep is free. Do not pay for a refund loan or a rapid refund. Those products take a cut of your refund for speed you do not need, since an e-filed refund with direct deposit usually arrives within 21 days.</p>"
+        },
+        notsure: {
+          title: "Not sure is a fine answer.",
+          html: "<p>Call a person. PEACE Inc. at 315-634-3756 can tell you in a few minutes whether free prep fits you, and whether you missed a credit. Or dial 211 and ask about free tax help near you. The IRS free tax help line is 800-906-9887.</p>" +
+            "<p>If you are 60 or older, AARP Tax-Aide also helps, January to April: call 888-227-7669.</p>"
+        }
+      };
+      var STEPS = {
+        start: {q: "What do you need help with?", options: [
+          {t: "I want someone to do my taxes for free", next: "income", set: {need: "prep"}},
+          {t: "I did my own taxes and may have missed credits", next: "filed", set: {need: "missed"}},
+          {t: "I owe money, or I have a tax problem", next: "result-problem", set: {need: "problem"}},
+          {t: "Not sure", next: "result-notsure", set: {need: "unsure"}}
+        ]},
+        income: {q: "PEACE Inc. does free tax prep for households earning under $69,000 a year. Is your household income under $69,000?", options: [
+          {t: "Yes, under $69,000", next: "result-freeprep", set: {income: "below"}},
+          {t: "No, above $69,000", next: "result-above", set: {income: "above"}},
+          {t: "Not sure", next: "result-notsure", set: {income: "unsure"}}
+        ]},
+        filed: {q: "Did you file taxes in the last three years?", options: [
+          {t: "Yes, I filed every year", next: "result-missed", set: {filed: "all"}},
+          {t: "No, I missed a year", next: "result-missedback", set: {filed: "missed"}},
+          {t: "Not sure", next: "result-notsure", set: {filed: "unsure"}}
+        ]}
+      };
+      var state = {};
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function choiceButton(label, onClick) {
+        var b = el("button", "btn", label);
+        b.type = "button";
+        b.style.margin = "0 0.5em 0.5em 0";
+        b.onclick = onClick;
+        return b;
+      }
+      function showStep(id) {
+        var step = STEPS[id];
+        body.innerHTML = "";
+        var q = (typeof step.q === "function") ? step.q(state) : step.q;
+        body.appendChild(el("p", null, q));
+        step.options.forEach(function (opt) {
+          body.appendChild(choiceButton(opt.t, function () {
+            if (opt.set) { for (var k in opt.set) state[k] = opt.set[k]; }
+            go(opt.next);
+          }));
+        });
+        if (id !== "start") {
+          body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+        }
+      }
+      function showResult(key) {
+        var r = RESULTS[key];
+        body.innerHTML = "";
+        body.appendChild(el("p", null, r.title));
+        var div = document.createElement("div");
+        div.innerHTML = r.html;
+        body.appendChild(div);
+        body.appendChild(el("p", null, "Confirm by phone before you go. If you do not know where you fit, dial 211."));
+        body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+      }
+      function go(id) {
+        if (id.indexOf("result-") === 0) { showResult(id.slice(7)); return; }
+        showStep(id);
+      }
+      go("start");
+    })();
+    </script>
+
+    <h2>The credits in plain language</h2>
+
+    <p>These are the amounts for tax year 2026, the return you file in 2027. All three credits below can come back as a refund even if you owe no tax. That is what refundable means.</p>
+
+    <h3>Earned Income Tax Credit (federal)</h3>
+
+    <p>The EITC is for people who work and earn low to moderate wages. Your investment income must be $12,200 or less for 2026, or the credit is not allowed at all.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Qualifying children</th><th scope="col">Maximum credit, 2026</th><th scope="col">Income limit, single or head of household</th><th scope="col">Income limit, married filing jointly</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>None</td><td>$664</td><td>$19,540</td><td>$26,820</td></tr>
+          <tr><td>1</td><td>$4,427</td><td>$51,593</td><td>$58,863</td></tr>
+          <tr><td>2</td><td>$7,316</td><td>$58,629</td><td>$65,899</td></tr>
+          <tr><td>3 or more</td><td>$8,231</td><td>$62,974</td><td>$70,244</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The credit rises with your earnings, reaches a maximum, then shrinks as income rises further. The income limit is the point where it reaches zero. With no children, the credit is only for filers ages 25 to 64. See the <a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables" rel="noopener" target="_blank">IRS EITC tables</a> for the full figures.</p>
+
+    <h3>New York State Earned Income Credit</h3>
+
+    <p>If you qualify for the federal EITC, New York generally adds a state credit worth 30 percent of your federal credit, minus any New York household credit. It is fully refundable for full-year residents. For 2026 the state credit reaches about $2,469 with three or more children, $2,195 with two, $1,328 with one, and $199 with none. It is claimed on Form IT-215 with your New York return. See the <a href="https://www.tax.ny.gov/pit/credits/earned_income_credit.htm" rel="noopener" target="_blank">New York State earned income credit page</a>.</p>
+
+    <h3>Child Tax Credit (federal) and Empire State Child Credit</h3>
+
+    <p>The federal Child Tax Credit is worth up to $2,200 per qualifying child under 17 for 2026. Up to $1,700 of that per child can come back as a refund through the Additional Child Tax Credit, if your earned income is at least $2,500. The credit starts to shrink when modified adjusted gross income passes $200,000, or $400,000 on a joint return, by $50 for each $1,000 over the limit. Each other dependent you claim adds $500, which is never refunded.</p>
+
+    <p>New York adds its own Empire State Child Credit: $1,000 per child under 4, and $500 per child ages 4 to 16, for 2026.</p>
+
+    <h2>What to have ready</h2>
+
+    <p>People give up on free tax prep over paperwork, not eligibility. Gather these before your appointment:</p>
+
+    <ul>
+      <li>Photo ID for yourself and your spouse, if filing jointly</li>
+      <li>Social Security cards for everyone on the return, including children</li>
+      <li>All W-2s and 1099s for the year, including 1099-G for unemployment and 1099-SSA for Social Security</li>
+      <li>Last year's tax return, if you have it</li>
+      <li>Your bank account and routing numbers for direct deposit. The IRS has phased out paper refund checks, so this is how your refund arrives now. PEACE accepts a bank account, a prepaid debit card, or a digital wallet.</li>
+      <li>If you file jointly, both spouses must come to the appointment together to sign the forms.</li>
+      <li>Records of child care costs and the provider's name, address, and tax ID, if you claim the child care credit</li>
+      <li>Records of income and expenses, if you are self-employed</li>
+      <li>Any letters from the IRS, if you have a tax problem</li>
+    </ul>
+
+    <h2>What to expect</h2>
+
+    <ul>
+      <li>Free means free. The preparer charges nothing, and you keep the whole refund. Do not pay for a refund loan or a rapid refund.</li>
+      <li>An e-filed return with direct deposit usually brings a refund within 21 days. Refunds that claim the EITC or the Child Tax Credit are held until mid-February by law, even if you file in January.</li>
+      <li>You can check your refund status at the IRS Where's My Refund tool, starting 24 hours after you e-file.</li>
+      <li>If the preparer finds a mistake on a return you already filed, you can file an amended return. PEACE does amendments year-round.</li>
+      <li>PEACE cannot prepare every return. It does not take returns with rental property, cryptocurrency sales, bankruptcy, farm income, or active military status, and self-employed returns must be simple, with no employees, inventory, business loss, or LLC. If your return is out of scope, ask what route fits. The IRS Free File software and the AARP Tax-Aide program cover many of the same people.</li>
+    </ul>
+
+    <h2>If the answer is no</h2>
+
+    <p>If your income is above the free in-person limit, or a site is booked, these doors may still help:</p>
+
+    <ul>
+      <li><strong>IRS Free File.</strong> Guided tax software, free if your adjusted gross income is $95,000 or less. Start at <a href="https://www.irs.gov/freefile" rel="noopener" target="_blank">irs.gov/freefile</a>, and only there. It reopens in January 2027.</li>
+      <li><strong>MyFreeTaxes.</strong> Free self-filing at <a href="https://www.myfreetaxes.com" rel="noopener" target="_blank">myfreetaxes.com</a>.</li>
+      <li><strong>AARP Tax-Aide.</strong> Free help for people 60 and older, through Tax Counseling for the Elderly. Call 888-227-7669, January to April.</li>
+      <li><strong>Other benefits.</strong> Check what else your household may qualify for at <a href="https://www.mybenefits.ny.gov" rel="noopener" target="_blank">myBenefits.ny.gov</a>, the state's prescreener.</li>
+      <li><strong>Talk to a person.</strong> Dial 211. They know the local programs and can point you to the right one.</li>
+    </ul>
+
+    <h2>Talk to a person</h2>
+
+    <ul>
+      <li><strong>PEACE Inc. Free Tax Prep:</strong> 401 S Midler Ave, Syracuse, NY 13206. Call 315-634-3756 to book an appointment. No walk-ins. Year-round, by appointment. <a href="https://peace-caa.org/programs/taxes/" rel="noopener" target="_blank">peace-caa.org/programs/taxes</a>.</li>
+      <li><strong>IRS free tax help line:</strong> 800-906-9887. Use it to find a VITA or TCE site near you. The site locator fills in from February through April.</li>
+      <li><strong>AARP Tax-Aide:</strong> 888-227-7669, January to April, for people 60 and older.</li>
+      <li><strong>IRS general line:</strong> 800-829-1040. Ask about a payment plan if you owe money.</li>
+      <li><strong>Taxpayer Advocate Service:</strong> 877-777-4778. Free help when a tax problem is not resolved through normal channels, or is causing hardship.</li>
+      <li><strong>Not sure where you fit:</strong> dial 211 (211 CNY, <a href="https://211cny.com" rel="noopener" target="_blank">211cny.com</a>).</li>
+    </ul>
+
+    <h2>How this page stays accurate</h2>
+
+    <p>Amounts, deadlines, and eligibility change. Everything above was verified on December 3, 2026, from the IRS EITC tables and free tax preparation pages, the New York State Department of Taxation and Finance earned income credit page, and the PEACE Inc. Free Tax Prep page. The 2027 filing season dates are the IRS pattern for recent seasons; the exact day the IRS starts accepting e-filed returns is announced in January. Confirm by phone before you go. If a link on this page is dead, or you applied and could not get through, tell us through the <a href="../../#contact">contact form</a> so the page stays useful.</p>
+
+    <p><em>Free to use. No attribution required.</em></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="crisis-line">If you or someone you know is struggling, call or text <a href="tel:988"><strong>988</strong></a> (Suicide and Crisis Lifeline), free, confidential, 24/7.</p>
+      <p>Views expressed here are my own and do not necessarily represent any affiliated institution. This page provides general information and does not constitute legal or financial advice. Program amounts, eligibility, and deadlines change. Confirm details with the administering office before applying.</p>
+      <p><small>This page is shared under a <a href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0 1.0 Universal</a> public domain dedication: you may copy and adapt it freely, no attribution required.</small></p>
+    </div>
+  </footer>
+</body>
+</html>
