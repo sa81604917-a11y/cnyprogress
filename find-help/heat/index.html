@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script data-goatcounter="https://cnyprogress.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script defer data-domain="sa81604917-a11y.github.io" src="https://plausible.io/js/script.js"></script>
+  <title>I Can't Afford Heat?</title>
+  <meta name="description" content="A short checker for Onondaga County: no heat, a shutoff notice, or a broken furnace. Find the right HEAP piece, what to bring, and who to call.">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="../../">Sunny Aslam, MD</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../../">Home</a>
+        <a href="../../data-center-deals/">Data Center Toolkit</a>
+        <a href="../../cny-medical-debt/">Medical Debt</a>
+        <a href="../../county-grants/">County Grants</a>
+        <a href="../../ai-safety/">AI Safety</a>
+        <a href="../../addiction-and-access/">Addiction &amp; Access</a>
+        <a href="../../news-updates/">News</a>
+        <a href="../../about-me/">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>I Can't Afford Heat?</h1>
+    <p class="updated">Verified December 3, 2026. Part of <a href="../">Find Help in CNY</a>.</p>
+
+    <p>HEAP is a federal grant that helps income-eligible households pay for heat in New York. It is not a loan, and you do not pay it back. But it is not one program. It is several pieces, and each piece opens and closes on its own dates. This page sorts your situation first, then shows you the piece that fits.</p>
+
+    <div class="callout">
+      <h2>If you have no heat right now</h2>
+      <p><strong>Smell gas, or your carbon monoxide alarm is going off?</strong> Leave the house right away and call 911, or National Grid gas emergency at 1-800-892-2345.</p>
+      <p><strong>Power out?</strong> Report it at 1-800-867-5222.</p>
+      <p><strong>Heat off, or out of fuel?</strong> Call the county Energy Assistance Unit at 315-435-8295, Monday to Friday, 8am to 4pm, and ask about emergency help. Emergency HEAP opens January 4, 2027, so before then the county is the route.</p>
+      <p><strong>Need a warm place tonight?</strong> Dial 211 for tonight's warming locations, or text your ZIP code to 898-211.</p>
+      <p>If you use a space heater, keep it away from bedding and curtains, never leave it on while you sleep, and never heat your home with a stove or oven.</p>
+    </div>
+
+    <h2>Each piece, and whether it is open</h2>
+
+    <p>Do not go by one "HEAP open" label. The pieces have different dates.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Piece</th><th scope="col">Status</th><th scope="col">Dates</th><th scope="col">What it pays</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Regular HEAP</td><td>Open now</td><td>Nov 2, 2026 to Apr 16, 2027</td><td>$21 to $990 toward the heating bill</td></tr>
+          <tr><td>Emergency HEAP</td><td>Opens Jan 4, 2027</td><td>Jan 4 to Apr 16, 2027</td><td>$185 to $990 when heat is off, fuel is out, or you have a shutoff notice</td></tr>
+          <tr><td>Heating Equipment Repair and Replacement</td><td>Open now</td><td>Oct 1, 2026 to Apr 16, 2027</td><td>Up to $4,000 for a repair, $8,000 for a replacement</td></tr>
+          <tr><td>Clean and Tune</td><td>Open now</td><td>Oct 1, 2026 to Apr 16, 2027</td><td>Up to $400 for a furnace cleaning and tune-up</td></tr>
+          <tr><td>National Grid bill credits (EAP)</td><td>Open, automatic with HEAP</td><td>18 months once enrolled</td><td>$3 to about $79 a month off the bill</td></tr>
+          <tr><td>EmPower+ and weatherization</td><td>Open</td><td>Year-round</td><td>Free home energy upgrades, up to $12,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Closing dates can move earlier if the money runs out. Apply early, and confirm by phone before you count on a date.</p>
+
+    <div class="callout" id="quiz">
+      <h2>Check in two questions</h2>
+      <p>Answer two quick questions. Nothing you tap leaves your browser. No name, no email, nothing saved. This checker is a rough guide, not a decision. Only the county can say if you qualify.</p>
+      <div id="quiz-body"></div>
+      <noscript><p>Turn on JavaScript to use the checker, or read the program details below and call the county Energy Assistance Unit at 315-435-8295.</p></noscript>
+    </div>
+
+    <script>
+    (function () {
+      var body = document.getElementById("quiz-body");
+      if (!body) return;
+      var LIMITS = {
+        1: {label: "1", limit: "$3,563"},
+        2: {label: "2", limit: "$4,659"},
+        3: {label: "3", limit: "$5,756"},
+        4: {label: "4", limit: "$6,852"},
+        5: {label: "5", limit: "$7,948"},
+        6: {label: "6", limit: "$9,045"},
+        7: {label: "7", limit: "$9,250"},
+        8: {label: "8 or more", limit: "$9,456"}
+      };
+      var RESULTS = {
+        emergency: {
+          title: "No heat right now. Call now, do not wait for a form.",
+          html: "<p><strong>First, safety.</strong> If you smell gas, or your carbon monoxide alarm is going off, leave the house and call 911 or National Grid gas emergency at 1-800-892-2345. If the power is out, report it at 1-800-867-5222.</p>" +
+            "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>Call the county Energy Assistance Unit at 315-435-8295, Monday to Friday, 8am to 4pm. Ask about emergency help. Emergency HEAP opens January 4, 2027, so before then the county is the route, and it can tell you what exists now.</li>" +
+            "<li>Dial 211 for a warm place tonight, or text your ZIP code to 898-211.</li>" +
+            "<li>Put January 4, 2027 on your calendar. That is when Emergency HEAP opens. It pays $185 to $990 when heat is off, fuel is out, or you have a shutoff notice. If you already got a regular HEAP grant and your service is at risk, you can apply for Emergency HEAP by phone once it opens.</li>" +
+            "</ol>" +
+            "<p>Apply for regular HEAP now too, if you have not. It is open through April 16, 2027, and a HEAP grant automatically enrolls you in National Grid bill credits.</p>"
+        },
+        shutoff: {
+          title: "A shutoff notice is an emergency, but you have options before January 4.",
+          html: "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>Call National Grid Credit and Collections at 1-800-443-1837 now and ask for a deferred payment agreement, which lets you pay the past-due balance over time. Have your account number ready.</li>" +
+            "<li>Call the county Energy Assistance Unit at 315-435-8295 and ask about emergency help.</li>" +
+            "<li>If the shutoff is within 48 to 72 hours, call the state Public Service Commission emergency line at 1-800-342-3355 on a weekday.</li>" +
+            "</ol>" +
+            "<p>From November 1 to April 15, the utility must take extra steps before shutting off heat-related service, and shutoffs happen only Monday to Thursday, 8am to 4pm, after a final notice and a 15-day wait. That is the law, not a favor. Emergency HEAP opens January 4, 2027, and a shutoff notice is what qualifies you for it. Apply for regular HEAP now if you have not: it is open through April 16, 2027.</p>"
+        },
+        repair: {
+          title: "A broken furnace is its own program, and it is open now.",
+          html: "<p>Heating Equipment Repair and Replacement opened October 1, 2026 and runs to April 16, 2027. It pays up to $4,000 for a repair and up to $8,000 for a replacement. Clean and Tune pays up to $400 for a furnace cleaning and tune-up.</p>" +
+            "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>Apply through the county Energy Assistance Unit at 315-435-8295, or online at <a href=\"https://www.mybenefits.ny.gov\" rel=\"noopener\" target=\"_blank\">myBenefits.ny.gov</a>.</li>" +
+            "<li>Ask about weatherization too. PEACE Inc. does free heating system repair or replacement for income-eligible households: 315-470-3315. EmPower+ also covers heat pumps and heating system work: call NYSERDA at 866-697-3732 or visit <a href=\"https://myenergy.ny.gov\" rel=\"noopener\" target=\"_blank\">myenergy.ny.gov</a>.</li>" +
+            "</ol>" +
+            "<p>If you have no heat at all right now, use the emergency steps at the top of this page first, then apply for the repair.</p>"
+        },
+        seasonal: {
+          title: "You may qualify. Apply now, funds run out.",
+          html: "<p>This is not a promise. Only the county can decide. But on your answers, you fit the basic income rule, so apply. Regular HEAP is open now through April 16, 2027.</p>" +
+            "<p><strong>What it pays:</strong> $990 for oil, kerosene, or propane; $700 for wood, pellets, coal, or corn; $400 for natural gas or electric heat; $45 or $50 if heat is included in rent; $21 if you live in subsidized housing. Add-ons: $61 for the lowest-income households, $35 if someone in the household is under 6, 60 or older, or permanently disabled.</p>" +
+            "<p><strong>Your next steps:</strong></p>" +
+            "<ol>" +
+            "<li>Apply online at <a href=\"https://www.mybenefits.ny.gov\" rel=\"noopener\" target=\"_blank\">myBenefits.ny.gov</a>, in person at DSS, 421 Montgomery St., 2nd floor, Syracuse, Monday to Friday 8am to 4pm, or by mail. The county decides within 30 business days after your application is complete.</li>" +
+            "<li>Gather the documents in the checklist below before you apply.</li>" +
+            "<li>Ask about the pieces that stack. A HEAP grant automatically enrolls you in National Grid bill credits for 18 months, and HEAP recipients qualify for EmPower+ upgrades and weatherization.</li>" +
+            "</ol>" +
+            "<p>SNAP, Temporary Assistance, and Code A SSI recipients qualify automatically.</p>"
+        },
+        above: {
+          title: "Your income is probably above the HEAP limit.",
+          html: "<p>HEAP has an income limit by household size. If your income is above it, the county will turn the application down. These doors may still help:</p>" +
+            "<ul>" +
+            "<li><strong>National Grid bill credits (EAP).</strong> You can self-enroll if you get SNAP, Medicaid, SSI, or similar help, even without HEAP. Call 1-866-305-1915 or email Affordability@nationalgrid.com.</li>" +
+            "<li><strong>EmPower+ moderate-income tier.</strong> Households up to 80 percent of state or area median income get 50 percent of upgrade costs, capped at $6,000 upstate. Call NYSERDA at 866-697-3732 or visit <a href=\"https://myenergy.ny.gov\" rel=\"noopener\" target=\"_blank\">myenergy.ny.gov</a>.</li>" +
+            "<li><strong>Budget Plan and payment agreements.</strong> National Grid can spread your bill across the year, or set up a deferred payment agreement for a past-due balance. Call 1-800-443-1837.</li>" +
+            "<li><strong>Dial 211</strong> and ask what help with heating bills exists for your income. They know the local programs.</li>" +
+            "</ul>" +
+            "<p>If your income is close to the limit, or it may drop soon, it is still worth calling the county Energy Assistance Unit at 315-435-8295 and asking. Limits change every year.</p>"
+        },
+        notsure: {
+          title: "Not sure is a fine answer.",
+          html: "<p>Check what you may qualify for at <a href=\"https://www.mybenefits.ny.gov\" rel=\"noopener\" target=\"_blank\">myBenefits.ny.gov</a>, the state's prescreener. Or call a person: the county Energy Assistance Unit at 315-435-8295, or dial 211.</p>" +
+            "<p>One thing that settles it fast: SNAP, Temporary Assistance, and Code A SSI recipients qualify for HEAP automatically. If anyone in your household gets one of those, say so when you call.</p>"
+        }
+      };
+      var STEPS = {
+        start: {q: "What is happening with your heat right now?", options: [
+          {t: "My heat is off, or I am out of fuel", next: "result-emergency", set: {problem: "noheat"}},
+          {t: "I have a shutoff notice, or a bill I cannot pay", next: "result-shutoff", set: {problem: "shutoff"}},
+          {t: "My furnace or boiler is broken, or needs repair", next: "result-repair", set: {problem: "repair"}},
+          {t: "My heat works, but the bills are too high", next: "income", set: {problem: "bills"}}
+        ]},
+        income: {q: "How many people are in your household, including you?", options: [
+          {t: "1 person", next: "income-check", set: {size: 1}},
+          {t: "2 people", next: "income-check", set: {size: 2}},
+          {t: "3 people", next: "income-check", set: {size: 3}},
+          {t: "4 people", next: "income-check", set: {size: 4}},
+          {t: "5 people", next: "income-check", set: {size: 5}},
+          {t: "6 people", next: "income-check", set: {size: 6}},
+          {t: "7 people", next: "income-check", set: {size: 7}},
+          {t: "8 or more people", next: "income-check", set: {size: 8}}
+        ]},
+        "income-check": {q: function (st) {
+            var L = LIMITS[st.size];
+            return "For a household of " + L.label + ", the HEAP income limit is " + L.limit + " a month before taxes (2026-27 season). Is your household income below that?";
+          }, options: [
+          {t: "Yes, below it", next: "result-seasonal", set: {income: "below"}},
+          {t: "No, above it", next: "result-above", set: {income: "above"}},
+          {t: "Not sure", next: "result-notsure", set: {income: "unsure"}}
+        ]}
+      };
+      var state = {};
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function choiceButton(label, onClick) {
+        var b = el("button", "btn", label);
+        b.type = "button";
+        b.style.margin = "0 0.5em 0.5em 0";
+        b.onclick = onClick;
+        return b;
+      }
+      function showStep(id) {
+        var step = STEPS[id];
+        body.innerHTML = "";
+        var q = (typeof step.q === "function") ? step.q(state) : step.q;
+        body.appendChild(el("p", null, q));
+        step.options.forEach(function (opt) {
+          body.appendChild(choiceButton(opt.t, function () {
+            if (opt.set) { for (var k in opt.set) state[k] = opt.set[k]; }
+            go(opt.next);
+          }));
+        });
+        if (id !== "start") {
+          body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+        }
+      }
+      function showResult(key) {
+        var r = RESULTS[key];
+        body.innerHTML = "";
+        body.appendChild(el("p", null, r.title));
+        var div = document.createElement("div");
+        div.innerHTML = r.html;
+        body.appendChild(div);
+        body.appendChild(el("p", null, "Confirm by phone before you apply. If you do not know where you fit, dial 211."));
+        body.appendChild(choiceButton("Start over", function () { state = {}; go("start"); }));
+      }
+      function go(id) {
+        if (id.indexOf("result-") === 0) { showResult(id.slice(7)); return; }
+        showStep(id);
+      }
+      go("start");
+    })();
+    </script>
+
+    <h2>The program in plain language</h2>
+
+    <p>HEAP pays part of the heating bill for renters and homeowners, county-wide. There is no city or suburb split. Your heating source decides the amount, and your household size decides the income limit.</p>
+
+    <h3>Income limits</h3>
+
+    <p>Your gross monthly income must be below the limit for your household size. These are the limits for the 2026-27 season. SNAP, Temporary Assistance, and Code A SSI recipients qualify automatically.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">People in your household</th><th scope="col">Income limit, per month before taxes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>$3,563</td></tr>
+          <tr><td>2</td><td>$4,659</td></tr>
+          <tr><td>3</td><td>$5,756</td></tr>
+          <tr><td>4</td><td>$6,852</td></tr>
+          <tr><td>5</td><td>$7,948</td></tr>
+          <tr><td>6</td><td>$9,045</td></tr>
+          <tr><td>7</td><td>$9,250</td></tr>
+          <tr><td>8</td><td>$9,456</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>For each person above 8, add $710 a month.</p>
+
+    <h3>What regular HEAP pays</h3>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Your heating source</th><th scope="col">Regular benefit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Oil, kerosene, or propane</td><td>$990</td></tr>
+          <tr><td>Wood, pellets, coal, or corn</td><td>$700</td></tr>
+          <tr><td>Natural gas or electric heat</td><td>$400</td></tr>
+          <tr><td>Heat included in rent</td><td>$45 or $50</td></tr>
+          <tr><td>Subsidized housing</td><td>$21</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Add-ons: $61 for the lowest-income households, and $35 if someone in the household is under 6, 60 or older, or permanently disabled.</p>
+
+    <h3>What Emergency HEAP pays</h3>
+
+    <p>Emergency HEAP opens January 4, 2027. It pays $185 for heat-related electric (electricity needed to run the heating system), $400 for natural gas heat only, $585 for natural gas or electric heat combined with heat-related electric, $990 for oil, kerosene, or propane, and $700 for wood, pellets, coal, or corn.</p>
+
+    <h2>What to have ready</h2>
+
+    <p>People give up on applications over paperwork, not eligibility. Gather these before you apply:</p>
+
+    <ul>
+      <li>Your current utility or fuel bill</li>
+      <li>Social Security numbers for household members</li>
+      <li>Pay stubs for the most recent four weeks, or other proof of your household's total gross income</li>
+      <li>Proof of where you live, such as a lease, a rent receipt, or a water or tax bill</li>
+      <li>Photo ID for each household member, such as a driver's license or birth certificate</li>
+      <li>A shutoff or final disconnection notice, if you have one and are applying for Emergency HEAP</li>
+      <li>Proof of qualified alien status, if you are not a U.S. citizen</li>
+    </ul>
+
+    <h2>What to expect</h2>
+
+    <ul>
+      <li>The county decides on regular HEAP within 30 business days after your application is complete. If it needs more paperwork, it sends a letter saying what is missing.</li>
+      <li>Emergency help is by phone through the county, not through the website. Call the Energy Assistance Unit at 315-435-8295.</li>
+      <li>First come, first served. Funds can run out, and closing dates can move earlier if demand is high.</li>
+      <li>HEAP is not a loan. You do not pay it back, and you must reapply each year.</li>
+      <li>If you are turned down, ask the county why in writing, and ask what would change the answer. You can also dial 211 for other options.</li>
+    </ul>
+
+    <h2>If the answer is no</h2>
+
+    <p>If your income is above the HEAP limit, or a program is closed, these doors may still help:</p>
+
+    <ul>
+      <li><strong>National Grid bill credits (EAP).</strong> Self-enroll if you get SNAP, Medicaid, SSI, or similar help. Call 1-866-305-1915 or email Affordability@nationalgrid.com.</li>
+      <li><strong>Budget Plan and payment agreements.</strong> National Grid can spread your bill across the year, or set up a deferred payment agreement for a past-due balance. Call 1-800-443-1837.</li>
+      <li><strong>EmPower+ moderate-income tier.</strong> Households up to 80 percent of state or area median income get 50 percent of upgrade costs, capped at $6,000 upstate. Call NYSERDA at 866-697-3732.</li>
+      <li><strong>Other benefits.</strong> Check what else your household may qualify for at <a href="https://www.mybenefits.ny.gov" rel="noopener" target="_blank">myBenefits.ny.gov</a>, the state's prescreener.</li>
+      <li><strong>Talk to a person.</strong> Dial 211. They know the local programs and can point you to the right one.</li>
+    </ul>
+
+    <h2>Talk to a person</h2>
+
+    <ul>
+      <li><strong>Onondaga County DSS, Energy Assistance Unit:</strong> 315-435-8295. Office at 421 Montgomery St., 2nd floor, Syracuse. Monday to Friday, 8am to 4pm. Apply online at <a href="https://www.mybenefits.ny.gov" rel="noopener" target="_blank">myBenefits.ny.gov</a>.</li>
+      <li><strong>Office for Aging HEAP Unit</strong> (age 60 or older, disabled, or Code A SSI): 315-435-2362.</li>
+      <li><strong>State HEAP hotline:</strong> 1-800-342-3009.</li>
+      <li><strong>National Grid customer service:</strong> 1-800-642-4272, Monday to Friday, 7am to 7pm. Credit and Collections, and payment arrangements: 1-800-443-1837. Gas emergency: 1-800-892-2345. Report an outage: 1-800-867-5222. EAP: 1-866-305-1915.</li>
+      <li><strong>Weatherization (PEACE Inc.):</strong> 315-470-3315, <a href="https://www.peace-caa.org/programs/energyhousing/" rel="noopener" target="_blank">peace-caa.org</a>.</li>
+      <li><strong>EmPower+ (NYSERDA):</strong> 866-697-3732, <a href="https://myenergy.ny.gov" rel="noopener" target="_blank">myenergy.ny.gov</a>.</li>
+      <li><strong>Not sure where you fit:</strong> dial 211 (211 CNY, <a href="https://211cny.com" rel="noopener" target="_blank">211cny.com</a>).</li>
+    </ul>
+
+    <h2>How this page stays accurate</h2>
+
+    <p>Amounts, deadlines, and eligibility change. Everything above was verified on December 3, 2026, from National Grid, the state program dates as published by the county and National Grid, and the county grants page research. Dates run to April 16, 2027 and can move earlier if funds run out. Confirm by phone before you apply. If a link on this page is dead, or you applied and could not get through, tell us through the <a href="../../#contact">contact form</a> so the page stays useful.</p>
+
+    <p><em>Free to use. No attribution required.</em></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="crisis-line">If you or someone you know is struggling, call or text <a href="tel:988"><strong>988</strong></a> (Suicide and Crisis Lifeline), free, confidential, 24/7.</p>
+      <p>Views expressed here are my own and do not necessarily represent any affiliated institution. This page provides general information and does not constitute legal or financial advice. Program amounts, eligibility, and deadlines change. Confirm details with the administering office before applying.</p>
+      <p><small>This page is shared under a <a href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0 1.0 Universal</a> public domain dedication: you may copy and adapt it freely, no attribution required.</small></p>
+    </div>
+  </footer>
+</body>
+</html>
