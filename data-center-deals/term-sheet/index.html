@@ -16,6 +16,13 @@
     .tier-key{list-style:none;padding:0;margin:1em 0}
     .tier-key li{margin-bottom:.4em}
   </style>
+  <style>
+    .site-nav { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; align-items: baseline; }
+    .site-nav > a, .site-nav summary { padding: .4rem 0; }
+    .site-nav summary { cursor: pointer; }
+    .site-nav details ul { list-style: none; margin: .2rem 0 .5rem; padding: 0 0 0 1rem; }
+    .site-nav details li { padding: .25rem 0; }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -24,11 +31,17 @@
       <nav class="site-nav" aria-label="Main">
         <a href="../../">Home</a>
         <a href="../../find-help/">Find Help</a>
-        <a href="../../county-grants/">County Grants</a>
-        <a href="../../cny-medical-debt/">Medical Debt</a>
-        <a href="../../data-center-deals/">Data Center Toolkit</a>
-        <a href="../../ai-safety/">AI Safety</a>
-        <a href="../../addiction-and-access/">Addiction &amp; Access</a>
+        <details>
+          <summary>Policy Work</summary>
+          <ul>
+            <li><a href="../../county-grants/">County Grants</a></li>
+            <li><a href="../../cny-medical-debt/">Medical Debt</a></li>
+            <li><a href="../../data-center-deals/">Data Center Toolkit</a></li>
+            <li><a href="../../ai-safety/">AI Safety</a></li>
+            <li><a href="../../addiction-and-access/">Addiction &amp; Access</a></li>
+            <li><a href="../../community-advocacy/">Community Advocacy</a></li>
+          </ul>
+        </details>
         <a href="../../news-updates/">News</a>
         <a href="../../about-me/">About</a>
         <a href="../../#contact">Contact</a>

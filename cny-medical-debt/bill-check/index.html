@@ -32,6 +32,17 @@
     .disclaimer { font-size: .88rem; color: #555; border-top: 1px solid #ddd; margin-top: 2rem; padding-top: 1rem; }
     .lang-note { text-align: right; font-size: .92rem; margin-bottom: .6rem; }
   </style>
+  <style>
+    .site-nav { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; align-items: baseline; }
+    .site-nav > a, .site-nav summary { padding: .4rem 0; }
+    .site-nav summary { cursor: pointer; }
+    .site-nav details ul { list-style: none; margin: .2rem 0 .5rem; padding: 0 0 0 1rem; }
+    .site-nav details li { padding: .25rem 0; }
+  </style>
+  <meta property="og:title" content="Medical Bill Check — Hospital Bill Help in All 50 States | Sunny Aslam, MD">
+  <meta property="og:description" content="A free, private tool: check whether you may qualify for hospital financial assistance in any US state, flag billing problems, and get a plain-language action plan. Your answers stay on your device; only anonymous visit analytics are recorded.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sa81604917-a11y.github.io/cnyprogress/cny-medical-debt/bill-check/">
 </head>
 <body>
   <header class="site-header">
@@ -40,11 +51,17 @@
       <nav class="site-nav" aria-label="Main">
         <a href="../../">Home</a>
         <a href="../../find-help/">Find Help</a>
-        <a href="../../county-grants/">County Grants</a>
-        <a href="../../cny-medical-debt/">Medical Debt</a>
-        <a href="../../data-center-deals/">Data Center Toolkit</a>
-        <a href="../../ai-safety/">AI Safety</a>
-        <a href="../../addiction-and-access/">Addiction &amp; Access</a>
+        <details>
+          <summary>Policy Work</summary>
+          <ul>
+            <li><a href="../../county-grants/">County Grants</a></li>
+            <li><a href="../../cny-medical-debt/">Medical Debt</a></li>
+            <li><a href="../../data-center-deals/">Data Center Toolkit</a></li>
+            <li><a href="../../ai-safety/">AI Safety</a></li>
+            <li><a href="../../addiction-and-access/">Addiction &amp; Access</a></li>
+            <li><a href="../../community-advocacy/">Community Advocacy</a></li>
+          </ul>
+        </details>
         <a href="../../news-updates/">News</a>
         <a href="../../about-me/">About</a>
         <a href="../../#contact">Contact</a>
@@ -55,13 +72,13 @@
   <main class="wrap">
     <p class="lang-note"><a href="./es/">En espa&ntilde;ol (Nueva York)</a></p>
     <h1>Medical Bill Check</h1>
-    <p class="updated">Free tool &middot; works in all 50 states and Washington, DC &middot; Updated November 2026</p>
+    <p class="updated">Free tool &middot; works in all 50 states and Washington, DC &middot; Updated November 2026. Page updated December 7, 2026.</p>
 
     <div class="privacy-note">
       <strong>Private by design.</strong> Everything you enter stays in your browser on your own device: your answers are never sent, stored, or seen by anyone. This page does load anonymous visit analytics (GoatCounter and Plausible), which record only that the page was visited, not what you entered. Do not enter your name, birth date, or any account or bill numbers. This tool does not need them and does not want them.
     </div>
 
-    <p>Answer a few questions about a hospital bill you received, or one you are expecting. The tool checks your state&rsquo;s hospital financial-aid rules, flags common billing problems, and gives you a plain-language plan for what to do next.</p>
+    <p>Answer a few questions about a hospital bill you received, or one you are expecting. The tool screens whether you may qualify for hospital financial assistance under your state&rsquo;s rules, flags common billing problems, and gives you questions to ask and a plain-language plan for what to do next. It cannot validate charges or tell you exactly what you owe, because it cannot see your insurer&rsquo;s contracted rates or your plan&rsquo;s exact terms.</p>
 
     <p><strong>Think of this as a pre-screen before you call for help.</strong> Do the homework here in about two minutes, copy your summary at the end, and bring it when you call. It shortens the intake and gets you to answers faster.</p>
 
@@ -119,7 +136,7 @@
         <input type="number" id="householdSize" min="1" max="15" step="1" inputmode="numeric" value="1">
 
         <label for="income">About how much does your household earn in a year, before taxes? ($)</label>
-        <p class="hint">A rough number is fine. This is only used to check financial-aid cutoffs. Uses 2026 federal poverty guidelines for the 48 contiguous states; Alaska and Hawaii have higher guidelines.</p>
+        <p class="hint">A rough number is fine. This is only used to check financial-aid cutoffs. Uses 2026 federal poverty guidelines for the 48 contiguous states. Alaska and Hawaii have higher guidelines, which this tool does not yet use, so for care in Alaska or Hawaii the screening may understate what you qualify for. Ask the hospital which guidelines it applies.</p>
         <input type="number" id="income" min="0" step="100" inputmode="decimal" placeholder="e.g. 45000">
       </fieldset>
 
