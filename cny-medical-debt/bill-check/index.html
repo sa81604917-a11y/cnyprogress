@@ -136,7 +136,7 @@
         <input type="number" id="householdSize" min="1" max="15" step="1" inputmode="numeric" value="1">
 
         <label for="income">About how much does your household earn in a year, before taxes? ($)</label>
-        <p class="hint">A rough number is fine. This is only used to check financial-aid cutoffs. Uses 2026 federal poverty guidelines for the 48 contiguous states. Alaska and Hawaii have higher guidelines, which this tool does not yet use, so for care in Alaska or Hawaii the screening may understate what you qualify for. Ask the hospital which guidelines it applies.</p>
+        <p class="hint">A rough number is fine. This is only used to check financial-aid cutoffs. Uses the 2026 HHS federal poverty guidelines, including the higher Alaska and Hawaii figures (Federal Register, January 2026).</p>
         <input type="number" id="income" min="0" step="100" inputmode="decimal" placeholder="e.g. 45000">
       </fieldset>
 
@@ -186,12 +186,17 @@
 
   var STATES = window.MEDBILL_STATES || {};
 
-  // 2026 federal poverty guidelines, 48 contiguous states (HHS).
-  var FPL_BASE = 15960;
-  var FPL_PER_PERSON = 5680;
+  // 2026 HHS federal poverty guidelines (Federal Register, January 2026).
+  // 48 contiguous states and DC, with higher figures for Alaska and Hawaii.
+  var FPL = {
+    contiguous: { base: 15960, perPerson: 5680 },
+    AK: { base: 19950, perPerson: 7100 },
+    HI: { base: 18360, perPerson: 6530 }
+  };
 
-  function fpl100(household) {
-    return FPL_BASE + FPL_PER_PERSON * Math.max(0, household - 1);
+  function fpl100(household, code) {
+    var g = FPL[code] || FPL.contiguous;
+    return g.base + g.perPerson * Math.max(0, household - 1);
   }
   function money(n) {
     return "$" + Math.round(n).toLocaleString("en-US");
@@ -346,7 +351,7 @@
     var itemized = radio("itemized");
     var faApplied = radio("faApplied");
 
-    var fpl = fpl100(household);
+    var fpl = fpl100(household, code);
     var pctFpl = fpl > 0 ? (income / fpl) * 100 : 0;
 
     var cards = [];
