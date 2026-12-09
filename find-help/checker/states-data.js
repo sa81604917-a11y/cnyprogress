@@ -673,7 +673,7 @@ window.CNY_STATES=[
   "routes": {
    "benefits": "https://www.usa.gov/state-governments",
    "health": "https://www.healthcare.gov/medicaid-chip/getting-medicaid-chip/",
-   "snap": "https://www.fns.usda.gov/snap/state-directory",
+   "snap": "https://serviciosenlinea.adsef.pr.gov/adsefdigital",
    "wic": "https://www.fns.usda.gov/contacts",
    "childcare": "https://childcare.gov/state-resources",
    "housing": "https://www.hud.gov/program_offices/public_indian_housing/pha/contacts",

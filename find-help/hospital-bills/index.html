@@ -59,12 +59,12 @@
     <p class="updated">Verified December 3, 2026. Part of <a href="../">Find Help in CNY</a>.</p>
     <p><small>Program rules and amounts change, often every year. The date above is when this page was last checked.</small></p>
 
-    <p>New York law requires every hospital in the state to offer financial aid, sometimes called charity care, to patients who cannot afford their bills. If your household income is under 200 percent of the federal poverty level, the hospital must waive all charges. If it is between 200 and 400 percent, you may qualify for a discount on a sliding scale. Most patients never apply. This page sorts your situation first, then shows you what to ask for.</p>
+    <p>New York law requires every hospital in the state to offer financial aid, sometimes called charity care, to patients who cannot afford their bills. If your household income is under 200 percent of the federal poverty level, you may qualify for free care. If it is between 200 and 400 percent, you may qualify for a discount on a sliding scale. If you have insurance, New York also considers whether coverage was exhausted or paid medical expenses exceeded 10 percent of income. Most patients never apply. This page sorts your situation first, then shows you what to ask for.</p>
 
     <p>Start with the <a href="../../cny-medical-debt/bill-check/">Medical Bill Check</a> too. It is a free two minute pre-screen that flags billing problems and checks whether you may qualify for aid. It works in all 50 states. This page covers the New York rules in detail.</p>
 
     <div class="callout" id="quiz">
-      <h2>Check in two questions</h2>
+      <h2>Check eligibility in the full Medical Bill Check</h2><p><a class="btn" href="../../cny-medical-debt/bill-check/">Check hospital bill eligibility</a></p><p>The short guide below only sorts income. It does not ask about insurance, exhausted benefits, or medical costs you already paid, so use the full checker for an eligibility estimate.</p><h3>Short income guide</h3>
       <p>Answer two quick questions. Nothing you tap leaves your browser. No name, no email, nothing saved. This checker is a rough guide, not a decision. Only the hospital can say if you qualify.</p>
       <div id="quiz-body"></div>
       <noscript><p>Turn on JavaScript to use the checker, or read the income limits below and call ACR Health at 315-475-2430.</p></noscript>
@@ -87,7 +87,7 @@
       var RESULTS = {
         free: {
           title: "You may qualify for free care. Apply, do not just pay the bill.",
-          html: "<p>This is not a promise. Only the hospital can decide. But on your answers, your income is under 200 percent of the federal poverty level, and New York law says the hospital must waive all charges for patients under that line.</p>" +
+          html: "<p>This is not a promise. Only the hospital can decide. But on your answers, your income is within the range for assistance. Ask the hospital to review your coverage and out-of-pocket costs. If you have insurance, exhausted benefits or paid medical expenses over 10 percent of income can matter.</p>" +
             "<p><strong>Your next steps:</strong></p>" +
             "<ol>" +
             "<li>Ask the hospital billing office for the financial assistance application. Every New York hospital uses the same standard application from the State Department of Health, so the form is the same wherever you were treated.</li>" +
@@ -123,7 +123,7 @@
         notsure: {
           title: "Not sure is a fine answer.",
           html: "<p>Call ACR Health at 315-475-2430 and ask them to check the bill with you. They are the local Community Health Advocates resource for Central New York, and the help is free. Or call the statewide Community Health Advocates helpline at 888-614-5400, option 3, Monday to Friday, 9am to 4pm.</p>" +
-            "<p>One thing that settles it fast: if your household income is under about $31,920 for one person or $66,000 for a family of four, the hospital must waive the charges. The full limits by household size are in the table below.</p>"
+            "<p>One thing that settles it fast: if your household income is under about $31,920 for one person or $66,000 for a family of four, your income is within the range for assistance. Ask the hospital to review your coverage and out-of-pocket costs. The full limits by household size are in the table below.</p>"
         }
       };
       var STEPS = {
