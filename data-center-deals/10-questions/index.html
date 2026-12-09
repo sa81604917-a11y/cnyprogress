@@ -9,7 +9,7 @@
   <link rel="icon" href="data:," />
   <title>10 Questions to Ask at a Data Center Public Hearing</title>
   <style>
-    :root {
+:root {
       --paper: #ffffff;
       --soft: #f4f6f9;
       --ink: #1b2430;
@@ -20,7 +20,7 @@
       --pl: #9aa3b2;
     }
     @media (prefers-color-scheme: dark) {
-      :root {
+:root {
         --paper: #0f141b;
         --soft: #171e27;
         --ink: #e9edf3;
@@ -43,14 +43,14 @@
       line-height: 1.6;
     }
 
-    .page {
+.page {
       max-width: 43rem;
       margin: 0 auto;
       padding: 2.25rem 1.5rem 3rem;
     }
 
     /* ---- Document header ---- */
-    .dateline {
+.dateline {
       margin: 0 0 0.5rem;
       font-size: 0.78rem;
       font-weight: 700;
@@ -65,13 +65,13 @@
       line-height: 1.15;
       letter-spacing: -0.01em;
     }
-    .lede {
+.lede {
       margin: 0 0 1.1rem;
       font-size: 1.06rem;
       color: var(--ink);
     }
-    .lede strong { color: var(--ink); }
-    .howto {
+.lede strong { color: var(--ink); }
+.howto {
       margin: 0 0 1.9rem;
       padding: 0.85rem 1rem;
       background: var(--soft);
@@ -80,11 +80,11 @@
       font-size: 0.94rem;
       color: var(--muted);
     }
-    .howto strong { color: var(--ink); }
+.howto strong { color: var(--ink); }
 
     /* ---- Table of contents ---- */
-    .toc { margin: 0 0 1.6rem; }
-    .toc-title {
+.toc { margin: 0 0 1.6rem; }
+.toc-title {
       margin: 0 0 0.55rem;
       font-size: 0.78rem;
       font-weight: 700;
@@ -92,7 +92,7 @@
       text-transform: uppercase;
       color: var(--muted);
     }
-    .toc ol {
+.toc ol {
       margin: 0;
       padding: 0;
       list-style: none;
@@ -100,17 +100,17 @@
       gap: 0.3rem 2rem;
     }
     @media (min-width: 620px) {
-      .toc ol { grid-template-columns: 1fr 1fr; }
+.toc ol { grid-template-columns: 1fr 1fr; }
     }
-    .toc li { margin: 0; }
-    .toc a {
+.toc li { margin: 0; }
+.toc a {
       color: var(--ink);
       text-decoration: none;
       border-bottom: 1px solid var(--line);
       transition: border-color 0.15s ease;
     }
-    .toc a:hover { border-bottom-color: var(--accent); }
-    .toc .n {
+.toc a:hover { border-bottom-color: var(--accent); }
+.toc.n {
       display: inline-block;
       min-width: 1.5rem;
       font-weight: 700;
@@ -119,8 +119,8 @@
     }
 
     /* ---- Questions ---- */
-    .questions { margin: 0; padding: 0; }
-    .q {
+.questions { margin: 0; padding: 0; }
+.q {
       display: grid;
       grid-template-columns: 2.75rem 1fr;
       gap: 0 0.9rem;
@@ -128,15 +128,15 @@
       border-top: 1px solid var(--line);
       scroll-margin-top: 1.5rem;
     }
-    .q:last-child { border-bottom: 1px solid var(--line); }
-    .q-num {
+.q:last-child { border-bottom: 1px solid var(--line); }
+.q-num {
       font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
       font-size: 2.1rem;
       line-height: 1.1;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
-    .q h2 {
+.q h2 {
       margin: 0 0 0.45rem;
       font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
       font-size: 1.2rem;
@@ -144,7 +144,7 @@
       font-weight: 700;
       text-wrap: pretty;
     }
-    .plink {
+.plink {
       margin-right: 0.35rem;
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 0.85rem;
@@ -154,43 +154,43 @@
       opacity: 0;
       transition: opacity 0.15s ease;
     }
-    .q:hover .plink,
-    .plink:focus-visible { opacity: 1; }
-    @media (hover: none) { .plink { opacity: 1; } }
-    .why {
+.q:hover.plink,
+.plink:focus-visible { opacity: 1; }
+    @media (hover: none) {.plink { opacity: 1; } }
+.why {
       margin: 0;
       font-size: 0.95rem;
       color: var(--muted);
       max-width: 36rem;
     }
-    .why strong {
+.why strong {
       color: var(--ink);
       font-weight: 700;
     }
 
-    .q:target .q-body {
+.q:target.q-body {
       background: var(--accent-soft);
       border-radius: 4px;
       margin: -0.5rem;
       padding: 0.5rem;
     }
-    .q:target .why { color: var(--ink); }
+.q:target.why { color: var(--ink); }
 
     /* ---- Footer ---- */
-    .foot {
+.foot {
       margin-top: 2rem;
       padding-top: 1.1rem;
       border-top: 1px solid var(--line);
       color: var(--muted);
       font-size: 0.88rem;
     }
-    .foot p { margin: 0 0 0.5rem; }
-    .foot p:last-child { margin-bottom: 0; }
+.foot p { margin: 0 0 0.5rem; }
+.foot p:last-child { margin-bottom: 0; }
 
     /* ---- Print: clean 2-page handout ---- */
     @page { margin: 0.7in 0.75in; }
     @media print {
-      :root {
+:root {
         --paper: #ffffff;
         --soft: #f4f6f9;
         --ink: #111111;
@@ -201,23 +201,23 @@
         --pl: #999999;
       }
       body { font-size: 10.5pt; line-height: 1.5; }
-      .page { max-width: none; margin: 0; padding: 0; }
+.page { max-width: none; margin: 0; padding: 0; }
       h1 { font-size: 21pt; margin-bottom: 8pt; }
-      .lede { font-size: 11pt; margin-bottom: 10pt; }
-      .howto { margin-bottom: 14pt; padding: 8pt 10pt; font-size: 10pt; }
-      .toc { margin-bottom: 12pt; }
-      .toc ol { grid-template-columns: 1fr 1fr; gap: 2pt 24pt; }
-      .toc a { border-bottom: none; }
-      .q {
+.lede { font-size: 11pt; margin-bottom: 10pt; }
+.howto { margin-bottom: 14pt; padding: 8pt 10pt; font-size: 10pt; }
+.toc { margin-bottom: 12pt; }
+.toc ol { grid-template-columns: 1fr 1fr; gap: 2pt 24pt; }
+.toc a { border-bottom: none; }
+.q {
         padding: 9pt 0;
         break-inside: avoid;
         grid-template-columns: 2.2rem 1fr;
       }
-      .q-num { font-size: 20pt; }
-      .q h2 { font-size: 12pt; margin-bottom: 3pt; }
-      .plink { display: none; }
-      .why { font-size: 10pt; }
-      .foot { margin-top: 14pt; font-size: 9pt; }
+.q-num { font-size: 20pt; }
+.q h2 { font-size: 12pt; margin-bottom: 3pt; }
+.plink { display: none; }
+.why { font-size: 10pt; }
+.foot { margin-top: 14pt; font-size: 9pt; }
       a { color: inherit; text-decoration: none; }
     }
   </style>
@@ -354,7 +354,7 @@
       <p>If a question cannot be answered at the hearing, ask the board to require a written answer before the vote. Public questions deserve public answers.</p>
     </footer>
     <div style="border-top:1px solid #d8d5c8;margin-top:2.2rem;padding-top:1rem;font-size:.82rem;color:#6b695e">
-      <p style="margin:0 0 .5em">Views expressed here are my own and do not necessarily represent any affiliated institution. This page provides general information and does not constitute legal advice.</p>
+      <p style="margin:0 0.5em">Views expressed here are my own and do not necessarily represent any affiliated institution. This page provides general information and does not constitute legal advice.</p>
       <p style="margin:0">Shared under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>: free to copy and adapt, no attribution required.</p>
     </div>
   </main>

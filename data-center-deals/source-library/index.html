@@ -103,7 +103,7 @@ h1{
   background:var(--surface2); border:1px solid var(--line); border-radius:999px;
   padding:8px 16px; font-size:13.5px; color:var(--ink2);
 }
-.updated .dot{width:8px; height:8px; border-radius:50%; background:var(--good); flex:none}
+.updated.dot{width:8px; height:8px; border-radius:50%; background:var(--good); flex:none}
 .updated strong{font-weight:700}
 
 /* ---------- structure ---------- */
@@ -113,9 +113,9 @@ h2{
   font-family:var(--serif); font-weight:600; font-size:clamp(1.5rem,3vw,2rem);
   line-height:1.15; margin:0 0 12px; letter-spacing:-0.005em;
 }
-h2 .secnum{color:var(--muted); font-weight:400; margin-right:.4em; font-size:.72em; vertical-align:.14em}
-h3{font-family:var(--serif); font-weight:600; font-size:1.28rem; line-height:1.25; margin:2em 0 .6em}
-h4{font-family:var(--sans); font-weight:700; font-size:1rem; margin:1.6em 0 .4em}
+h2.secnum{color:var(--muted); font-weight:400; margin-right:.4em; font-size:.72em; vertical-align:.14em}
+h3{font-family:var(--serif); font-weight:600; font-size:1.28rem; line-height:1.25; margin:2em 0.6em}
+h4{font-family:var(--sans); font-weight:700; font-size:1rem; margin:1.6em 0.4em}
 .section-lede{font-size:1.05rem; color:var(--ink2); max-width:46em; margin:0 0 1.2em}
 p{margin:0 0 1em}
 .small{font-size:.88rem}
@@ -133,18 +133,18 @@ li{margin-bottom:.45em}
 .toc li{margin:0; border-bottom:1px solid var(--line-soft); padding:.6em 0}
 .toc a{display:flex; gap:.7em; text-decoration:none; color:var(--ink2)}
 .toc a:hover{color:var(--link); text-decoration:underline}
-.toc .n{font-family:var(--serif); font-style:italic; color:var(--muted); min-width:1.6em}
+.toc.n{font-family:var(--serif); font-style:italic; color:var(--muted); min-width:1.6em}
 
 /* how to use */
 .howto{
   display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:1.4em 0 0;
 }
 @media(max-width:820px){.howto{grid-template-columns:1fr}}
-.howto .step{
+.howto.step{
   background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
   padding:18px 20px;
 }
-.howto .step-num{
+.howto.step-num{
   font-family:var(--serif); font-style:italic; font-size:1.8rem; color:var(--accent);
   line-height:1; display:block; margin-bottom:10px;
 }
@@ -166,7 +166,7 @@ li{margin-bottom:.45em}
   padding:16px 0; border-bottom:1px solid var(--line-soft);
 }
 .findings li:first-child{border-top:1px solid var(--line-soft)}
-.findings .fn{
+.findings.fn{
   font-family:var(--serif); font-style:italic; font-size:1.6rem; color:var(--accent); line-height:1.2;
 }
 .findings p{margin:0; max-width:52em}
@@ -194,14 +194,14 @@ li{margin-bottom:.45em}
 .badge.newb{background:var(--new-soft); color:var(--new); border:1px solid var(--new-line)}
 .badge.updb{background:var(--up-soft); color:var(--up)}
 .comp dl{margin:0}
-.comp dt{font-weight:700; font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin:1.1em 0 .35em}
-.comp dd{margin:0 0 .6em}
-.comp dd p{margin:0 0 .5em; font-size:.96rem}
+.comp dt{font-weight:700; font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin:1.1em 0.35em}
+.comp dd{margin:0 0.6em}
+.comp dd p{margin:0 0.5em; font-size:.96rem}
 .comp ul{font-size:.96rem}
 .cols2{display:grid; grid-template-columns:1fr 1fr; gap:0 28px; margin-top:.4em}
 @media(max-width:820px){.cols2{grid-template-columns:1fr}}
-.vs-cols .col{border-top:2px solid var(--line); padding-top:10px}
-.vs-cols .col h4{margin-top:.4em; font-size:.95rem}
+.vs-cols.col{border-top:2px solid var(--line); padding-top:10px}
+.vs-cols.col h4{margin-top:.4em; font-size:.95rem}
 .vs-cols ul{font-size:.92rem}
 
 /* terms */
@@ -239,7 +239,7 @@ li{margin-bottom:.45em}
 }
 .term-group.full{grid-column:1/-1}
 .term-group h3{margin-top:0; font-size:1.18rem; font-family:var(--sans); font-weight:700}
-.term-group h3 .cnt{color:var(--muted); font-weight:400; font-size:.85em}
+.term-group h3.cnt{color:var(--muted); font-weight:400; font-size:.85em}
 .terms{list-style:none; padding:0; margin:0; counter-reset:t}
 .terms.grid2{display:grid; grid-template-columns:1fr 1fr; gap:2px 30px}
 @media(max-width:880px){.terms.grid2{grid-template-columns:1fr}}
@@ -254,7 +254,7 @@ li{margin-bottom:.45em}
   color:var(--muted); line-height:1.5;
 }
 .terms p{margin:0; font-size:.94rem; color:var(--ink2)}
-.terms .tagline{margin:6px 0 0}
+.terms.tagline{margin:6px 0 0}
 
 /* comparison tables (reflow to cards) */
 .rtable{margin:1.6em 0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--surface)}
@@ -264,24 +264,24 @@ li{margin-bottom:.45em}
 .rrow > div{padding:14px 18px; font-size:.94rem; vertical-align:top}
 .rrow.head > div{padding:11px 18px}
 .rrow:not(.head):hover{background:var(--surface2)}
-.rrow .rlab{display:none; font-weight:700; font-size:.76rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:6px}
+.rrow.rlab{display:none; font-weight:700; font-size:.76rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:6px}
 .verdict{font-weight:700; color:var(--accent)}
-.rrow p{margin:0 0 .5em}
+.rrow p{margin:0 0.5em}
 .rrow p:last-child{margin-bottom:0}
 @media(max-width:860px){
-  .rtable .rrow{grid-template-columns:1fr; padding:8px 0}
-  .rtable .rrow.head{display:none}
-  .rtable .rrow > div{padding:6px 18px}
-  .rrow .rlab{display:block; margin-top:8px}
+.rtable.rrow{grid-template-columns:1fr; padding:8px 0}
+.rtable.rrow.head{display:none}
+.rtable.rrow > div{padding:6px 18px}
+.rrow.rlab{display:block; margin-top:8px}
 }
-.narrow .rrow{grid-template-columns:1.1fr 2fr}
-.narrow32 .rrow{grid-template-columns:1fr 1.2fr}
+.narrow.rrow{grid-template-columns:1.1fr 2fr}
+.narrow32.rrow{grid-template-columns:1fr 1.2fr}
 
 /* matrix */
 .legend{display:flex; flex-wrap:wrap; gap:8px 22px; font-size:.9rem; color:var(--muted); margin:1em 0}
-.legend .k{display:inline-flex; align-items:center; gap:6px}
+.legend.k{display:inline-flex; align-items:center; gap:6px}
 .sym{font-family:var(--sans); font-weight:700; font-size:1rem; width:1.4em; text-align:center; display:inline-block}
-.sym.yes{color:var(--good)} .sym.part{color:var(--warn)} .sym.no{color:var(--unk); font-weight:400}
+.sym.yes{color:var(--good)}.sym.part{color:var(--warn)}.sym.no{color:var(--unk); font-weight:400}
 .matrix-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
 table.matrix{border-collapse:collapse; width:100%; font-size:.85rem; background:var(--surface)}
 .matrix th,.matrix td{border:1px solid var(--line-soft); padding:7px 8px; text-align:center}
@@ -289,7 +289,7 @@ table.matrix{border-collapse:collapse; width:100%; font-size:.85rem; background:
   background:var(--surface2); font-size:.74rem; line-height:1.25; color:var(--ink2);
   font-weight:600; padding:10px 6px;
 }
-.matrix thead th.hl, .matrix tbody td.hlcol{background:var(--accent-soft)}
+.matrix thead th.hl,.matrix tbody td.hlcol{background:var(--accent-soft)}
 .matrix tbody th{
   text-align:left; font-weight:600; font-size:.86rem; color:var(--ink);
   background:var(--surface); min-width:150px; white-space:normal;
@@ -306,7 +306,7 @@ table.matrix{border-collapse:collapse; width:100%; font-size:.85rem; background:
 .tcard h4{margin:0 0 10px; font-size:1rem}
 .tgrp{margin-bottom:8px}
 .tgrp:last-child{margin-bottom:0}
-.tgrp .tlabel{font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:6px}
+.tgrp.tlabel{font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:6px}
 .chips{display:flex; flex-wrap:wrap; gap:6px}
 .chip{font-size:.8rem; border-radius:999px; padding:3px 10px; background:var(--surface2); border:1px solid var(--line); color:var(--ink2)}
 .chip.yes{background:var(--good-soft); border-color:transparent; color:var(--good); font-weight:600}
@@ -319,29 +319,29 @@ table.matrix{border-collapse:collapse; width:100%; font-size:.85rem; background:
   border-bottom:2px solid var(--line); padding-bottom:8px; margin:2.2em 0 0;
 }
 .catbar h3{margin:0; font-size:1.35rem}
-.catbar .cnt{font-size:.85rem; color:var(--muted)}
+.catbar.cnt{font-size:.85rem; color:var(--muted)}
 .entry{padding:20px 2px 22px; border-bottom:1px solid var(--line-soft)}
 .entry:last-child{border-bottom:0}
 .entry-top{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px}
 .entry-top h4{margin:0; font-size:1.08rem; line-height:1.35}
 .entry-top h4 a{text-decoration-thickness:1px}
-.entry .pub{font-size:.88rem; color:var(--muted)}
-.entry .badges{margin:10px 0 6px}
-.entry .covers{font-size:.93rem; margin:8px 0}
-.entry .covers p{margin:0}
+.entry.pub{font-size:.88rem; color:var(--muted)}
+.entry.badges{margin:10px 0 6px}
+.entry.covers{font-size:.93rem; margin:8px 0}
+.entry.covers p{margin:0}
 .covers-grid{display:grid; grid-template-columns:1fr 1fr; gap:2px 26px; margin:8px 0 0}
 @media(max-width:820px){.covers-grid{grid-template-columns:1fr}}
-.entry .took{
+.entry.took{
   background:var(--surface2); border-radius:8px; padding:10px 14px; margin:10px 0 0;
   font-size:.88rem; color:var(--ink2);
 }
-.entry .took strong{font-weight:700}
-.entry .cost{font-size:.88rem; margin:8px 0 0}
-.entry .note{font-size:.88rem; color:var(--muted); margin:8px 0 0}
+.entry.took strong{font-weight:700}
+.entry.cost{font-size:.88rem; margin:8px 0 0}
+.entry.note{font-size:.88rem; color:var(--muted); margin:8px 0 0}
 .compact-list{margin:0; padding:0; list-style:none}
 .compact-list li{padding:12px 2px; border-bottom:1px solid var(--line-soft); font-size:.93rem}
 .compact-list li:last-child{border-bottom:0}
-.compact-list .at{color:var(--muted); font-size:.86rem}
+.compact-list.at{color:var(--muted); font-size:.86rem}
 
 /* access section */
 .access-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:1.4em 0}
@@ -351,8 +351,8 @@ table.matrix{border-collapse:collapse; width:100%; font-size:.85rem; background:
   background:var(--surface);
 }
 .access-card h3{margin:0 0 8px; font-size:1.05rem; font-family:var(--sans); font-weight:700}
-.access-card .big{font-family:var(--serif); font-size:2.2rem; font-weight:600; display:block; line-height:1.1; margin-bottom:6px}
-.access-card p{font-size:.92rem; margin:0 0 .6em; color:var(--ink2)}
+.access-card.big{font-family:var(--serif); font-size:2.2rem; font-weight:600; display:block; line-height:1.1; margin-bottom:6px}
+.access-card p{font-size:.92rem; margin:0 0.6em; color:var(--ink2)}
 .access-card p:last-child{margin-bottom:0}
 
 /* open questions */
@@ -383,10 +383,10 @@ footer.page p{max-width:52em}
   padding:16px 20px; margin:1.2em 0; font-size:.95rem; color:var(--ink2);
 }
 @media(max-width:640px){
-  .wrap{padding:0 16px}
-  .masthead{padding-top:18px}
-  .findings li{grid-template-columns:1.8em 1fr; gap:8px}
-  .comp{padding:18px}
+.wrap{padding:0 16px}
+.masthead{padding-top:18px}
+.findings li{grid-template-columns:1.8em 1fr; gap:8px}
+.comp{padding:18px}
 }
 </style>
 
@@ -572,7 +572,7 @@ footer.page p{max-width:52em}
   <div class="pkg-note">
     <p><strong>Three different measures, not one.</strong></p>
     <ul style="margin-top:.4em">
-      <li><strong>(a) Upfront or lifetime community investment.</strong> New York's voluntary framework recommends at least $1 million in community investment per MW of utility demand — voluntary guidance; a flexible upfront-or-lifetime target negotiated locally, paid upfront or phased over the project's lifetime. It is not a mandatory statewide payment, not an annual per-MW payment, and not necessarily cash to the host community (it can include qualifying infrastructure).</li>
+      <li><strong>(a) Upfront or lifetime community investment.</strong> New York's voluntary framework recommends at least $1 million in community investment per MW of utility demand,  voluntary guidance; a flexible upfront-or-lifetime target negotiated locally, paid upfront or phased over the project's lifetime. It is not a mandatory statewide payment, not an annual per-MW payment, and not necessarily cash to the host community (it can include qualifying infrastructure).</li>
       <li><strong>(b) Recurring annual tax or PILOT revenue.</strong> What the property pays every year in taxes or in lieu of them. West Feliciana's projected figure is about $273,000 per MW of contracted utility demand per year, and that is projected PILOT/lease revenue, not a separate community-benefit payment on top of ordinary taxes.</li>
       <li><strong>(c) Recurring community payments above taxes.</strong> Annual payments negotiated on top of whatever taxes are paid. A separate category entirely.</li>
     </ul>
@@ -586,7 +586,7 @@ footer.page p{max-width:52em}
         <dt>Structure</dt>
         <dd><p>A PILOT and lease arrangement through the parish Industrial Development Board: developer-donated property is leased back to the developer. This is not full taxation.</p></dd>
         <dt>Projected public revenue</dt>
-        <dd><p>Parish officials project roughly $90 million per year in PILOT revenue for the project, reported at 330 MW of utility capacity — about $273,000 per MW per year. This is government revenue replacing conventional property taxation, not an additional community-benefit payment.</p></dd>
+        <dd><p>Parish officials project roughly $90 million per year in PILOT revenue for the project, reported at 330 MW of utility capacity,  about $273,000 per MW per year. This is government revenue replacing conventional property taxation, not an additional community-benefit payment.</p></dd>
         <dt>Water</dt>
         <dd><p>Hut 8 committed about $16 million for wells and mains to be transferred to the parish, potentially benefiting thousands of households. This is the deal's real community-investment headline.</p></dd>
       </dl>
@@ -598,9 +598,9 @@ footer.page p{max-width:52em}
         <dt>What the developer requested</dt>
         <dd><p>About $1.4 billion in sales-tax exemption plus about $31 million in mortgage-recording-tax exemption, per 2026 public reporting. Stream says the sales-tax figure is a failsafe in case the state's internet-data-center exemption does not apply.</p></dd>
         <dt>What the public is offered in return</dt>
-        <dd><p>A $285 million PILOT over 30 years &mdash; about $9.5 million per year, about $19,000 per MW per year &mdash; and about 125 permanent jobs. The IDA&apos;s case for the deal rests on this payment stream.</p></dd>
+        <dd><p>A $285 million PILOT over 30 years,  about $9.5 million per year, about $19,000 per MW per year,  and about 125 permanent jobs. The IDA&apos;s case for the deal rests on this payment stream.</p></dd>
         <dt>Toolkit read</dt>
-        <dd><p>Compare like with like: about $19,000 per MW per year here against West Feliciana&apos;s projected $273,000 per MW per year &mdash; both recurring annual figures, very different outcomes. The PILOT is real money; the question term 5 asks is whether it is enough.</p></dd>
+        <dd><p>Compare like with like: about $19,000 per MW per year here against West Feliciana&apos;s projected $273,000 per MW per year,  both recurring annual figures, very different outcomes. The PILOT is real money; the question term 5 asks is whether it is enough.</p></dd>
       </dl>
     </article>
     <article class="comp">
@@ -610,7 +610,7 @@ footer.page p{max-width:52em}
         <dt>Status</dt>
         <dd><p>A detailed draft pre-annexation agreement the village negotiated with QTS for a $12 billion, 1,600-acre campus; the project ultimately did not proceed and the village never voted on annexation. Its terms are included here as a negotiated-only benchmark.</p></dd>
         <dt>Tax floor</dt>
-        <dd><p>A guaranteed assessed value of at least $1.2 billion for 15 years, worth an estimated $12 million per year in property-tax payments to the village, schools, and other taxing bodies — a contractual minimum taxable-value floor.</p></dd>
+        <dd><p>A guaranteed assessed value of at least $1.2 billion for 15 years, worth an estimated $12 million per year in property-tax payments to the village, schools, and other taxing bodies,  a contractual minimum taxable-value floor.</p></dd>
         <dt>Community commitments</dt>
         <dd><p>About $50 million in community payments, including Yahara River restoration, $1.5 million toward a planned interstate interchange, affordable housing, and a community solar project; all power-infrastructure improvements paid by QTS, with 750 megawatts of renewable energy credits; private wells within a quarter mile repaired, replaced, or connected to municipal water; materially affected homes bought at no less than 110% of assessed value; and no tax-increment financing.</p></dd>
       </dl>
@@ -620,7 +620,7 @@ footer.page p{max-width:52em}
       <div class="badges"><span class="badge ver">Last verified: October 2026</span><span class="badge depth">Benchmark</span></div>
       <dl>
         <dt>The benchmark</dt>
-        <dd><p>New York's voluntary framework recommends at least $1 million in community investment per MW of utility demand — voluntary guidance; a flexible upfront-or-lifetime target negotiated locally, not a mandatory statewide payment, a recurring annual payment, or necessarily cash to the host community. New York's Community Investment Framework says it can include state-required grid modernization, can be phased over time, and should consider inflation. See the framework entry in <a href="#library">section 7</a> for the full terms.</p></dd>
+        <dd><p>New York's voluntary framework recommends at least $1 million in community investment per MW of utility demand,  voluntary guidance; a flexible upfront-or-lifetime target negotiated locally, not a mandatory statewide payment, a recurring annual payment, or necessarily cash to the host community. New York's Community Investment Framework says it can include state-required grid modernization, can be phased over time, and should consider inflation. See the framework entry in <a href="#library">section 7</a> for the full terms.</p></dd>
       </dl>
     </article>
   </div>
@@ -691,7 +691,7 @@ footer.page p{max-width:52em}
   <article class="entry">
     <div class="entry-top"><h4><a href="https://esd.ny.gov/communityinvestmentframework" rel="noopener" target="_blank">Community Investment Framework</a></h4><span class="pub">Empire State Development, NY (September 2026)</span></div>
     <div class="badges"><span class="badge depth">Template / checklist</span><span class="badge free">Free download</span><span class="badge unk">Template file not verified</span></div>
-    <div class="covers"><p><strong>Covers:</strong> a voluntary template and guidance for municipalities and development agencies negotiating with developers of large data centers (Executive Order No. 62, July 2026; the related moratorium covers projects of 50 megawatts and up). Four pillars: Good Neighbor Commitments (design, noise and light mitigation); labor (prevailing wage, project labor agreements, local hiring, apprenticeships, workforce development); transparency and accountability (economic, environmental, and operational reporting); and targeted investments through a Community Investment Fund (infrastructure, water and sewer, transit, housing, broadband, childcare, schools, blight remediation). New York's voluntary framework recommends a community-investment benchmark of at least $1 million per MW of utility demand. It is voluntary guidance — a flexible upfront-or-lifetime investment target negotiated locally, not a mandatory statewide payment, a recurring annual payment, or necessarily cash to the host community. Related EO-62 work (a grid "beneficiary pays" group, a DEC water report) sits outside the framework itself.</p></div>
+    <div class="covers"><p><strong>Covers:</strong> a voluntary template and guidance for municipalities and development agencies negotiating with developers of large data centers (Executive Order No. 62, July 2026; the related moratorium covers projects of 50 megawatts and up). Four pillars: Good Neighbor Commitments (design, noise and light mitigation); labor (prevailing wage, project labor agreements, local hiring, apprenticeships, workforce development); transparency and accountability (economic, environmental, and operational reporting); and targeted investments through a Community Investment Fund (infrastructure, water and sewer, transit, housing, broadband, childcare, schools, blight remediation). New York's voluntary framework recommends a community-investment benchmark of at least $1 million per MW of utility demand. It is voluntary guidance,  a flexible upfront-or-lifetime investment target negotiated locally, not a mandatory statewide payment, a recurring annual payment, or necessarily cash to the host community. Related EO-62 work (a grid "beneficiary pays" group, a DEC water report) sits outside the framework itself.</p></div>
     <p class="cost"><strong>Cost:</strong> free download, no login. It is explicitly voluntary, described in its own materials as something communities "may use or disregard."</p>
     <p class="note"><strong>Verification:</strong> the ESD page was read in full, but the linked template files did not open during the research read, so their exact character (fill-in worksheet vs. model contract language) is unconfirmed; the description here combines the ESD page with secondary summaries (dig.watch, Cuddy and Feder, Harris Beach Murtha, and the <a href="https://esd.ny.gov/sites/default/files/media/document/CIF-Policy-Outline-071426.pdf" rel="noopener" target="_blank">CIF policy outline PDF</a>).</p>
     <p class="took"><strong>What the model package took from it:</strong> labor standards (term 22, principle 9); light-trespass limits folded into the noise term; the at-least-$1M-per-MW benchmark as a standing dollar reference (held as an upfront-or-lifetime measure, distinct from recurring annual revenue; see <a href="#benchmarks">Reading the dollar benchmarks</a>).</p>
@@ -1000,7 +1000,7 @@ footer.page p{max-width:52em}
   <p class="section-lede">Notable changes to this page and the model package, newest first.</p>
   <h3>December 5, 2026</h3>
   <ul>
-    <li><strong>Model package restructured from 30 to 31 terms.</strong> Terms 4 and 16 merged into a single term (no vote without a public scorecard and 30-day comparison); term 3 split, with the expansion reopener now its own term; term 9 split, with the drought and water-source hierarchy now its own term; all later terms renumbered. The 500 MW upstate proposal is now named (STAMP campus, Genesee County &mdash; Stream US Data Centers LLC).</li>
+    <li><strong>Model package restructured from 30 to 31 terms.</strong> Terms 4 and 16 merged into a single term (no vote without a public scorecard and 30-day comparison); term 3 split, with the expansion reopener now its own term; term 9 split, with the drought and water-source hierarchy now its own term; all later terms renumbered. The 500 MW upstate proposal is now named (STAMP campus, Genesee County,  Stream US Data Centers LLC).</li>
   </ul>
   <h3>October 1, 2026</h3>
   <ul>
@@ -1048,7 +1048,7 @@ footer.page p{max-width:52em}
       var v = b.getAttribute("data-theme-set");
       if (v) { html.setAttribute("data-theme", v); }
       else { html.removeAttribute("data-theme"); }
-      btns.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      btns.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true": "false"); });
     });
   });
 
@@ -1107,7 +1107,7 @@ footer.page p{max-width:52em}
       h += '<tr><th scope="row">' + esc(r.topic) + '</th>';
       r.vals.forEach(function(v){
         var c = CELL[v] || CELL.n;
-        h += '<td><span class="sym ' + c.c + '">' + c.t + '</span><span style="position:absolute;left:-9999px">' + (v === "y" ? "covered" : v === "p" ? "partially covered" : "not covered") + '</span></td>';
+        h += '<td><span class="sym ' + c.c + '">' + c.t + '</span><span style="position:absolute;left:-9999px">' + (v === "y" ? "covered": v === "p" ? "partially covered": "not covered") + '</span></td>';
       });
       h += '</tr>';
     });

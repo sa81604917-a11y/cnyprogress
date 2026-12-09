@@ -9,11 +9,11 @@
   <meta name="description" content="A short checker for Onondaga County: WIC food benefits for pregnant people, new parents, and children under 5. Income limits, what to bring, and where to">>
   <link rel="stylesheet" href="../../styles.css">
   <style>
-    .site-nav { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; align-items: baseline; }
-    .site-nav > a, .site-nav summary { padding: .4rem 0; }
-    .site-nav summary { cursor: pointer; }
-    .site-nav details ul { list-style: none; margin: .2rem 0 .5rem; padding: 0 0 0 1rem; }
-    .site-nav details li { padding: .25rem 0; }
+.site-nav { display: flex; flex-wrap: wrap; gap:.2rem 1.1rem; align-items: baseline; }
+.site-nav > a,.site-nav summary { padding:.4rem 0; }
+.site-nav summary { cursor: pointer; }
+.site-nav details ul { list-style: none; margin:.2rem 0.5rem; padding: 0 0 0 1rem; }
+.site-nav details li { padding:.25rem 0; }
   </style>
 
   <link rel="canonical" href="https://cnyprogress.org/find-help/wic/">
@@ -181,7 +181,7 @@
       function showStep(id) {
         var step = STEPS[id];
         body.innerHTML = "";
-        var q = (typeof step.q === "function") ? step.q(state) : step.q;
+        var q = (typeof step.q === "function") ? step.q(state): step.q;
         body.appendChild(el("p", null, q));
         step.options.forEach(function (opt) {
           body.appendChild(choiceButton(opt.t, function () {

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
   <style>
-    :root {
+:root {
       --bg: #eff2ef;
       --surface: #ffffff;
       --ink: #19231d;
@@ -38,7 +38,7 @@
     }
 
     @media (prefers-color-scheme: dark) {
-      :root {
+:root {
         --bg: #0d120e;
         --surface: #141915;
         --ink: #e9f0ea;
@@ -74,14 +74,14 @@
       font-size: 16px;
     }
 
-    .wrap {
+.wrap {
       max-width: 760px;
       margin: 0 auto;
       padding: 0 20px 64px;
     }
 
     /* ---------- Sticky tally bar ---------- */
-    .tally {
+.tally {
       position: sticky;
       top: 0;
       z-index: 20;
@@ -90,35 +90,35 @@
       padding: 12px 20px 14px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
-    .tally-inner {
+.tally-inner {
       max-width: 760px;
       margin: 0 auto;
     }
-    .tally-row {
+.tally-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .tally-score {
+.tally-score {
       font-family: "Source Serif 4", Georgia, serif;
       font-weight: 700;
       font-size: 1.35rem;
       letter-spacing: 0.01em;
     }
-    .tally-score small {
+.tally-score small {
       font-family: "Public Sans", sans-serif;
       font-weight: 500;
       font-size: 0.8rem;
       color: var(--tally-soft);
       letter-spacing: 0.04em;
     }
-    .tally-actions {
+.tally-actions {
       display: flex;
       gap: 8px;
     }
-    .tally button {
+.tally button {
       appearance: none;
       border: 1px solid var(--btn-line);
       background: var(--btn-bg);
@@ -131,19 +131,19 @@
       cursor: pointer;
       transition: background 0.15s ease;
     }
-    .tally button:hover { background: var(--btn-hover); }
-    .tally button:focus-visible {
+.tally button:hover { background: var(--btn-hover); }
+.tally button:focus-visible {
       outline: 2px solid var(--tally-ink);
       outline-offset: 2px;
     }
-    .bar {
+.bar {
       margin-top: 10px;
       height: 8px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.18);
       overflow: hidden;
     }
-    .bar-fill {
+.bar-fill {
       height: 100%;
       width: 0%;
       border-radius: 999px;
@@ -152,8 +152,8 @@
     }
 
     /* ---------- Intro ---------- */
-    .intro { padding: 34px 0 6px; }
-    .dateline {
+.intro { padding: 34px 0 6px; }
+.dateline {
       font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.14em;
@@ -169,13 +169,13 @@
       margin: 0 0 12px;
       letter-spacing: -0.01em;
     }
-    .lede {
+.lede {
       font-size: 1.02rem;
       color: var(--ink-soft);
       margin: 0 0 10px;
       max-width: 62ch;
     }
-    .rules {
+.rules {
       margin: 14px 0 0;
       padding: 14px 16px;
       background: var(--surface);
@@ -186,9 +186,9 @@
       font-size: 0.92rem;
       color: var(--ink-soft);
     }
-    .rules p { margin: 0 0 8px; }
-    .rules p:last-child { margin: 0; }
-    .rules strong { color: var(--ink); }
+.rules p { margin: 0 0 8px; }
+.rules p:last-child { margin: 0; }
+.rules strong { color: var(--ink); }
 
     /* ---------- Categories ---------- */
     section.category {
@@ -199,7 +199,7 @@
       box-shadow: var(--shadow);
       overflow: hidden;
     }
-    .cat-head {
+.cat-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -207,30 +207,30 @@
       padding: 16px 18px 12px;
       border-bottom: 1px solid var(--line);
     }
-    .cat-head h2 {
+.cat-head h2 {
       font-family: "Source Serif 4", Georgia, serif;
       font-size: 1.22rem;
       font-weight: 700;
       margin: 0;
       letter-spacing: -0.01em;
     }
-    .cat-count {
+.cat-count {
       font-size: 0.82rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--ink-faint);
       white-space: nowrap;
     }
-    .cat-count.done { color: var(--check); }
+.cat-count.done { color: var(--check); }
 
-    .term-list {
+.term-list {
       list-style: none;
       margin: 0;
       padding: 0;
     }
-    .term-list li + li { border-top: 1px solid var(--line); }
+.term-list li + li { border-top: 1px solid var(--line); }
 
-    .term {
+.term {
       display: flex;
       gap: 14px;
       padding: 14px 18px;
@@ -238,9 +238,9 @@
       align-items: flex-start;
       transition: background 0.12s ease;
     }
-    .term:hover { background: var(--item-hover); }
+.term:hover { background: var(--item-hover); }
 
-    .term input {
+.term input {
       appearance: none;
       flex: 0 0 auto;
       width: 26px;
@@ -253,15 +253,15 @@
       position: relative;
       transition: border-color 0.12s ease, background 0.12s ease;
     }
-    .term input:focus-visible {
+.term input:focus-visible {
       outline: 3px solid var(--accent);
       outline-offset: 2px;
     }
-    .term input:checked {
+.term input:checked {
       background: var(--check);
       border-color: var(--check);
     }
-    .term input:checked::after {
+.term input:checked::after {
       content: "";
       position: absolute;
       left: 7px;
@@ -273,17 +273,17 @@
       transform: rotate(42deg);
     }
     @media (prefers-color-scheme: dark) {
-      .term input:checked::after { border-color: #0c1510; }
+.term input:checked::after { border-color: #0c1510; }
     }
 
-    .term-body { min-width: 0; }
-    .term-top {
+.term-body { min-width: 0; }
+.term-top {
       display: flex;
       align-items: center;
       gap: 10px;
       margin-bottom: 4px;
     }
-    .term-num {
+.term-num {
       flex: 0 0 auto;
       font-size: 0.72rem;
       font-weight: 700;
@@ -294,13 +294,13 @@
       padding: 2px 8px;
       font-variant-numeric: tabular-nums;
     }
-    .term-label {
+.term-label {
       font-weight: 600;
       font-size: 1rem;
       line-height: 1.35;
     }
-    .term input:checked + .term-body .term-label { color: var(--accent); }
-    .term-note {
+.term input:checked +.term-body.term-label { color: var(--accent); }
+.term-note {
       margin: 0;
       font-size: 0.9rem;
       color: var(--ink-soft);
@@ -316,7 +316,7 @@
     }
     footer p { margin: 0 0 8px; }
 
-    .toast {
+.toast {
       position: fixed;
       left: 50%;
       bottom: 28px;
@@ -334,23 +334,23 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
       white-space: nowrap;
     }
-    .toast.show {
+.toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
 
     @media (max-width: 480px) {
-      .wrap { padding: 0 14px 56px; }
-      .tally { padding: 10px 14px 12px; }
-      .tally-score { font-size: 1.15rem; }
-      .term { padding: 12px 14px; gap: 12px; }
-      .cat-head { padding: 14px 14px 10px; }
-      .cat-head h2 { font-size: 1.1rem; }
+.wrap { padding: 0 14px 56px; }
+.tally { padding: 10px 14px 12px; }
+.tally-score { font-size: 1.15rem; }
+.term { padding: 12px 14px; gap: 12px; }
+.cat-head { padding: 14px 14px 10px; }
+.cat-head h2 { font-size: 1.1rem; }
     }
 
     @media print {
-      .tally-actions, .toast { display: none; }
-      .tally {
+.tally-actions,.toast { display: none; }
+.tally {
         position: static;
         box-shadow: none;
         -webkit-print-color-adjust: exact;
@@ -358,7 +358,7 @@
       }
       section.category { break-inside: avoid-page; }
       body { background: #fff; }
-      .wrap { padding-bottom: 0; }
+.wrap { padding-bottom: 0; }
     }
   </style>
 
@@ -406,7 +406,7 @@
       <div class="rules">
         <p><strong>How to score honestly.</strong> One guiding principle runs through all 31 terms: costs caused by the project are not community benefits. Mitigation keeps the public from losing money and buys the developer nothing extra; community value is negotiated separately.</p>
         <p><strong>Count a term only when the proposal commits to it in writing.</strong> A promise in a press release or a public hearing is not a contract term.</p>
-        <p><strong>The score is a checklist, not a scientific rating or fiscal analysis.</strong> Not all 31 terms carry equal legal or economic weight &mdash; a low score means missing protections, not a precise grade.</p>
+        <p><strong>The score is a checklist, not a scientific rating or fiscal analysis.</strong> Not all 31 terms carry equal legal or economic weight,  a low score means missing protections, not a precise grade.</p>
       </div>
     </header>
 
@@ -660,7 +660,7 @@
             <input type="checkbox" data-term="21" data-label="Deal competitively solicited above the floor" />
             <span class="term-body">
               <span class="term-top"><span class="term-num">TERM 21</span><span class="term-label">Deal competitively solicited above the floor</span></span>
-              <p class="term-note">The proposal was competitively solicited &mdash; or is otherwise consistent with &mdash; best-and-final offers above the floor where sites, grid capacity, or water are scarce.</p>
+              <p class="term-note">The proposal was competitively solicited,  or is otherwise consistent with,  best-and-final offers above the floor where sites, grid capacity, or water are scarce.</p>
             </span>
           </label>
         </li>
@@ -780,7 +780,7 @@
 
 
     <div style="border-top:1px solid #d8d5c8;margin-top:2.2rem;padding-top:1rem;font-size:.82rem;color:#6b695e">
-      <p style="margin:0 0 .5em">Views expressed here are my own and do not necessarily represent any affiliated institution. This page provides general information and does not constitute legal advice.</p>
+      <p style="margin:0 0.5em">Views expressed here are my own and do not necessarily represent any affiliated institution. This page provides general information and does not constitute legal advice.</p>
       <p style="margin:0">Shared under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>: free to copy and adapt, no attribution required.</p>
     </div>
   <script>
@@ -838,7 +838,7 @@
           var met = inCat.filter(function (box) { return box.checked; }).length;
           lines.push(name.toUpperCase() + " (" + met + " of " + inCat.length + ")");
           inCat.forEach(function (box) {
-            var mark = box.checked ? "x" : " ";
+            var mark = box.checked ? "x": " ";
             lines.push("[" + mark + "] Term " + box.getAttribute("data-term") + ": " + box.getAttribute("data-label"));
           });
           lines.push("");

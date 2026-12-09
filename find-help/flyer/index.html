@@ -7,33 +7,33 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: Arial, Helvetica, sans-serif; color: #111; background: #fff; }
-  .page { max-width: 7.6in; margin: 0 auto; padding: 0.4in 0.45in 0.3in; }
+.page { max-width: 7.6in; margin: 0 auto; padding: 0.4in 0.45in 0.3in; }
   h1 { font-size: 28pt; line-height: 1.12; text-align: center; font-weight: 800; }
-  .sub { font-size: 13.5pt; line-height: 1.35; text-align: center; margin-top: 8px; }
-  .assure { text-align: center; font-size: 12pt; margin-top: 7px; }
-  .assure strong { font-weight: 800; }
-  .main-row { display: flex; gap: 0.25in; align-items: stretch; margin-top: 12px; }
-  .main-qr { flex: 1 1 55%; border: 2px solid #111; border-radius: 10px; padding: 10px 12px; text-align: center; }
-  .main-qr svg { width: 1.6in; height: 1.6in; display: block; margin: 0 auto; }
-  .main-qr .qr-label { font-size: 14pt; font-weight: 800; margin-top: 6px; }
-  .main-qr .url { font-size: 8pt; word-break: break-all; margin-top: 3px; color: #222; }
-  .dial { flex: 1 1 45%; background: #111; color: #fff; border-radius: 10px; padding: 12px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
-  .dial .big { font-size: 30pt; font-weight: 800; line-height: 1.05; }
-  .dial p { font-size: 12pt; line-height: 1.35; margin-top: 8px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 12px; }
-  .cell { border: 1.5px solid #111; border-radius: 10px; padding: 8px 6px 7px; text-align: center; }
-  .cell svg { width: 1.0in; height: 1.0in; display: block; margin: 0 auto; }
-  .cell .label { font-size: 11.5pt; font-weight: 800; line-height: 1.2; margin-top: 5px; }
-  .cell .url { font-size: 7pt; line-height: 1.25; word-break: break-all; margin-top: 3px; color: #222; }
-  .spanish { font-size: 11pt; line-height: 1.4; text-align: center; margin-top: 12px; }
-  .spanish .url { font-size: 9pt; word-break: break-all; }
-  .foot { font-size: 9.5pt; line-height: 1.4; text-align: center; margin-top: 10px; border-top: 1px solid #999; padding-top: 8px; }
+.sub { font-size: 13.5pt; line-height: 1.35; text-align: center; margin-top: 8px; }
+.assure { text-align: center; font-size: 12pt; margin-top: 7px; }
+.assure strong { font-weight: 800; }
+.main-row { display: flex; gap: 0.25in; align-items: stretch; margin-top: 12px; }
+.main-qr { flex: 1 1 55%; border: 2px solid #111; border-radius: 10px; padding: 10px 12px; text-align: center; }
+.main-qr svg { width: 1.6in; height: 1.6in; display: block; margin: 0 auto; }
+.main-qr.qr-label { font-size: 14pt; font-weight: 800; margin-top: 6px; }
+.main-qr.url { font-size: 8pt; word-break: break-all; margin-top: 3px; color: #222; }
+.dial { flex: 1 1 45%; background: #111; color: #fff; border-radius: 10px; padding: 12px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.dial.big { font-size: 30pt; font-weight: 800; line-height: 1.05; }
+.dial p { font-size: 12pt; line-height: 1.35; margin-top: 8px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 12px; }
+.cell { border: 1.5px solid #111; border-radius: 10px; padding: 8px 6px 7px; text-align: center; }
+.cell svg { width: 1.0in; height: 1.0in; display: block; margin: 0 auto; }
+.cell.label { font-size: 11.5pt; font-weight: 800; line-height: 1.2; margin-top: 5px; }
+.cell.url { font-size: 7pt; line-height: 1.25; word-break: break-all; margin-top: 3px; color: #222; }
+.spanish { font-size: 11pt; line-height: 1.4; text-align: center; margin-top: 12px; }
+.spanish.url { font-size: 9pt; word-break: break-all; }
+.foot { font-size: 9.5pt; line-height: 1.4; text-align: center; margin-top: 10px; border-top: 1px solid #999; padding-top: 8px; }
   @media print {
     @page { size: letter; margin: 0.4in; }
     body { background: #fff; }
-    .page { max-width: none; padding: 0; }
-    .dial, .cell, .main-qr { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .main-row, .grid, .cell, .main-qr, .dial { break-inside: avoid; page-break-inside: avoid; }
+.page { max-width: none; padding: 0; }
+.dial,.cell,.main-qr { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.main-row,.grid,.cell,.main-qr,.dial { break-inside: avoid; page-break-inside: avoid; }
     a { color: inherit; text-decoration: none; }
   }
 </style>
@@ -119,7 +119,7 @@
   <p class="spanish">The hospital bill check is also in Spanish (en espa&ntilde;ol) at:<br>
   <span class="url">https://cnyprogress.org/cny-medical-debt/bill-check/es/</span></p>
 
-  <p class="foot">CNY Progress by Sunny Aslam, MD. Free, independent, not a government site. Updated December 9, 2026. Free to use. See wrong info, or know a service or grant to add? Use Feedback at cnyprogress.org/find-help/#feedback . Program amounts and rules change, so check with the office before you apply.<br>
+  <p class="foot">CNY Progress by Sunny Aslam, MD. Free, independent, not a government site. Updated December 9, 2026. Free to use. See wrong info, or know a service or grant to add? Use Feedback at cnyprogress.org/find-help/#feedback. Program amounts and rules change, so check with the office before you apply.<br>
   If you or someone you know is struggling, call or text 988 (Suicide and Crisis Lifeline), free and confidential, 24/7.</p>
 </div>
 </body>
