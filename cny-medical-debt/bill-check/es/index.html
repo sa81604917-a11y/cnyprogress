@@ -114,7 +114,27 @@
         <div class="radio-row" role="radiogroup" aria-label="Coincidencia de EOB">
           <label><input type="radio" name="eob" value="match"> Sí, coincide</label>
           <label><input type="radio" name="eob" value="mismatch"> No, no coincide</label>
-          <label><input type="radio" name="eob" value="none" checked> Sin EOB / sin seguro</label>
+          <label><input type="radio" name="eob" value="none"> Aún sin EOB</label>
+          <label><input type="radio" name="eob" value="na"> Sin seguro</label>
+          <label><input type="radio" name="eob" value="unsure" checked> No estoy seguro(a)</label>
+        </div>
+
+        <label>Si tiene seguro, ¿agotó sus beneficios para esta atención?</label>
+        <p class="hint">Por ejemplo, su plan dice que no pagará más por esta atención. En Nueva York, los pacientes con seguro que agotaron sus beneficios pueden calificar para asistencia financiera hospitalaria.</p>
+        <div class="radio-row" role="radiogroup" aria-label="Beneficios agotados">
+          <label><input type="radio" name="benefitsExhausted" value="yes"> Sí</label>
+          <label><input type="radio" name="benefitsExhausted" value="no"> No</label>
+          <label><input type="radio" name="benefitsExhausted" value="na"> No aplica (sin seguro)</label>
+          <label><input type="radio" name="benefitsExhausted" value="unsure" checked> No estoy seguro(a)</label>
+        </div>
+
+        <label>En los últimos 12 meses, ¿gastó más del 10% del ingreso de su hogar de su bolsillo en costos médicos?</label>
+        <p class="hint">Cuente lo que pagó usted, no lo que pagó el seguro. En Nueva York, los pacientes con seguro por encima de ese 10% pueden calificar para asistencia financiera hospitalaria. Si no lo sabe, elija No estoy seguro(a); no adivine.</p>
+        <div class="radio-row" role="radiogroup" aria-label="Gastos de bolsillo sobre el 10 por ciento del ingreso">
+          <label><input type="radio" name="oopOver10" value="yes"> Sí, más del 10%</label>
+          <label><input type="radio" name="oopOver10" value="no"> No</label>
+          <label><input type="radio" name="oopOver10" value="na"> No aplica (sin seguro)</label>
+          <label><input type="radio" name="oopOver10" value="unsure" checked> No estoy seguro(a)</label>
         </div>
       </fieldset>
 
@@ -134,13 +154,15 @@
         <label>¿El hospital le envió una factura detallada (cada cargo línea por línea)?</label>
         <div class="radio-row" role="radiogroup" aria-label="Factura detallada">
           <label><input type="radio" name="itemized" value="yes"> Sí</label>
-          <label><input type="radio" name="itemized" value="no" checked> No / no estoy seguro(a)</label>
+          <label><input type="radio" name="itemized" value="no"> No</label>
+          <label><input type="radio" name="itemized" value="unsure" checked> No estoy seguro(a)</label>
         </div>
 
         <label>¿Ha solicitado la asistencia financiera (atención de caridad) del hospital?</label>
         <div class="radio-row" role="radiogroup" aria-label="Asistencia financiera solicitada">
           <label><input type="radio" name="faApplied" value="yes"> Sí</label>
-          <label><input type="radio" name="faApplied" value="no" checked> No</label>
+          <label><input type="radio" name="faApplied" value="no"> No</label>
+          <label><input type="radio" name="faApplied" value="unsure" checked> No estoy seguro(a)</label>
         </div>
       </fieldset>
 
@@ -186,7 +208,13 @@
     return FPL_BASE + FPL_PER_PERSON * Math.max(0, household - 1);
   }
   function money(n) {
+    n = Number(n);
+    if (!isFinite(n) || n < 0) n = 0;
     return "$" + Math.round(n).toLocaleString("en-US");
+  }
+  function entered(id) {
+    var el = document.getElementById(id);
+    return !!el && String(el.value).trim() !== "" && !isNaN(parseFloat(el.value));
   }
   function val(id) {
     var el = document.getElementById(id);
@@ -198,6 +226,7 @@
     return el ? el.value : null;
   }
   function esc(s) {
+    if (s === null || s === undefined) return "";
     return String(s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
@@ -210,27 +239,68 @@
     var owe = val("oweAmount");
     var household = Math.max(1, Math.min(15, Math.round(val("householdSize") || 1)));
     var income = val("income");
-    var insured = radio("insured");
-    var eob = radio("eob");
-    var itemized = radio("itemized");
-    var faApplied = radio("faApplied");
+    var insured = radio("insured") || "unsure";
+    var eob = radio("eob") || "unsure";
+    var benefitsExhausted = radio("benefitsExhausted") || "unsure";
+    var oopOver10 = radio("oopOver10") || "unsure";
+    var itemized = radio("itemized") || "unsure";
+    var faApplied = radio("faApplied") || "unsure";
+    var billedEntered = entered("billedAmount");
+    var oweEntered = entered("oweAmount");
+    var incomeEntered = entered("income");
+    var householdEntered = entered("householdSize");
+
+    // Nueva York: los pacientes con seguro también pueden calificar si
+    // agotaron sus beneficios o gastaron más del 10% del ingreso del hogar
+    // de su bolsillo en el último año.
+    var gate;
+    if (insured === "no") gate = "met";
+    else if (insured === "yes" && (benefitsExhausted === "yes" || oopOver10 === "yes")) gate = "met";
+    else if (insured === "yes" && benefitsExhausted === "no" && oopOver10 === "no") gate = "notmet";
+    else gate = "unknown";
 
     var fpl = fpl100(household);
-    var pctFpl = fpl > 0 ? (income / fpl) * 100 : 0;
+    var pctFpl = incomeEntered && fpl > 0 ? (income / fpl) * 100 : 0;
 
     var cards = [];
 
     // ---- 1. Resultado de asistencia financiera ----
     var faHead, faBody, faWarn = false;
-    if (income <= 0) {
-      faHead = "Asistencia financiera: ingrese un ingreso arriba";
-      faBody = "Sin un ingreso aproximado del hogar, esta verificación no puede funcionar. Ingrese un número aproximado e inténtelo de nuevo. Nunca sale de su dispositivo.";
+    if (!incomeEntered) {
+      faHead = "Asistencia financiera: no ingresó el ingreso, así que esta parte es desconocida";
+      faBody = "Sin un ingreso aproximado del hogar, esta verificación no puede funcionar. Ingrese un número aproximado (ingrese 0 solo si el ingreso de su hogar realmente es $0) e inténtelo de nuevo. Nunca sale de su dispositivo.";
+      faWarn = true;
+    } else if (pctFpl <= 200 && gate === "notmet") {
+      faHead = "Su ingreso está en el rango de atención gratuita de Nueva York, pero la vía para asegurados puede no cumplirse";
+      faBody = "Para un hogar de " + household + ", el límite del 200% del nivel federal de pobreza es aproximadamente " + money(fpl * 2) + " al año, y sus ingresos son aproximadamente el " + Math.round(pctFpl) + "% del nivel de pobreza. " +
+        "Pero usted dijo que tiene seguro, que no agotó sus beneficios y que no gastó más del 10% del ingreso del hogar de su bolsillo en los últimos 12 meses. " +
+        "Los pacientes con seguro en Nueva York pueden necesitar una de esas dos cosas para calificar, así que esta herramienta no puede decir que es probable que califique. Pida al hospital que lo verifique de todos modos y pregunte qué otra ayuda hay.";
+      faWarn = true;
+    } else if (pctFpl <= 200 && gate === "unknown") {
+      faHead = "Puede calificar para atención hospitalaria GRATUITA — una respuesta aún es desconocida";
+      faBody = "La ley de ayuda financiera hospitalaria de Nueva York exige que los hospitales no cobren nada a los pacientes con ingresos iguales o inferiores al 200% del nivel federal de pobreza. " +
+        "Para un hogar de " + household + ", ese límite es aproximadamente " + money(fpl * 2) + " al año, y sus ingresos son aproximadamente el " + Math.round(pctFpl) + "% del nivel de pobreza. " +
+        "Si califica también depende de las respuestas marcadas No estoy seguro(a): si tiene seguro y, si lo tiene, si agotó sus beneficios o gastó más del 10% del ingreso del hogar de su bolsillo en los últimos 12 meses. " +
+        "Solicítela y deje que el hospital lo verifique antes de pagar nada.";
       faWarn = true;
     } else if (pctFpl <= 200) {
       faHead = "Es probable que califique para atención hospitalaria GRATUITA";
       faBody = "La ley de ayuda financiera hospitalaria de Nueva York exige que los hospitales no cobren nada a los pacientes con ingresos iguales o inferiores al 200% del nivel federal de pobreza. " +
         "Para un hogar de " + household + ", ese límite es aproximadamente " + money(fpl * 2) + " al año, y sus ingresos son aproximadamente el " + Math.round(pctFpl) + "% del nivel de pobreza. " +
         "Si aún no ha solicitado asistencia financiera, hágalo antes de pagar nada.";
+    } else if (pctFpl <= 400 && gate === "notmet") {
+      faHead = "Su ingreso está en el rango de atención con descuento de Nueva York, pero la vía para asegurados puede no cumplirse";
+      faBody = "Para un hogar de " + household + ", el límite del 400% del nivel federal de pobreza es aproximadamente " + money(fpl * 4) + " al año, y sus ingresos son aproximadamente el " + Math.round(pctFpl) + "% del nivel de pobreza. " +
+        "Pero usted dijo que tiene seguro, que no agotó sus beneficios y que no gastó más del 10% del ingreso del hogar de su bolsillo en los últimos 12 meses. " +
+        "Los pacientes con seguro en Nueva York pueden necesitar una de esas dos cosas para calificar, así que esta herramienta no puede decir que es probable que califique. Pida al hospital que lo verifique de todos modos y pregunte qué otra ayuda hay.";
+      faWarn = true;
+    } else if (pctFpl <= 400 && gate === "unknown") {
+      faHead = "Puede calificar para atención hospitalaria CON DESCUENTO — una respuesta aún es desconocida";
+      faBody = "Los hospitales de Nueva York deben ofrecer atención con descuento hasta el 400% del nivel federal de pobreza. " +
+        "Para un hogar de " + household + ", ese límite es aproximadamente " + money(fpl * 4) + " al año, y sus ingresos son aproximadamente el " + Math.round(pctFpl) + "% del nivel de pobreza. " +
+        "Si califica también depende de las respuestas marcadas No estoy seguro(a): si tiene seguro y, si lo tiene, si agotó sus beneficios o gastó más del 10% del ingreso del hogar de su bolsillo en los últimos 12 meses. " +
+        "El descuento exacto varía según el hospital. Pida al hospital su política de asistencia financiera y solicítela antes de pagar nada.";
+      faWarn = true;
     } else if (pctFpl <= 400) {
       faHead = "Es probable que califique para atención hospitalaria CON DESCUENTO";
       faBody = "Los hospitales de Nueva York deben ofrecer atención con descuento hasta el 400% del nivel federal de pobreza. " +
@@ -252,13 +322,25 @@
 
     // ---- 2. Monto estimado ----
     var estBody;
-    if (owe <= 0 && billed <= 0) {
-      estBody = "No ingresó ningún monto, así que no hay nada que estimar. Ingrese el total facturado y el monto que la factura dice que debe, e inténtelo de nuevo.";
+    if (!oweEntered && !billedEntered) {
+      estBody = "No ingresó ningún monto, así que no hay nada que estimar. Ingrese el total facturado y el monto que la factura dice que debe (ingrese 0 solo si la factura realmente muestra $0), e inténtelo de nuevo.";
+    } else if (!oweEntered) {
+      estBody = "El hospital facturó <span class=\"big-number\">" + money(billed) + "</span>, pero no ingresó el monto que la factura dice que usted debe, así que su parte es desconocida. " +
+        "Ese total facturado normalmente no es lo que usted debe. Ingrese su parte de la factura, o pregunte al hospital y a su aseguradora cuál es su parte, antes de pagar nada.";
     } else {
-      if (income > 0 && pctFpl <= 200) {
+      if (incomeEntered && pctFpl <= 200 && gate === "unknown") {
+        estBody = "La factura dice que debe <span class=\"big-number\">" + money(owe) + "</span>. Su ingreso está en el rango de atención gratuita, así que esto podría bajar a " + money(0) +
+          " si el hospital aprueba la asistencia financiera, pero eso también depende de las respuestas de seguro marcadas No estoy seguro(a). Solicítela antes de pagar y no ignore la factura mientras solicita.";
+      } else if (incomeEntered && pctFpl <= 400 && gate === "unknown") {
+        estBody = "La factura dice que debe <span class=\"big-number\">" + money(owe) + "</span>. Su ingreso está en el rango de atención con descuento, así que esto podría bajar si el hospital aprueba la asistencia financiera, " +
+          "pero eso también depende de las respuestas de seguro marcadas No estoy seguro(a), y el descuento exacto depende de la política del hospital. Solicítela antes de pagar.";
+      } else if (incomeEntered && pctFpl <= 400 && gate === "notmet") {
+        estBody = "La factura dice que debe <span class=\"big-number\">" + money(owe) + "</span>. Su ingreso está en el rango de asistencia financiera de Nueva York, " +
+          "pero según sus respuestas la vía para asegurados puede no cumplirse, así que esta herramienta no baja el estimado. Pida al hospital que verifique su elegibilidad de todos modos antes de pagar.";
+      } else if (incomeEntered && pctFpl <= 200) {
         estBody = "Debido a que es probable que califique para atención gratuita según la ley de Nueva York, su monto estimado después de la asistencia financiera es <span class=\"big-number\">" + money(0) + "</span>. " +
           "Eso supone que solicita y es aprobado. No ignore la factura mientras solicita. Llame a la oficina de asistencia financiera del hospital y dígales que viene una solicitud.";
-      } else if (income > 0 && pctFpl <= 400) {
+      } else if (incomeEntered && pctFpl <= 400) {
         estBody = "La factura dice que debe <span class=\"big-number\">" + money(owe) + "</span>. Debido a que es probable que califique para un descuento hospitalario, " +
           "ese número debería bajar, pero el descuento exacto depende de la política del hospital, así que esta herramienta no puede calcularlo. " +
           "Solicite primero la asistencia financiera y luego compare el nuevo monto con esta factura.";
@@ -267,7 +349,7 @@
           "Esta herramienta no puede verificar ese número con la tarifa contratada de su aseguradora, así que tómelo como un punto de partida, no como un veredicto. " +
           "Revise las verificaciones a continuación antes de pagar.";
       }
-      if (billed > 0 && owe > billed) {
+      if (billedEntered && billed > 0 && owe > billed) {
         estBody += " <strong>Nota:</strong> el monto que debe es mayor que el total facturado, lo cual es inusual. Solo eso amerita una llamada a la oficina de facturación.";
       }
     }
@@ -278,19 +360,36 @@
     if (itemized === "no") {
       steps.push("<strong>Obtenga una factura detallada.</strong> No pague hasta que el hospital liste cada cargo línea por línea. Las facturas sin detalle son donde se esconden cargos duplicados e incorrectos. Llame a la oficina de facturación y pida una.");
     }
+    if (itemized === "unsure") {
+      steps.push("<strong>Verifique si su factura es detallada.</strong> Marcó No estoy seguro(a). Si cada cargo no está listado línea por línea, llame a la oficina de facturación y pida una factura detallada antes de pagar.");
+    }
+    if (insured === "unsure") {
+      steps.push("<strong>Confirme si tenía seguro para esta atención.</strong> Marcó No estoy seguro(a), y esa respuesta cambia qué reglas aplican. Revise cualquier tarjeta de seguro, cuenta del empleador o del mercado, o cobertura de Medicaid que tuviera en la fecha de la atención, y diga al hospital lo que encuentre.");
+    }
+    if (benefitsExhausted === "yes" || oopOver10 === "yes") {
+      steps.push("<strong>Diga al hospital sobre sus beneficios agotados o gastos de bolsillo.</strong> En Nueva York, los pacientes con seguro que agotaron sus beneficios, o que gastaron más del 10% del ingreso del hogar de su bolsillo en los últimos 12 meses, pueden calificar para asistencia financiera. Lleve pruebas si las tiene, como cartas de la aseguradora o recibos, y pida que lo evalúen también por esa vía.");
+    }
+    if (insured === "yes" && benefitsExhausted !== "yes" && oopOver10 !== "yes" &&
+        (benefitsExhausted === "unsure" || oopOver10 === "unsure")) {
+      steps.push("<strong>Averigüe si agotó sus beneficios o pasó el 10% de su bolsillo.</strong> Marcó No estoy seguro(a). Pregunte a su aseguradora si pagará más por esta atención y sume lo que pagó usted en costos médicos en los últimos 12 meses. Cualquiera de las dos cosas puede abrir la asistencia financiera hospitalaria de Nueva York a pacientes con seguro.");
+    }
     if (insured === "yes" && eob === "mismatch") {
       steps.push("<strong>Su factura no coincide con su Explicación de Beneficios.</strong> Obtenga su EOB de su aseguradora y compárela línea por línea. Generalmente usted solo debe lo que el EOB dice que es su responsabilidad. Si el hospital le facturó más, impúgnelo con el hospital y con la aseguradora.");
     }
-    if (insured === "yes" && eob === "none") {
-      steps.push("<strong>Busque su Explicación de Beneficios.</strong> Su aseguradora debió enviarle una por esta atención. Muestra lo que pagó la aseguradora y lo que realmente es su parte. Revise el sitio web de su aseguradora o llame al número de su tarjeta.");
+    if (insured === "yes" && (eob === "none" || eob === "unsure")) {
+      steps.push("<strong>Busque su Explicación de Beneficios.</strong> " + (eob === "unsure" ? "Marcó No estoy seguro(a) sobre si recibió una. " : "") +
+        "Su aseguradora debió enviarle una por esta atención. Muestra lo que pagó la aseguradora y lo que realmente es su parte. Revise el sitio web de su aseguradora o llame al número de su tarjeta.");
     }
-    if (faApplied === "no" && income > 0) {
+    if (faApplied === "no") {
       steps.push("<strong>Solicite ahora la asistencia financiera del hospital.</strong> Según la ley de Nueva York, el hospital debe tener una política escrita y una solicitud. Pida ambas a la oficina de asistencia financiera. Puede solicitarla incluso después de recibir la factura.");
+    }
+    if (faApplied === "unsure") {
+      steps.push("<strong>Verifique si ya solicitó asistencia financiera.</strong> Marcó No estoy seguro(a). Si no la ha solicitado, pida a la oficina de asistencia financiera la política escrita y la solicitud. Puede solicitarla incluso después de recibir la factura.");
     }
     if (insured === "no") {
       steps.push("<strong>Pregunte por el descuento para no asegurados y la asistencia financiera juntos.</strong> Los hospitales tienen procesos separados y usted quiere que evalúen ambos. También pregunte si podría calificar para Medicaid o el Essential Plan en el futuro.");
     }
-    if (insured === "no" || eob === "none") {
+    if (insured === "no") {
       steps.push("<strong>¿Sin seguro o pago por cuenta propia?</strong> La ley federal exige un estimado de buena fe por escrito antes de la atención programada. Si la factura supera el estimado en al menos $400, puede usar el proceso federal de disputa paciente-proveedor, generalmente dentro de los 120 días de la primera factura.");
     }
     steps.push("<strong>Hable con un asesor gratuito.</strong> En el centro de Nueva York: ACR Health, 315-475-2430, acrhealth.org. En el resto del estado de Nueva York: Community Health Advocates, 1-888-614-5400. Lleve su factura, su EOB si tiene una, y una idea aproximada del ingreso de su hogar.");
@@ -313,38 +412,43 @@
       other: "Otra cosa"
     };
     var insuredLabel = { yes: "Sí", no: "No", unsure: "No estoy seguro(a)" }[insured] || "No estoy seguro(a)";
-    var eobLabel = { match: "Sí, coincide con la factura", mismatch: "No, no coincide con la factura", none: "Sin EOB / sin seguro" }[eob] || "Sin EOB / sin seguro";
-    var faLabel = income > 0
-      ? (pctFpl <= 200 ? "probablemente califica para atención GRATUITA (igual o por debajo del 200% del nivel de pobreza)"
-        : pctFpl <= 400 ? "probablemente califica para atención CON DESCUENTO (200-400% del nivel de pobreza)"
-        : "por encima de los límites de ingresos estándar (más del 400% del nivel de pobreza)")
-      : "no evaluado (no se ingresó el ingreso)";
+    var eobLabel = { match: "Sí, coincide con la factura", mismatch: "No, no coincide con la factura", none: "Aún sin EOB", na: "Sin seguro", unsure: "No estoy seguro(a)" }[eob] || "No estoy seguro(a)";
+    var yesNoLabel = { yes: "Sí", no: "No", na: "No aplica (sin seguro)", unsure: "No estoy seguro(a)" };
+    var faLabel = !incomeEntered
+      ? "no evaluado (no se ingresó el ingreso)"
+      : pctFpl > 400 ? "por encima de los límites de ingresos estándar (más del 400% del nivel de pobreza)"
+      : gate === "notmet" ? "ingreso dentro del rango, pero la vía para asegurados puede no cumplirse (beneficios no agotados y gastos de bolsillo no sobre el 10%)"
+      : gate === "unknown" ? "puede calificar; depende de respuestas de seguro marcadas No estoy seguro(a) (beneficios agotados o gastos de bolsillo sobre el 10%)"
+      : pctFpl <= 200 ? "probablemente califica para atención GRATUITA (igual o por debajo del 200% del nivel de pobreza)"
+      : "probablemente califica para atención CON DESCUENTO (200-400% del nivel de pobreza)";
     var summaryLines = [
       "Resumen de revisión de factura (Nueva York, " + new Date().toLocaleDateString("es-US") + ")",
       "- Tipo de atención: " + (careLabels[document.getElementById("careType").value] || "Otra cosa"),
-      "- Total facturado: " + money(billed),
-      "- Monto que la factura dice que debo: " + money(owe),
+      "- Total facturado: " + (billedEntered ? money(billed) : "no ingresado"),
+      "- Monto que la factura dice que debo: " + (oweEntered ? money(owe) : "no ingresado"),
       "- Seguro: " + insuredLabel + "; EOB: " + eobLabel,
-      "- Hogar: " + household + (household === 1 ? " persona" : " personas") +
-        (income > 0 ? "; ingresos aproximadamente el " + Math.round(pctFpl) + "% del nivel federal de pobreza" : "; ingreso no ingresado"),
+      "- Beneficios agotados: " + (yesNoLabel[benefitsExhausted] || "No estoy seguro(a)") +
+        "; gastos de bolsillo sobre el 10% del ingreso del hogar en los últimos 12 meses: " + (yesNoLabel[oopOver10] || "No estoy seguro(a)"),
+      "- Hogar: " + (householdEntered ? household + (household === 1 ? " persona" : " personas") : "no ingresado (evaluado como 1 persona)") +
+        (incomeEntered ? "; ingresos aproximadamente el " + Math.round(pctFpl) + "% del nivel federal de pobreza" : "; ingreso no ingresado"),
       "- Evaluación de asistencia financiera: " + faLabel,
-      "- Factura detallada recibida: " + (itemized === "yes" ? "Sí" : "No / no estoy seguro(a)"),
-      "- Solicitó asistencia financiera del hospital: " + (faApplied === "yes" ? "Sí" : "No")
+      "- Factura detallada recibida: " + ({ yes: "Sí", no: "No", unsure: "No estoy seguro(a)" }[itemized] || "No estoy seguro(a)"),
+      "- Solicitó asistencia financiera del hospital: " + ({ yes: "Sí", no: "No", unsure: "No estoy seguro(a)" }[faApplied] || "No estoy seguro(a)")
     ];
     var summaryText = summaryLines.join("\n");
 
     // ---- mostrar ----
     var html = '<p class="hint"><strong>Cálculo estimado solamente.</strong> Esto no es una determinación de elegibilidad. El hospital toma la decisión final y, para atención no urgente, la ayuda puede depender de si vive en el área de servicio del hospital.</p>';
     cards.forEach(function (c) {
-      html += '<div class="result-card' + (c.warn ? " warn" : "") + '"><h3>' + esc(c.head) + "</h3><p>" +
-        (c.html ? c.body : esc(c.body)) + "</p></div>";
+      html += '<div class="result-card' + (c.warn ? " warn" : "") + '"><h3>' + esc(c.head) + "</h3>" +
+        (c.html ? (c.body || "") : "<p>" + esc(c.body) + "</p>") + "</div>";
     });
     html += '<p class="hint">Solo cálculos. Esta herramienta no puede ver las tarifas contratadas de su aseguradora ni los términos exactos de su plan, así que no puede determinar con precisión lo que debe. ' +
       "En caso de duda, llame a un asesor gratuito antes de pagar: ACR Health al 315-475-2430 en el centro de Nueva York, Community Health Advocates al 1-888-614-5400 en el resto del estado de Nueva York.</p>";
 
     html += '<div class="result-card"><h3>Su resumen para su asesor</h3>' +
       '<p class="hint">Copie esto y llévelo cuando llame. En el centro de Nueva York es ACR Health al 315-475-2430; en el resto del estado de Nueva York, Community Health Advocates al 1-888-614-5400. Le da al trabajador de admisión todo lo anterior en un solo lugar, para que se salte las idas y vueltas.</p>' +
-      '<textarea id="acrSummary" rows="10" readonly style="width:100%;max-width:560px;font-family:monospace;font-size:.88rem;padding:.6rem;border:1px solid #bbb;border-radius:6px;"></textarea>' +
+      '<textarea id="acrSummary" rows="12" readonly style="width:100%;max-width:560px;font-family:monospace;font-size:.88rem;padding:.6rem;border:1px solid #bbb;border-radius:6px;"></textarea>' +
       '<p style="margin-top:.6rem;"><button class="btn" type="button" id="copySummary">Copiar resumen</button> ' +
       '<span id="copyMsg" class="hint" role="status"></span></p></div>';
 

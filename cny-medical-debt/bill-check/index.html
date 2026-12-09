@@ -125,7 +125,27 @@
         <div class="radio-row" role="radiogroup" aria-label="EOB match">
           <label><input type="radio" name="eob" value="match"> Yes, it matches</label>
           <label><input type="radio" name="eob" value="mismatch"> No, it does not match</label>
-          <label><input type="radio" name="eob" value="none" checked> No EOB / no insurance</label>
+          <label><input type="radio" name="eob" value="none"> No EOB yet</label>
+          <label><input type="radio" name="eob" value="na"> No insurance</label>
+          <label><input type="radio" name="eob" value="unsure" checked> Not sure</label>
+        </div>
+
+        <label>If you have insurance, have you exhausted your benefits for this care?</label>
+        <p class="hint">For example, your plan says it will not pay more for this care. In New York, insured patients who have exhausted their benefits may qualify for hospital financial assistance. Rules vary in other states, but the answer is still worth telling the hospital.</p>
+        <div class="radio-row" role="radiogroup" aria-label="Benefits exhausted">
+          <label><input type="radio" name="benefitsExhausted" value="yes"> Yes</label>
+          <label><input type="radio" name="benefitsExhausted" value="no"> No</label>
+          <label><input type="radio" name="benefitsExhausted" value="na"> Does not apply (no insurance)</label>
+          <label><input type="radio" name="benefitsExhausted" value="unsure" checked> Not sure</label>
+        </div>
+
+        <label>In the past 12 months, have you spent more than 10% of your household income out of pocket on medical costs?</label>
+        <p class="hint">Count what you paid yourself, not what insurance paid. In New York, insured patients over that 10% level may qualify for hospital financial assistance. If you do not know, choose Not sure; do not guess.</p>
+        <div class="radio-row" role="radiogroup" aria-label="Out of pocket over 10 percent of income">
+          <label><input type="radio" name="oopOver10" value="yes"> Yes, more than 10%</label>
+          <label><input type="radio" name="oopOver10" value="no"> No</label>
+          <label><input type="radio" name="oopOver10" value="na"> Does not apply (no insurance)</label>
+          <label><input type="radio" name="oopOver10" value="unsure" checked> Not sure</label>
         </div>
       </fieldset>
 
@@ -145,13 +165,15 @@
         <label>Did the hospital send you an itemized bill (every charge listed line by line)?</label>
         <div class="radio-row" role="radiogroup" aria-label="Itemized bill">
           <label><input type="radio" name="itemized" value="yes"> Yes</label>
-          <label><input type="radio" name="itemized" value="no" checked> No / not sure</label>
+          <label><input type="radio" name="itemized" value="no"> No</label>
+          <label><input type="radio" name="itemized" value="unsure" checked> Not sure</label>
         </div>
 
         <label>Have you applied for the hospital's financial assistance (charity care)?</label>
         <div class="radio-row" role="radiogroup" aria-label="Financial assistance applied">
           <label><input type="radio" name="faApplied" value="yes"> Yes</label>
-          <label><input type="radio" name="faApplied" value="no" checked> No</label>
+          <label><input type="radio" name="faApplied" value="no"> No</label>
+          <label><input type="radio" name="faApplied" value="unsure" checked> Not sure</label>
         </div>
       </fieldset>
 
@@ -199,7 +221,13 @@
     return g.base + g.perPerson * Math.max(0, household - 1);
   }
   function money(n) {
+    n = Number(n);
+    if (!isFinite(n) || n < 0) n = 0;
     return "$" + Math.round(n).toLocaleString("en-US");
+  }
+  function entered(id) {
+    var el = document.getElementById(id);
+    return !!el && String(el.value).trim() !== "" && !isNaN(parseFloat(el.value));
   }
   function val(id) {
     var el = document.getElementById(id);
@@ -211,30 +239,33 @@
     return el ? el.value : null;
   }
   function esc(s) {
+    if (s === null || s === undefined) return "";
     return String(s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
   function host(url) {
+    if (!url) return "";
     var m = String(url).match(/^https?:\/\/([^/]+)/);
-    return m ? m[1].replace(/^www\./, "") : url;
+    return m ? m[1].replace(/^www\./, "") : String(url);
   }
 
   // ---- state selector ----
   var stateSel = document.getElementById("state");
   var codes = Object.keys(STATES).sort(function (a, b) {
-    var na = STATES[a].name, nb = STATES[b].name;
+    var na = STATES[a].name || a, nb = STATES[b].name || b;
     return na < nb ? -1 : na > nb ? 1 : 0;
   });
   codes.forEach(function (code) {
     var opt = document.createElement("option");
     opt.value = code;
-    opt.textContent = STATES[code].name;
+    opt.textContent = STATES[code].name || code;
     if (code === "NY") opt.selected = true;
     stateSel.appendChild(opt);
   });
 
   function telHref(phone) {
+    if (!phone) return null;
     var digits = String(phone).replace(/\D/g, "");
     if (digits.length === 10) digits = "1" + digits;
     return digits.length >= 10 ? "tel:" + digits : null;
@@ -243,7 +274,11 @@
   // ---- referral box (page bottom + results) ----
   function referralBlock(code) {
     var st = STATES[code];
-    if (!st) return "";
+    if (!st) {
+      return "<h3>Need a person, not a tool?</h3>" +
+        "<p>State information did not load on this page. A free local assister can still help with a hospital bill, insurance problems, and medical debt. " +
+        'You can also ask the hospital&rsquo;s financial assistance office for its written policy and application, or check <a href="https://dollarfor.org/">Dollar For</a>.</p>';
+    }
     if (code === "NY") {
       return '<h3>Need a person, not a tool?</h3>' +
         '<p><strong>In Central New York:</strong> ACR Health is a local Community Health Advocates resource. Community Health Advocates is New York State&rsquo;s designated health-care consumer assistance program and provides free help with medical bills, insurance problems, and medical debt.<br>' +
@@ -256,7 +291,7 @@
     var href = telHref(r.phone || "");
     if (href) phoneHtml = '<a href="' + href + '">' + esc(r.phone) + "</a>";
     return "<h3>Need a person, not a tool?</h3>" +
-      "<p>Free help in " + esc(st.name) + ": <strong>" + esc(r.name || "a local assister") + "</strong>" +
+      "<p>Free help in " + esc(st.name || "your state") + ": <strong>" + esc(r.name || "a local assister") + "</strong>" +
       (r.phone ? ", " + phoneHtml : "") +
       (r.url ? ' &middot; <a href="' + esc(r.url) + '">' + esc(host(r.url)) + "</a>" : "") + ".</p>";
   }
@@ -281,19 +316,21 @@
 
   function sourcesLine(st) {
     if (!st.sources || !st.sources.length) return "";
-    var links = st.sources.slice(0, 3).map(function (u) {
+    var links = st.sources.filter(function (u) { return !!u; }).slice(0, 3).map(function (u) {
       return '<a href="' + esc(u) + '">' + esc(host(u)) + "</a>";
     }).join(", ");
     return '<p class="hint">Law sources: ' + links + ".</p>";
   }
 
   // ---- financial assistance card per state ----
-  function faCard(st, household, income, pctFpl, fpl) {
+  // gate (New York insured path): "met", "notmet", "unknown", or "na" elsewhere.
+  function faCard(st, household, income, pctFpl, fpl, gate, incomeEntered) {
     var head, body, warn = false;
-    if (income <= 0) {
+    var notes = st.notes ? esc(st.notes) : "Hospital financial-assistance rules and hospital policies vary, so confirm the details with the hospital.";
+    if (!incomeEntered) {
       return {
-        head: "Financial assistance: please enter an income above",
-        body: "Without an approximate household income, this check cannot run. Enter a rough number and run it again. It stays on your device.",
+        head: "Financial assistance: income not entered, so this part is unknown",
+        body: "Without an approximate household income, this check cannot run. Enter a rough number (enter 0 only if your household income really is $0) and run it again. It stays on your device.",
         warn: true
       };
     }
@@ -301,14 +338,42 @@
       var free = st.freeFpl, disc = st.discountFpl;
       var freeCut = free ? money(fpl * free / 100) : null;
       var discCut = disc ? money(fpl * disc / 100) : null;
-      if (free && pctFpl <= free) {
+      if (free && pctFpl <= free && gate === "notmet") {
+        head = "Your income is in New York's free-care range, but the insured path may not be met";
+        body = notes + " For a household of " + household + ", that cutoff is about " + freeCut +
+          " a year, and your income is about " + Math.round(pctFpl) + "% of the poverty level. " +
+          "But you said you have insurance, have not exhausted your benefits, and have not spent more than 10% of household income out of pocket in the past 12 months. " +
+          "Insured patients in New York may need one of those two things to qualify, so this tool cannot say you likely qualify. Ask the hospital to check anyway, and ask what other help is available.";
+        warn = true;
+      } else if (free && pctFpl <= free && gate === "unknown") {
+        head = "You may qualify for FREE hospital care in " + st.name + " — one answer is still unknown";
+        body = notes + " For a household of " + household + ", that cutoff is about " + freeCut +
+          " a year, and your income is about " + Math.round(pctFpl) + "% of the poverty level. " +
+          "Whether you qualify also depends on answers marked Not sure above: whether you have insurance, and if so, whether you exhausted your benefits or spent more than 10% of household income out of pocket in the past 12 months. " +
+          "Apply and let the hospital check before paying anything.";
+        warn = true;
+      } else if (free && pctFpl <= free) {
         head = "You likely qualify for FREE hospital care in " + st.name;
-        body = esc(st.notes) + " For a household of " + household + ", that cutoff is about " + freeCut +
+        body = notes + " For a household of " + household + ", that cutoff is about " + freeCut +
           " a year, and your income is about " + Math.round(pctFpl) + "% of the poverty level. " +
           "If you have not applied for financial assistance yet, do that before paying anything.";
+      } else if (disc && pctFpl <= disc && gate === "notmet") {
+        head = "Your income is in New York's discounted-care range, but the insured path may not be met";
+        body = notes + " For a household of " + household + ", that cutoff is about " + discCut +
+          " a year, and your income is about " + Math.round(pctFpl) + "% of the poverty level. " +
+          "But you said you have insurance, have not exhausted your benefits, and have not spent more than 10% of household income out of pocket in the past 12 months. " +
+          "Insured patients in New York may need one of those two things to qualify, so this tool cannot say you likely qualify. Ask the hospital to check anyway, and ask what other help is available.";
+        warn = true;
+      } else if (disc && pctFpl <= disc && gate === "unknown") {
+        head = "You may qualify for DISCOUNTED hospital care in " + st.name + " — one answer is still unknown";
+        body = notes + " For a household of " + household + ", that cutoff is about " + discCut +
+          " a year, and your income is about " + Math.round(pctFpl) + "% of the poverty level. " +
+          "Whether you qualify also depends on answers marked Not sure above: whether you have insurance, and if so, whether you exhausted your benefits or spent more than 10% of household income out of pocket in the past 12 months. " +
+          "The exact discount varies by hospital. Ask the hospital for its financial assistance policy and apply before paying anything.";
+        warn = true;
       } else if (disc && pctFpl <= disc) {
         head = "You likely qualify for DISCOUNTED hospital care in " + st.name;
-        body = esc(st.notes) + " For a household of " + household + ", that cutoff is about " + discCut +
+        body = notes + " For a household of " + household + ", that cutoff is about " + discCut +
           " a year, and your income is about " + Math.round(pctFpl) + "% of the poverty level. " +
           "The exact discount varies by hospital. Ask the hospital for its financial assistance policy and apply before paying anything.";
       } else {
@@ -322,12 +387,12 @@
       }
     } else if (st.kind === "special") {
       head = "Check the hospital's own financial-assistance policy in " + st.name;
-      body = esc(st.notes) + " For a household of " + household + ", 200% of the poverty level is about " +
+      body = notes + " For a household of " + household + ", 200% of the poverty level is about " +
         money(fpl * 2) + " and 400% is about " + money(fpl * 4) + " — useful reference points when you read the hospital's policy. " +
         "Ask the hospital's financial assistance office for its written policy and application.";
     } else {
       head = "Check the hospital's own financial-assistance policy";
-      body = esc(st.notes) + " For a household of " + household + ", 200% of the poverty level is about " +
+      body = notes + " For a household of " + household + ", 200% of the poverty level is about " +
         money(fpl * 2) + " and 400% is about " + money(fpl * 4) + " — many hospitals' own policies use cutoffs in that range. " +
         "Ask the hospital for its written policy and apply; federal rules give you at least 240 days from the first bill to apply. " +
         '<a href="https://dollarfor.org/">Dollar For</a> can check your eligibility against that hospital&rsquo;s policy and file the application for free.';
@@ -340,35 +405,72 @@
 
     var code = stateSel.value;
     var st = STATES[code];
-    if (!st) return;
+    if (!st) {
+      var res0 = document.getElementById("results");
+      res0.innerHTML = '<div class="result-card warn"><h3>State information did not load</h3>' +
+        "<p>This check cannot run without your state&rsquo;s rules, so no estimate is shown rather than a wrong one. " +
+        "Reload the page and try again. If it still does not load, ask the hospital&rsquo;s financial assistance office for its written policy and application, " +
+        'or get free help from <a href="https://dollarfor.org/">Dollar For</a>.</p></div>';
+      res0.classList.add("show");
+      return;
+    }
+    st = Object.assign({ name: "your state" }, st);
 
     var billed = val("billedAmount");
     var owe = val("oweAmount");
     var household = Math.max(1, Math.min(15, Math.round(val("householdSize") || 1)));
     var income = val("income");
-    var insured = radio("insured");
-    var eob = radio("eob");
-    var itemized = radio("itemized");
-    var faApplied = radio("faApplied");
+    var insured = radio("insured") || "unsure";
+    var eob = radio("eob") || "unsure";
+    var benefitsExhausted = radio("benefitsExhausted") || "unsure";
+    var oopOver10 = radio("oopOver10") || "unsure";
+    var itemized = radio("itemized") || "unsure";
+    var faApplied = radio("faApplied") || "unsure";
+    var billedEntered = entered("billedAmount");
+    var oweEntered = entered("oweAmount");
+    var incomeEntered = entered("income");
+    var householdEntered = entered("householdSize");
+
+    // New York: insured patients may also qualify if they exhausted benefits
+    // or spent over 10% of household income out of pocket in the past year.
+    var gate = "na";
+    if (code === "NY") {
+      if (insured === "no") gate = "met";
+      else if (insured === "yes" && (benefitsExhausted === "yes" || oopOver10 === "yes")) gate = "met";
+      else if (insured === "yes" && benefitsExhausted === "no" && oopOver10 === "no") gate = "notmet";
+      else gate = "unknown";
+    }
 
     var fpl = fpl100(household, code);
-    var pctFpl = fpl > 0 ? (income / fpl) * 100 : 0;
+    var pctFpl = incomeEntered && fpl > 0 ? (income / fpl) * 100 : 0;
 
     var cards = [];
 
     // ---- 1. Financial assistance result ----
-    var fa = faCard(st, household, income, pctFpl, fpl);
-    var faHtml = "<p>" + fa.body + "</p>" + sourcesLine(st);
-    cards.push({ head: fa.head, html: faHtml, warn: fa.warn });
+    var fa = faCard(st, household, income, pctFpl, fpl, gate, incomeEntered);
+    var faHtml = "<p>" + (fa.body || "") + "</p>" + sourcesLine(st);
+    cards.push({ head: fa.head, body: faHtml, warn: fa.warn, html: true });
 
     // ---- 2. Estimated amount ----
     var estBody;
-    if (owe <= 0 && billed <= 0) {
-      estBody = "You did not enter any amounts, so there is nothing to estimate. Enter the billed total and the amount the bill says you owe, then run the check again.";
+    if (!oweEntered && !billedEntered) {
+      estBody = "You did not enter any amounts, so there is nothing to estimate. Enter the billed total and the amount the bill says you owe (enter 0 only if the bill really shows $0), then run the check again.";
+    } else if (!oweEntered) {
+      estBody = "The hospital billed <span class=\"big-number\">" + money(billed) + "</span>, but you did not enter the amount the bill says you owe, so your share is unknown. " +
+        "That billed total is usually not what you owe. Enter your share from the bill, or ask the hospital and your insurer what your share is, before paying anything.";
     } else {
-      var freeBand = st.kind === "thresholds" && st.freeFpl && income > 0 && pctFpl <= st.freeFpl;
-      var discBand = st.kind === "thresholds" && st.discountFpl && income > 0 && pctFpl <= st.discountFpl && !freeBand;
-      if (freeBand) {
+      var freeBand = st.kind === "thresholds" && st.freeFpl && incomeEntered && pctFpl <= st.freeFpl;
+      var discBand = st.kind === "thresholds" && st.discountFpl && incomeEntered && pctFpl <= st.discountFpl && !freeBand;
+      if (freeBand && gate === "unknown") {
+        estBody = "The bill says you owe <span class=\"big-number\">" + money(owe) + "</span>. Your income is in the free-care range, so this could come down to " + money(0) +
+          " if the hospital approves financial assistance, but that also depends on the insurance answers marked Not sure above. Apply before paying, and do not ignore the bill while you apply.";
+      } else if (discBand && gate === "unknown") {
+        estBody = "The bill says you owe <span class=\"big-number\">" + money(owe) + "</span>. Your income is in the discounted-care range, so this could come down if the hospital approves financial assistance, " +
+          "but that also depends on the insurance answers marked Not sure above, and the exact discount depends on the hospital's policy. Apply before paying.";
+      } else if ((freeBand || discBand) && gate === "notmet") {
+        estBody = "The bill says you owe <span class=\"big-number\">" + money(owe) + "</span>. Your income is in New York's financial-assistance range, " +
+          "but based on your answers the insured path may not be met, so this tool does not lower the estimate. Ask the hospital to check your eligibility anyway before paying.";
+      } else if (freeBand) {
         estBody = "Because you likely qualify for free care under " + esc(st.name) + " law, your estimated amount after financial assistance is <span class=\"big-number\">" + money(0) + "</span>. " +
           "That assumes you apply and are approved. Do not ignore the bill while you apply. Call the hospital's financial assistance office and tell them an application is coming.";
       } else if (discBand) {
@@ -380,7 +482,7 @@
           "This tool cannot verify that number against your insurer's contracted rate, so treat it as a starting point, not a verdict. " +
           "Work through the checks below before paying.";
       }
-      if (billed > 0 && owe > billed) {
+      if (billedEntered && billed > 0 && owe > billed) {
         estBody += " <strong>Note:</strong> the amount you owe is higher than the total billed, which is unusual. That alone is worth a phone call to the billing office.";
       }
     }
@@ -391,19 +493,41 @@
     if (itemized === "no") {
       steps.push("<strong>Get an itemized bill.</strong> Do not pay until the hospital lists every charge line by line. Bills without detail are where duplicate and incorrect charges hide. Call the billing office and ask for one.");
     }
+    if (itemized === "unsure") {
+      steps.push("<strong>Check whether your bill is itemized.</strong> You marked Not sure. If every charge is not listed line by line, call the billing office and ask for an itemized bill before paying.");
+    }
+    if (insured === "unsure") {
+      steps.push("<strong>Confirm whether you had insurance for this care.</strong> You marked Not sure, and that answer changes which rules apply. Check any insurance card, employer or marketplace account, or Medicaid coverage you had on the date of care, and tell the hospital what you find.");
+    }
+    if (benefitsExhausted === "yes" || oopOver10 === "yes") {
+      steps.push("<strong>Tell the hospital about your exhausted benefits or out-of-pocket costs.</strong> " +
+        (code === "NY"
+          ? "In New York, insured patients who exhausted their benefits, or who spent more than 10% of household income out of pocket in the past 12 months, may qualify for financial assistance. "
+          : "Some hospital policies take exhausted benefits and high out-of-pocket costs into account, even for insured patients. ") +
+        "Bring proof if you have it, such as insurer letters or receipts, and ask the hospital to evaluate you on that basis too.");
+    }
+    if (insured === "yes" && benefitsExhausted !== "yes" && oopOver10 !== "yes" &&
+        (benefitsExhausted === "unsure" || oopOver10 === "unsure")) {
+      steps.push("<strong>Find out whether you exhausted your benefits or passed 10% out of pocket.</strong> You marked Not sure. Ask your insurer whether it will pay more for this care, and add up what you paid yourself for medical costs in the past 12 months. " +
+        (code === "NY" ? "Either one can open New York hospital financial assistance to insured patients." : "Either one can matter under some hospital policies."));
+    }
     if (insured === "yes" && eob === "mismatch") {
       steps.push("<strong>Your bill does not match your Explanation of Benefits.</strong> Get your EOB from your insurer and compare it line by line. You generally owe only what the EOB says is your responsibility. If the hospital billed you more, dispute it with both the hospital and the insurer.");
     }
-    if (insured === "yes" && eob === "none") {
-      steps.push("<strong>Find your Explanation of Benefits.</strong> Your insurer should have sent one for this care. It shows what the insurer paid and what is actually your share. Check your insurer's website or call the number on your card.");
+    if (insured === "yes" && (eob === "none" || eob === "unsure")) {
+      steps.push("<strong>Find your Explanation of Benefits.</strong> " + (eob === "unsure" ? "You marked Not sure whether you got one. " : "") +
+        "Your insurer should have sent one for this care. It shows what the insurer paid and what is actually your share. Check your insurer's website or call the number on your card.");
     }
-    if (faApplied === "no" && income > 0) {
+    if (faApplied === "no") {
       steps.push("<strong>Apply for hospital financial assistance now.</strong> Nonprofit hospitals must have a written policy and an application — ask the financial assistance office for both. You can usually apply even after you got the bill.");
+    }
+    if (faApplied === "unsure") {
+      steps.push("<strong>Check whether you already applied for financial assistance.</strong> You marked Not sure. If you have not applied, ask the financial assistance office for the written policy and application. You can usually apply even after you got the bill.");
     }
     if (insured === "no") {
       steps.push("<strong>Ask about the uninsured discount and financial assistance together.</strong> Hospitals have separate processes and you want both evaluated. Also ask whether you might qualify for Medicaid or other coverage going forward.");
     }
-    if (insured === "no" || eob === "none") {
+    if (insured === "no") {
       steps.push("<strong>Uninsured or self-pay?</strong> Federal law requires a written good-faith estimate before scheduled care. If the bill is at least $400 above that estimate, you can use the federal patient&ndash;provider dispute process, generally within 120 days of the first bill.");
     }
     var r = assisterInfo(code, st);
@@ -428,18 +552,21 @@
       other: "Other"
     };
     var insuredLabel = { yes: "Yes", no: "No", unsure: "Not sure" }[insured] || "Not sure";
-    var eobLabel = { match: "Yes, matches bill", mismatch: "No, does not match bill", none: "No EOB / no insurance" }[eob] || "No EOB / no insurance";
+    var eobLabel = { match: "Yes, matches bill", mismatch: "No, does not match bill", none: "No EOB yet", na: "No insurance", unsure: "Not sure" }[eob] || "Not sure";
+    var yesNoLabel = { yes: "Yes", no: "No", na: "Does not apply (no insurance)", unsure: "Not sure" };
     var summaryLines = [
       "Medical Bill Check summary (" + st.name + ", " + new Date().toLocaleDateString("en-US") + ")",
       "- Care type: " + (careLabels[document.getElementById("careType").value] || "Other"),
-      "- Total billed: " + money(billed),
-      "- Amount bill says I owe: " + money(owe),
+      "- Total billed: " + (billedEntered ? money(billed) : "not entered"),
+      "- Amount bill says I owe: " + (oweEntered ? money(owe) : "not entered"),
       "- Insurance: " + insuredLabel + "; EOB: " + eobLabel,
-      "- Household: " + household + (household === 1 ? " person" : " people") +
-        (income > 0 ? "; income about " + Math.round(pctFpl) + "% of federal poverty level" : "; income not entered"),
-      "- Financial assistance screen: " + fa.head,
-      "- Itemized bill received: " + (itemized === "yes" ? "Yes" : "No / not sure"),
-      "- Applied for hospital financial assistance: " + (faApplied === "yes" ? "Yes" : "No")
+      "- Benefits exhausted: " + (yesNoLabel[benefitsExhausted] || "Not sure") +
+        "; out-of-pocket over 10% of household income in past 12 months: " + (yesNoLabel[oopOver10] || "Not sure"),
+      "- Household: " + (householdEntered ? household + (household === 1 ? " person" : " people") : "not entered (screened as 1 person)") +
+        (incomeEntered ? "; income about " + Math.round(pctFpl) + "% of federal poverty level" : "; income not entered"),
+      "- Financial assistance screen: " + (fa.head || "unknown"),
+      "- Itemized bill received: " + ({ yes: "Yes", no: "No", unsure: "Not sure" }[itemized] || "Not sure"),
+      "- Applied for hospital financial assistance: " + ({ yes: "Yes", no: "No", unsure: "Not sure" }[faApplied] || "Not sure")
     ];
     var summaryText = summaryLines.join("\n");
 
@@ -447,7 +574,7 @@
     var html = '<p class="hint"><strong>Screening estimate only.</strong> This is not an eligibility determination. The hospital makes the final decision, and for non-emergency care, aid can depend on whether you live in the hospital&rsquo;s service area.</p>';
     cards.forEach(function (c) {
       html += '<div class="result-card' + (c.warn ? " warn" : "") + '"><h3>' + esc(c.head) + "</h3>" +
-        (c.html ? c.body : "<p>" + esc(c.body) + "</p>") + "</div>";
+        (c.html ? (c.body || "") : "<p>" + esc(c.body) + "</p>") + "</div>";
     });
     html += '<p class="hint">Estimates only. This tool cannot see your insurer\'s contracted rates or your plan\'s exact terms, so it cannot determine precisely what you owe. ' +
       'When in doubt, call a free assister before paying.</p>';
@@ -455,7 +582,7 @@
     html += '<div class="result-card"><h3>Your summary for your assister</h3>' +
       '<p class="hint">Copy this and bring it when you call ' + esc(r.name || "a local assister") + (r.phone ? " at " + esc(r.phone) : "") +
       ". It gives the intake worker everything above in one place, so you skip the back-and-forth.</p>" +
-      '<textarea id="acrSummary" rows="11" readonly style="width:100%;max-width:560px;font-family:monospace;font-size:.88rem;padding:.6rem;border:1px solid #bbb;border-radius:6px;"></textarea>' +
+      '<textarea id="acrSummary" rows="13" readonly style="width:100%;max-width:560px;font-family:monospace;font-size:.88rem;padding:.6rem;border:1px solid #bbb;border-radius:6px;"></textarea>' +
       '<p style="margin-top:.6rem;"><button class="btn" type="button" id="copySummary">Copy summary</button> ' +
       '<span id="copyMsg" class="hint" role="status"></span></p></div>';
 

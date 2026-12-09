@@ -48,7 +48,7 @@
   <main class="wrap">
     <h1>Onondaga County Grants, Loans, and Funding You Can Apply For</h1>
     <p>This page covers grants, loans, tax benefits, and privately funded programs, not only county grants.</p>
-    <p class="updated">Page updated December 7, 2026. Listings were checked December 3, 2026, against county pages, county legislature minutes, and program administrators. Where a figure comes from an older source, the listing says so, and current availability may not be confirmed. Confirm by phone before you apply.</p>
+    <p class="updated">Page updated December 9, 2026. Listings were checked December 3, 2026, against county pages, county legislature minutes, and program administrators. The Tier Three, PRIMED, and ARPA listings were rechecked December 9, 2026, against official county and program administrator sources. Where a figure comes from an older source, the listing says so, and current availability may not be confirmed. Confirm by phone before you apply.</p>
 
     <p>County money is scattered across a dozen department pages and PDFs, so it is easy to miss. Application counts for most of these programs are not public, so it is hard to know who applies and who never hears about them. This page lists what you can apply for, how much, who qualifies, and where to apply. Largest amounts first.</p>
 
@@ -56,7 +56,8 @@
 
     <div class="callout">
       <h2>Act now</h2>
-      <p><strong>Film money, about $700,000 left as of May 2026.</strong> The county's PRIMED film incentive had about $700,000 unclaimed from a $6 million fund as of May 2026. Current availability is not confirmed. The money must be spent by December 31, 2026 or it goes back, so ask CNY Arts whether any is still open before counting on it. See <a href="#nonprofits">Nonprofits, arts, and film</a> below.</p>
+      <p><strong>Tier Three arts grants close January 10, 2027.</strong> Onondaga County Tier Three Project Support, administered by CNY Arts, offers $1,000 to $10,000 grants from $220,000 in total funding for nonprofit organizations designated as Tier Three Agencies. Applications are due Sunday, January 10, 2027, at 11:59 p.m. See <a href="#tierthree">Tier Three Project Support</a> below.</p>
+      <p><strong>The ARPA-funded PRIMED film round is closed.</strong> About $700,000 remained as of May 2026, but that federal money must be spent by December 31, 2026. The adopted 2027 county budget includes $1 million to continue the Prime program with local room occupancy tax funding, so ask CNY Arts about the 2027 round rather than counting on the old ARPA money. See <a href="#primed">PRIMED</a> below.</p>
       <p><strong>Farm grants are running out.</strong> The county's agriculture grant fund is being spent down by the end of 2026, with money deliberately held back for late applicants. See <a href="#farmers">Farmers</a> below.</p>
       <p><strong>Festival money opens soon.</strong> The 2027 Small Festival Fund round is expected to open in January or February 2027. See <a href="#nonprofits">Nonprofits, arts, and film</a> below.</p>
       <p><strong>Heating help is open now.</strong> HEAP runs through April 16, 2027, and funds can run out. See <a href="#energy">Help with heating and energy bills</a> below.</p>
@@ -102,6 +103,7 @@
         ochip: {n: "O-CHIP housing", a: "Varies", s: "Open", note: "Needs a municipal support letter."},
         ag: {n: "Agriculture grants", a: "Up to $15,000", s: "Open, fund running out", note: "Apply before the money runs out."},
         cnyworks: {n: "CNY Works training", a: "Up to about $7,500", s: "Open", note: "Plus help with child care, transport, and gear."},
+        tierthree: {n: "Tier Three Project Support", a: "$1,000 to $10,000", s: "Open, due Jan 10, 2027", note: "Tier Three Agencies only."},
         festival: {n: "Small Festival Fund", a: "Up to $7,500", s: "Opens Jan-Feb 2027", note: "Nonprofit arts festivals."},
         microgrant: {n: "MicroGrant", a: "Up to $1,000", s: "Opens spring 2027", note: "Small nonprofits and grassroots groups."},
         homereno: {n: "Homeowner Renovation Program", a: "Up to $90,000", s: "Open", note: "City only, two neighborhoods right now."},
@@ -229,8 +231,8 @@
           if (st.need === "hospitality") return ["hospitality", "mainstreet"];
         }
         if (st.persona === "np") {
-          if (st.need === "festival") return ["festival", "microgrant"];
-          return ["cnycf", "blackequity", "microgrant"];
+          if (st.need === "festival") return ["tierthree", "festival", "microgrant"];
+          return ["tierthree", "cnycf", "blackequity", "microgrant"];
         }
         return [];
       }
@@ -283,7 +285,7 @@
           <tr><td>SEDCO city business loans</td><td>Up to $125,000</td><td>Commercial businesses in the City of Syracuse</td><td>Open</td></tr>
           <tr><td>Opportunity Fund loans</td><td>Up to $100,000</td><td>Small businesses outside the City of Syracuse</td><td>Open</td></tr>
           <tr><td>Homeowner Renovation Program</td><td>Up to $90,000</td><td>City homeowners and landlords, two neighborhoods</td><td>Open</td></tr>
-          <tr><td>PRIMED film incentive</td><td>About $700,000 left as of May 2026, current availability not confirmed</td><td>Film productions shooting in the county</td><td>Closes Dec 31, 2026</td></tr>
+          <tr><td>PRIMED film incentive</td><td>About $700,000 was left as of May 2026 in the ARPA round; $1 million budgeted to continue Prime in 2027</td><td>Film productions shooting in the county</td><td>ARPA round closed, ends Dec 31, 2026; ask CNY Arts about 2027</td></tr>
           <tr><td>SONYMA down payment help</td><td>Up to $30,000</td><td>First-time homebuyers</td><td>Open, limited funds</td></tr>
           <tr><td>Homebuyer Dream Program</td><td>Up to $30,000</td><td>First-time homebuyers, income limits</td><td>Open, verify with bank</td></tr>
           <tr><td>Neighborhood Initiative home repair</td><td>Up to $25,000</td><td>Homeowners in named neighborhoods</td><td>Open</td></tr>
@@ -296,6 +298,7 @@
           <tr><td>EmPower+ energy upgrades</td><td>Up to $12,000</td><td>Income-eligible owners and renters</td><td>Open</td></tr>
           <tr><td>Solvay homebuyer help</td><td>Up to $10,000</td><td>First-time buyers, income limits</td><td>Open</td></tr>
           <tr><td>Black Equity and Excellence Fund</td><td>Up to $10,000</td><td>Black-led nonprofits and grassroots groups</td><td>Call to verify</td></tr>
+          <tr><td>Tier Three Project Support</td><td>$1,000 to $10,000</td><td>Nonprofits designated as Tier Three Agencies in Onondaga County</td><td>Open, due Jan 10, 2027 at 11:59 p.m.</td></tr>
           <tr><td>HEAP heating help</td><td>Up to $990, plus up to $8,000 furnace replacement</td><td>Renters and homeowners, income limits</td><td>Open through Apr 16, 2027</td></tr>
           <tr><td>CNY Works training</td><td>Up to about $7,500</td><td>County residents needing training</td><td>Open</td></tr>
           <tr><td>Small Festival Fund</td><td>Up to $7,500</td><td>Nonprofit arts festivals</td><td>Expected to open Jan-Feb 2027 (estimated)</td></tr>
@@ -419,6 +422,9 @@
 
     <h2 id="nonprofits">For nonprofits, arts, and film</h2>
 
+    <h3 id="tierthree">Tier Three Project Support (county funded, through CNY Arts)</h3>
+    <p><strong>Amount:</strong> $1,000 to $10,000 per grant, from $220,000 in total available funding. <strong>Who:</strong> Onondaga County nonprofit organizations designated as Tier Three Agencies, for arts and cultural projects, programs, and services provided to the public. <strong>Status:</strong> open. Applications are due <strong>Sunday, January 10, 2027, at 11:59 p.m.</strong> The project period is January 1 to December 31, 2027, and grant decisions will be announced on or before March 12, 2027. <strong>Apply:</strong> online through the CNY Arts application portal at <a href="https://cnyarts.submittable.com/submit" rel="noopener" target="_blank">cnyarts.submittable.com/submit</a>. Full guidelines are on the <a href="https://cnyarts.org" rel="noopener" target="_blank">CNY Arts website</a>. Questions: CNY Arts regrants team, 315-435-2158.</p>
+
     <h3 id="festival">Small Festival Fund (county funded, through CNY Arts)</h3>
     <p><strong>Amount:</strong> up to $7,500 per festival, from a $100,000 total pool. <strong>Who:</strong> 501(c)(3) nonprofits in Onondaga County producing an arts or cultural festival with a budget of $99,000 to $100,000 or less. <strong>Status:</strong> closed for 2026. The deadline was February 27, 2026. Expect a 2027 round opening around January or February 2027. <strong>Contact:</strong> <a href="https://cnyarts.org" rel="noopener" target="_blank">cnyarts.org</a>, grants@cnyarts.org. Jeremy Stoller, Grants Manager, jstoller@cnyarts.org, 315-435-2158. Applications go through <a href="https://cnyarts.submittable.com/submit/" rel="noopener" target="_blank">cnyarts.submittable.com</a>.</p>
 
@@ -431,8 +437,8 @@
     <h3 id="blackequity">Black Equity and Excellence Fund (Central New York Community Foundation)</h3>
     <p><strong>Amount:</strong> grassroots organizations and businesses with a fiscal sponsor: $10,000 and under. Larger pilot and program grants exist. <strong>Who:</strong> Black-led organizations, or organizations accountable to the Black community, serving residents of Onondaga or Madison counties, working on Black leadership and advancement, legacy and generational wealth, economic development, and systemic change. A 501(c)(3) or fiscal sponsor is required. <strong>Status:</strong> call to verify. The program page describes rolling engagement through a staff meeting, but no 2026-27 deadline was confirmed. <strong>Contact:</strong> Darrell Buckingham, Senior Program Officer, 315-883-5559, dbuckingham@cnycf.org.</p>
 
-    <h3 id="primed">PRIMED Film Incentive (county ARPA funds, through CNY Arts)</h3>
-    <p><strong>Amount:</strong> the county allocated $6 million. About $5.3 million is obligated or spent, and <strong>about $700,000 remains as of May 2026</strong>. <strong>Who:</strong> professional film productions shooting in Onondaga County. Letters of inquiry and applications are accepted. <strong>Status:</strong> open but urgent. The ARPA money must be spent by December 31, 2026. The county stopped actively marketing the incentive so as not to over-promise, and at least two productions pulled out, leaving the balance. If no production claims it, the money goes back. <strong>Contact:</strong> CNY Arts, which administers PRIME, at <a href="https://cnyarts.org" rel="noopener" target="_blank">cnyarts.org</a>. County ARPA information: <a href="https://americanrescueplan.onondaga.gov/" rel="noopener" target="_blank">americanrescueplan.onondaga.gov</a>.</p>
+    <h3 id="primed">PRIMED Film Incentive (ARPA round closed; 2027 continuation budgeted)</h3>
+    <p><strong>Amount:</strong> the county allocated $6 million in federal ARPA funds. About $5.3 million was obligated or spent, and about $700,000 remained as of May 2026, according to CNY Arts in county legislature minutes. <strong>Who:</strong> professional film productions shooting in Onondaga County. <strong>Status:</strong> the ARPA-funded round is closed to new applicants and ends December 31, 2026, the federal deadline to spend the money. Unspent ARPA money must be returned. This is not the end of the program itself: the adopted 2027 county budget includes $1 million in local room occupancy tax funding to continue the Prime program through CNY Arts. No 2027 application deadline was verified on December 9, 2026, so ask CNY Arts before planning around it. <strong>Contact:</strong> CNY Arts, which administers Prime, at <a href="https://cnyarts.org" rel="noopener" target="_blank">cnyarts.org</a>. Sources: <a href="https://onondaga.gov/legislature/wp-content/uploads/sites/201/2026/06/5.19.26-County-Facilities-Minutes.pdf" rel="noopener" target="_blank">May 19, 2026 County Facilities minutes (PDF)</a> and <a href="https://onondaga.gov/legislature/wp-content/uploads/sites/201/2026/09/9.16.26-Budget-Review-Day-2-Budget-and-CIP-Minutes.pdf" rel="noopener" target="_blank">September 16, 2026 budget review minutes (PDF)</a>. County ARPA information: <a href="https://americanrescueplan.onondaga.gov/" rel="noopener" target="_blank">americanrescueplan.onondaga.gov</a>.</p>
 
     <h2 id="green">Green infrastructure</h2>
 
@@ -449,7 +455,7 @@
       <li><strong>First-time buyers:</strong> complete a homebuyer education course before you sign a contract. Apply for assistance through your lender, not directly to the county or state.</li>
       <li><strong>Small businesses:</strong> proof you have been in operation at least one year, employee count, and what the money will pay for. For Main Street grants, talk to your town or village first. They submit the application, not you.</li>
       <li><strong>Everyone:</strong> one phone number answers most housing questions: Onondaga County Community Development, 315-435-3558. For business questions: the Office of Economic Development, 315-435-3770.</li>
-      <li><strong>Not sure where you fit:</strong> dial 211 (1-844-245-1922, <a href="https://211cny.com" rel="noopener" target="_blank">211cny.com</a>). They can point you to the right program.</li>
+      <li><strong>Not sure where you fit:</strong> dial 211 (1-844-245-1922, <a href="https://www.211cny.com" rel="noopener" target="_blank">211cny.com</a>). They can point you to the right program.</li>
     </ul>
 
     <h2>Combining programs</h2>
@@ -462,7 +468,7 @@
 
     <ul>
       <li><strong>Opioid settlement funds.</strong> The county receives a declining amount through 2035 and allocates it directly to organizations. The latest $2.5 million round went to Catholic Charities, Devin's Rec Room, Helio Health, and the Upstate Foundation, plus $1 million a year to the Rescue Mission hospitality center opening June 2027. There is no public application. The county transparency page is <a href="https://onondaga.gov/mental-health/opioid-settlement/" rel="noopener" target="_blank">onondaga.gov/mental-health/opioid-settlement</a>.</li>
-      <li><strong>Federal ARPA money, $89.45 million.</strong> All of it was obligated by the federal deadline of December 31, 2024. About 95 percent was spent as of spring 2026, and the remainder must be spent by December 31, 2026. The only ARPA program with an open door is the PRIMED film incentive above.</li>
+      <li><strong>Federal ARPA money, $89.45 million: closed to new applicants.</strong> The County Comptroller reports that all $89,452,164.50 was obligated to specific projects by the federal deadline of December 31, 2024. The remainder must be spent by December 31, 2026, and any money not spent by then must be returned to the U.S. Treasury. There is no open ARPA application for residents or organizations. Source: <a href="https://onondaga.gov/comptroller/wp-content/uploads/sites/208/2026/01/ARPA-2024-Report-Final.pdf" rel="noopener" target="_blank">County Comptroller audit of the ARPA grant for 2024 (PDF)</a>.</li>
       <li><strong>Emergency home repair (Restore Program) and the Vacant Rental Improvement Program.</strong> Real programs, but no current application link could be verified. Call Community Development at 315-435-3558 and ask.</li>
       <li><strong>Town planning grants.</strong> The County Planning Department still has funding for towns and villages updating comprehensive plans and zoning. About 20 or 21 municipalities are already in progress, including DeWitt, Lysander, and Fabius. Municipalities only, not residents. Town officials reading this page should call Planning at 315-435-2611.</li>
     </ul>
