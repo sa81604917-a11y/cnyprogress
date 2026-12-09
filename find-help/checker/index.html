@@ -18,10 +18,10 @@ fieldset{border:1px solid #999;border-radius:10px;margin:1rem 0;padding:1rem}leg
 <body>
 <header class="site-header"><div class="wrap">
 <a class="site-title" href="../../">Sunny Aslam, MD</a>
-<nav class="site-nav" aria-label="Main"><a href="../../">Home</a><a href="../../find-help/">Find Help</a><details><summary>Policy Work</summary><ul><li><a href="../../county-grants/">County Grants</a></li><li><a href="../../cny-medical-debt/">Medical Debt</a></li><li><a href="../../data-center-deals/">Data Center Toolkit</a></li><li><a href="../../ai-safety/">AI Safety</a></li><li><a href="../../addiction-and-access/">Addiction &amp; Access</a></li><li><a href="../../community-advocacy/">Community Advocacy</a></li></ul></details><a href="../../news-updates/">News</a><a href="../../about-me/">About</a><a href="../../#contact">Contact</a></nav>
+<nav class="site-nav" aria-label="Main"><a href="../../">Home</a><a href="../../find-help/">Find Help</a><a href="#feedback">Feedback / suggest a service</a><details><summary>Policy Work</summary><ul><li><a href="../../county-grants/">County Grants</a></li><li><a href="../../cny-medical-debt/">Medical Debt</a></li><li><a href="../../data-center-deals/">Data Center Toolkit</a></li><li><a href="../../ai-safety/">AI Safety</a></li><li><a href="../../addiction-and-access/">Addiction &amp; Access</a></li><li><a href="../../community-advocacy/">Community Advocacy</a></li></ul></details><a href="../../news-updates/">News</a><a href="../../about-me/">About</a><a href="../../#contact">Contact</a></nav>
 </div></header>
 <main class="wrap">
-<h1>What help could I get?</h1>
+<h1>What help could I get?</h1><p><a class="btn" href="#feedback">Feedback / suggest a service</a></p>
 <p class="updated">Verified December 9, 2026. Part of <a href="../">Find Help</a>, built in CNY.</p>
 <p><strong>Anonymous.</strong> Nothing you enter leaves your browser. No name, no email, nothing saved. This page has no analytics script.</p>
 <p>This is an estimate, not a determination. Only the program can decide. Rules, amounts, and deadlines change. Confirm on the official link before you apply. Applying for benefits is free. Never pay anyone who promises a voucher or a grant.</p>
@@ -89,6 +89,31 @@ fieldset{border:1px solid #999;border-radius:10px;margin:1rem 0;padding:1rem}leg
 <p><button class="btn big" type="submit">Show what I may qualify for</button></p>
 </form>
 <section id="results" aria-live="polite"></section>
+<h2 id="feedback">Feedback / suggest a service</h2>
+<p>Tell us what to fix or add. Missing programs, local services, grants, and clearer wording are welcome. Do not send sensitive health, financial, or legal details. Your checker answers are not sent. Email is optional, only if you want a reply.</p>
+<form class="contact-form" action="https://formsubmit.co/sa81604917@gmail.com" method="POST">
+<label>Type
+<select name="type" required>
+<option>Report wrong info</option>
+<option>Suggest a service or grant</option>
+<option>Ideas to improve or expand</option>
+<option>Was this helpful: yes</option>
+<option>Was this helpful: no</option>
+</select></label>
+<label>Page or program
+<input type="text" name="page_program" placeholder="Example: checker, SNAP, eviction">
+</label>
+<label>What is wrong, missing, or unclear?
+<textarea name="message" rows="4" required></textarea></label>
+<label>Email, optional
+<input type="email" name="email">
+</label>
+<input type="hidden" name="_subject" value="Find Help feedback via cnyprogress">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<button class="btn" type="submit">Send feedback</button>
+</form>
+
 
 <h2>How to use your results</h2>
 <ol>
@@ -142,7 +167,7 @@ fieldset{border:1px solid #999;border-radius:10px;margin:1rem 0;padding:1rem}leg
 </main>
 <footer class="site-footer"><div class="wrap">
 <p class="crisis-line">If you or someone you know is struggling, call or text <a href="tel:988"><strong>988</strong></a> (Suicide and Crisis Lifeline), free, confidential, 24/7.</p>
-<p>Views expressed here are my own and do not necessarily represent any affiliated institution. This page provides general information and does not constitute legal or financial advice. Program amounts, eligibility, and deadlines change. Confirm details with the administering office before applying.</p>
+<p><a href="#feedback">Feedback / suggest a service or grant</a> &middot; Report wrong info, suggest a missing program, or share ideas to improve or expand.</p><p>Views expressed here are my own and do not necessarily represent any affiliated institution. This page provides general information and does not constitute legal or financial advice. Program amounts, eligibility, and deadlines change. Confirm details with the administering office before applying.</p>
 <p><small>This page is shared under a <a href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0 1.0 Universal</a> public domain dedication: you may copy and adapt it freely, no attribution required.</small></p>
 </div></footer>
 <script src="states-data.js"></script>
@@ -227,7 +252,7 @@ document.getElementById("checker").addEventListener("submit",function(e){
   results.forEach(function(r){
     html+='<article class="result"><p class="tag">'+esc(r.level)+'</p><h3>'+esc(r.title)+'</h3><p><strong>Why:</strong> '+esc(r.why)+'</p><p><strong>Next step:</strong> '+esc(r.next)+'</p><p><strong>Documents:</strong> '+esc(r.docs)+'</p><p><strong>Deadline:</strong> '+esc(r.deadline)+'</p><p><a class="btn" href="'+r.link+'" rel="noopener" target="_blank">'+esc(r.linkText)+'</a></p></article>';
   });
-  html+='<p><button class="btn" type="button" onclick="window.print()">Print or save this list</button> <a class="btn" href="#feedback">Was this helpful? Report wrong info</a></p><p>Suggest a service or grant, or ideas to improve or expand, in the feedback form below. Your answers are not sent.</p>';
+  html+='<p><button class="btn" type="button" onclick="window.print()">Print or save this list</button> <a class="btn" href="#feedback">Feedback / suggest a service</a></p><p>Suggest a service or grant, or ideas to improve or expand, in the feedback form below. Your answers are not sent.</p>';
   var box=document.getElementById("results");box.innerHTML=html;box.scrollIntoView({behavior:"smooth"});
 });
 })();
