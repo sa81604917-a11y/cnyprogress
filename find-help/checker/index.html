@@ -61,6 +61,13 @@ fieldset{border:1px solid #999;border-radius:10px;margin:1rem 0;padding:1rem}leg
 <label class="check"><input type="checkbox" id="bill"> Large medical or hospital bill</label>
 <label class="check"><input type="checkbox" id="denied"> Benefits denied, cut, delayed, or a legal problem</label>
 <label class="check"><input type="checkbox" id="utility"> Trouble paying heat, electric, phone, or internet</label>
+<label class="check"><input type="checkbox" id="mental"> Mental health or substance use help</label>
+<label class="check"><input type="checkbox" id="clinic"> Need a doctor, dentist, or clinic, low cost</label>
+<label class="check"><input type="checkbox" id="eviction"> Eviction, rent arrears, or landlord trouble</label>
+<label class="check"><input type="checkbox" id="today"> Need food, shelter, or a bed today</label>
+<label class="check"><input type="checkbox" id="safety"> Not safe at home, or relationship abuse</label>
+<label class="check"><input type="checkbox" id="vote"> Register to vote, or check registration</label>
+<label class="check"><input type="checkbox" id="idride"> Need state ID, bus fare help, or rides</label>
 </fieldset>
 </div>
 
@@ -88,6 +95,15 @@ fieldset{border:1px solid #999;border-radius:10px;margin:1rem 0;padding:1rem}leg
 <li>If denied, read the notice. Appeal deadlines are short. Ask for a fair hearing or legal help right away.</li>
 <li>Not sure? Dial 211. A person can sort local, state, and national programs with you.</li>
 </ol>
+<h2>Quick routing, no checker needed</h2>
+<ul>
+<li>Mental health crisis: call or text <a href="tel:988">988</a>. Treatment: SAMHSA <a href="tel:18006624357">1-800-662-4357</a>, <a href="https://findtreatment.gov" rel="noopener" target="_blank">FindTreatment.gov</a>. NAMI <a href="tel:18009506264">1-800-950-6264</a>.</li>
+<li>Clinic: <a href="https://findahealthcenter.hrsa.gov" rel="noopener" target="_blank">HRSA health center finder</a>. Coverage: <a href="https://nystateofhealth.ny.gov/individual/" rel="noopener" target="_blank">NY State of Health</a>.</li>
+<li>Eviction or legal: CNY <a href="tel:18777776152">877-777-6152</a>. New York <a href="https://www.lawhelpny.org" rel="noopener" target="_blank">LawHelpNY</a>. National <a href="https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help" rel="noopener" target="_blank">legal aid finder</a>.</li>
+<li>Food or shelter today: dial <a href="tel:211">211</a>. Food bank: <a href="https://www.feedingamerica.org/find-your-local-foodbank" rel="noopener" target="_blank">Feeding America</a>.</li>
+<li>Not safe at home: <a href="tel:18007997233">1-800-799-7233</a>, text START to 88788.</li>
+<li>Vote: <a href="https://vote.gov" rel="noopener" target="_blank">vote.gov</a>. New York deadline 10 days before Election Day.</li>
+</ul>
 <h2>Official starting points</h2>
 <ul>
 <li>New York benefits: <a href="https://www.mybenefits.ny.gov" rel="noopener" target="_blank">myBenefits.ny.gov</a> for SNAP, HEAP, Temporary Assistance, and screening.</li>
@@ -95,7 +111,7 @@ fieldset{border:1px solid #999;border-radius:10px;margin:1rem 0;padding:1rem}leg
 <li>National benefits: <a href="https://www.usa.gov/benefits/index.html" rel="noopener" target="_blank">USA.gov benefits</a> and the <a href="https://www.usa.gov/benefit-finder/disability" rel="noopener" target="_blank">USAGov benefit finder</a>.</li>
 <li>Business: <a href="https://www.sba.gov" rel="noopener" target="_blank">U.S. Small Business Administration</a>. Most SBA help is loans through lenders, not grants to start a business.</li>
 </ul>
-<p>Sources checked December 9, 2026: NY State of Health, New York OTDA, USAGov, Social Security Administration guidance on USAGov, and SBA. Local Syracuse housing status comes from our <a href="../city-services/">city services page</a>, verified December 8, 2026.</p>
+<p>Sources checked December 9, 2026: NY State of Health, New York OTDA, USAGov, SBA, SAMHSA, NAMI, HRSA, Legal Services of Central New York, LawHelpNY, Legal Services Corporation, vote.gov and New York Board of Elections, FCC Lifeline, Feeding America, NY DMV, Centro, National Domestic Violence Hotline. Local Syracuse housing status comes from our <a href="../city-services/">city services page</a>, verified December 8, 2026.</p>
 <p><em>Free to use. No attribution required.</em></p>
 </main>
 <footer class="site-footer"><div class="wrap">
@@ -142,6 +158,14 @@ function personResults(){
   if(c("student")||v("work")==="student"||c("teen")) add("Possible","Student aid: FAFSA, grants, and work study","FAFSA opens federal grants, work study, and loans. States and colleges use it for their own aid too. Filing is free.","File FAFSA every year. For 2026 to 2027, the federal deadline is June 30, 2027, but college and state deadlines are earlier.","https://www.usa.gov/fafsa","FAFSA on USA.gov","Tax return, income, school list, FSA ID.","File early. Some aid runs out.");
   if(c("bill")||v("insurance")==="none") add("Possible","Hospital financial aid and medical bill help","New York hospitals must offer free or discounted care to many lower and middle income patients. Ask before you pay or borrow.","Ask the hospital for its financial assistance application in writing. In CNY, use our hospital bill checker.",local?"../hospital-bills/":"https://www.usa.gov/benefits/index.html",local?"Our hospital bill checker":"USA.gov benefits","Bill, income proof, insurance denial if any.","Ask right away. Do not ignore collection notices.");
   if(c("denied")) add("Urgent if you got a notice","Appeals and free legal help","Denials and cuts can often be appealed for free. Benefits may continue if you appeal fast enough.","Read the deadline on your notice today. In CNY, use our appeals guide. Elsewhere dial 211 for legal aid.",local?"../appeals/":"https://www.usa.gov/benefits/index.html",local?"Our appeals guide":"USA.gov benefits","The notice, ID, proof you sent, proof of mailing.","Fair hearing and court deadlines can be days or weeks. Act now.");
+  if(c("mental")) add("Help now","Mental health and substance use routing","Crisis help is free and confidential. Treatment referrals do not require insurance to ask.","Crisis: call or text 988, 24/7. Referrals: SAMHSA 1-800-662-4357 or FindTreatment.gov. Support: NAMI 1-800-950-6264, Mon to Fri 10am to 10pm ET. Local: dial 211.","https://findtreatment.gov","FindTreatment.gov","Insurance card if any, medicines list. No documents needed to call.","988 and SAMHSA: any time.");
+  if(c("clinic")||v("insurance")==="none") add("Likely worth checking","Low cost clinic near you","Health centers charge by income, insured or not, and often have medical, dental, and mental health care.","Search the HRSA finder by ZIP, then call and ask about sliding fee, dental, and mental health at that site. Dial 211 for free clinics.","https://findahealthcenter.hrsa.gov","HRSA health center finder","ID if any, income proof if any, insurance card if any.","Call before you go. Hours and services vary by site.");
+  if(c("eviction")||v("housing")==="unstable") add("Urgent","Eviction and free legal help","Court dates move fast. Free legal aid handles eviction and rent cases for low income tenants.","Read every date on your papers today. Go to court even without a lawyer. In CNY call Legal Services of Central New York 877-777-6152, legal emergency prompts. In New York use LawHelpNY. Elsewhere use the Legal Services Corporation finder. Dial 211 for rent arrears help.",local?"https://www.lscny.org/legal-services/eviction-defense/":(ny?"https://www.lawhelpny.org":"https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"),local?"CNY eviction defense":(ny?"LawHelpNY":"Find legal aid"),"Lease, notices, court papers, rent receipts, photos, messages.","Act today. Deadlines can be days.");
+  if(c("today")||v("housing")==="unstable") add("Urgent","Food or shelter today","Pantries, meal sites, and shelter beds change daily. A person can check what is open now.","Dial 211 now for shelter and food near you. Food bank locator also works by ZIP.","https://www.feedingamerica.org/find-your-local-foodbank","Feeding America locator","ID if asked. Many pantries ask little or nothing.","Today. Call before you travel.");
+  if(c("safety")) add("Help now","Domestic violence hotline","Free, confidential, 24/7. Advocates can safety plan and connect local shelter and legal help.","Call 1-800-799-7233 or text START to 88788. Danger now: call 911.","https://www.thehotline.org/get-help/","National Domestic Violence Hotline","Nothing needed to call.","Any time.");
+  if(c("utility")||lowmid) add("Possible","Phone and internet discount: Lifeline","Up to $9.25 a month off phone or internet. SNAP, Medicaid, SSI, or low income can qualify. One per household.","Apply at LifelineSupport through the FCC page, then pick a participating company.","https://www.fcc.gov/lifeline-consumers","FCC Lifeline","ID, address, benefit or income proof.","Apply any time. Renew yearly.");
+  if(c("idride")) add("Possible","State ID and bus fare help","ID unlocks benefits, work, housing, and voting. Reduced bus fare helps seniors, Medicare, and disability riders.","New York non-driver ID: apply in person at DMV, reduced or no fee may apply. CNY bus: Centro half fare ID. Elsewhere dial 211 for rides.",ny?"https://dmv.ny.gov/non-driver-id-card":"https://www.usa.gov/benefits/index.html",ny?"NY DMV non-driver ID":"USA.gov benefits","Birth record, Social Security proof, address proof if any.","Apply any time. Start ID early, it can take weeks.");
+  if(c("vote")) add("Check now","Register to vote","Registration is free. Deadlines are firm and vary by state.","Use vote.gov for your state. New York: deadline 10 days before Election Day, mail must be received by then, no same day registration. Moved? Update address.",ny?"https://vote.gov/register/new-york":"https://vote.gov",ny?"Register in New York":"vote.gov","Driver license or state ID number, or last 4 of Social Security, if asked.","Register well before the deadline.");
   if(c("veteran")) add("Possible","Veteran benefits","VA health care, disability pay, housing, and education benefits may apply even years after service.","Check VA eligibility and get free help from a county veteran service officer.","https://www.usa.gov/benefits/index.html","USA.gov benefits","Discharge papers, medical records, ID.","Apply any time. Some claims pay from the filing date.");
   if(!out.length) add("Still check","Official benefit finder","Your answers did not point to one program, but rules have exceptions.","Run the official finder, or dial 211 and describe your situation.","https://www.usa.gov/benefits/index.html","USA.gov benefits","Income, household size, major bills.","Apply any time your income or household changes.");
   return out;
