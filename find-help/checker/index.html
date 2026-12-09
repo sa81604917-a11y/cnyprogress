@@ -112,6 +112,30 @@ fieldset{border:1px solid #999;border-radius:10px;margin:1rem 0;padding:1rem}leg
 <li>Business: <a href="https://www.sba.gov" rel="noopener" target="_blank">U.S. Small Business Administration</a>. Most SBA help is loans through lenders, not grants to start a business.</li>
 </ul>
 <p>Sources checked December 9, 2026: NY State of Health, New York OTDA, USAGov, SBA, SAMHSA, NAMI, HRSA, Legal Services of Central New York, LawHelpNY, Legal Services Corporation, vote.gov and New York Board of Elections, FCC Lifeline, Feeding America, NY DMV, Centro, National Domestic Violence Hotline. Local Syracuse housing status comes from our <a href="../city-services/">city services page</a>, verified December 8, 2026.</p>
+<h2 id="feedback">Was this helpful?</h2>
+<p>Tell us what to fix or add. Missing programs, local services, grants, and clearer wording are welcome. Do not send sensitive health, financial, or legal details. Your checker answers are not sent. Email is optional, only if you want a reply.</p>
+<form class="contact-form" action="https://formsubmit.co/sa81604917@gmail.com" method="POST">
+<label>Type
+<select name="type" required>
+<option>Report wrong info</option>
+<option>Suggest a service or grant</option>
+<option>Ideas to improve or expand</option>
+<option>Was this helpful: yes</option>
+<option>Was this helpful: no</option>
+</select></label>
+<label>Page or program
+<input type="text" name="page_program" placeholder="Example: checker, SNAP, eviction">
+</label>
+<label>What is wrong, missing, or unclear?
+<textarea name="message" rows="4" required></textarea></label>
+<label>Email, optional
+<input type="email" name="email">
+</label>
+<input type="hidden" name="_subject" value="Find Help feedback via cnyprogress">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<button class="btn" type="submit">Send feedback</button>
+</form>
 <p><em>Free to use. No attribution required.</em></p>
 </main>
 <footer class="site-footer"><div class="wrap">
@@ -190,7 +214,7 @@ document.getElementById("checker").addEventListener("submit",function(e){
   results.forEach(function(r){
     html+='<article class="result"><p class="tag">'+esc(r.level)+'</p><h3>'+esc(r.title)+'</h3><p><strong>Why:</strong> '+esc(r.why)+'</p><p><strong>Next step:</strong> '+esc(r.next)+'</p><p><strong>Documents:</strong> '+esc(r.docs)+'</p><p><strong>Deadline:</strong> '+esc(r.deadline)+'</p><p><a class="btn" href="'+r.link+'" rel="noopener" target="_blank">'+esc(r.linkText)+'</a></p></article>';
   });
-  html+='<p><button class="btn" type="button" onclick="window.print()">Print or save this list</button></p>';
+  html+='<p><button class="btn" type="button" onclick="window.print()">Print or save this list</button> <a class="btn" href="#feedback">Was this helpful? Report wrong info</a></p><p>Suggest a service or grant, or ideas to improve or expand, in the feedback form below. Your answers are not sent.</p>';
   var box=document.getElementById("results");box.innerHTML=html;box.scrollIntoView({behavior:"smooth"});
 });
 })();
