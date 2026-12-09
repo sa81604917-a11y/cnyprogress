@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Help Could I Get? Benefits and Grants Checker</title>
+<meta name="description" content="Anonymous checker for local CNY, New York State, and national help for people and businesses. Nothing you enter leaves your browser.">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+.site-nav{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;align-items:baseline}.site-nav>a,.site-nav summary{padding:.4rem 0}.site-nav summary{cursor:pointer}.site-nav details ul{list-style:none;margin:.2rem 0 .5rem;padding:0 0 0 1rem}.site-nav details li{padding:.25rem 0}
+fieldset{border:1px solid #999;border-radius:10px;margin:1rem 0;padding:1rem}legend{font-weight:700;padding:0 .4rem}label{display:block;margin:.55rem 0}select{width:100%;max-width:34rem;padding:.65rem;font-size:1rem}.check{display:flex;gap:.55rem;align-items:flex-start}.check input{margin-top:.3rem;width:1.2rem;height:1.2rem}.result{border:1px solid #999;border-radius:10px;padding:1rem;margin:1rem 0}.tag{font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.big{font-size:1.1rem;padding:.8rem 1.2rem}
+</style>
+<meta property="og:title" content="What Help Could I Get? Benefits and Grants Checker">
+<meta property="og:description" content="Anonymous local, New York State, and national eligibility screener for people and businesses.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cnyprogress.org/find-help/checker/">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="site-title" href="../../">Sunny Aslam, MD</a>
+<nav class="site-nav" aria-label="Main"><a href="../../">Home</a><a href="../../find-help/">Find Help</a><details><summary>Policy Work</summary><ul><li><a href="../../county-grants/">County Grants</a></li><li><a href="../../cny-medical-debt/">Medical Debt</a></li><li><a href="../../data-center-deals/">Data Center Toolkit</a></li><li><a href="../../ai-safety/">AI Safety</a></li><li><a href="../../addiction-and-access/">Addiction &amp; Access</a></li><li><a href="../../community-advocacy/">Community Advocacy</a></li></ul></details><a href="../../news-updates/">News</a><a href="../../about-me/">About</a><a href="../../#contact">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<h1>What help could I get?</h1>
+<p class="updated">Verified December 9, 2026. Part of <a href="../">Find Help in CNY</a>.</p>
+<p><strong>Anonymous.</strong> Nothing you enter leaves your browser. No name, no email, nothing saved. This page has no analytics script.</p>
+<p>This is an estimate, not a determination. Only the program can decide. Rules, amounts, and deadlines change. Confirm on the official link before you apply. Applying for benefits is free. Never pay anyone who promises a voucher or a grant.</p>
+<p>Need food, heat, or housing today? Dial <a href="tel:211">211</a> first. In CNY, see <a href="https://211cny.com" rel="noopener" target="_blank">211 CNY</a>.</p>
+
+<form id="checker">
+<fieldset><legend>1. Where and who?</legend>
+<label>Where do you want help?
+<select id="scope"><option value="local">Local: Syracuse and Central New York</option><option value="ny">New York State</option><option value="national">National: anywhere in the United States</option></select></label>
+<label>Who is this for?
+<select id="kind"><option value="person">A person or family</option><option value="business">A business or nonprofit</option></select></label>
+</fieldset>
+
+<div id="person-fields">
+<fieldset><legend>2. Your household</legend>
+<label>Household size
+<select id="size"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6 or more</option></select></label>
+<label>Household income each month, before tax. Best guess is fine.
+<select id="income"><option value="0">Under $1,500</option><option value="1">$1,500 to $2,499</option><option value="2">$2,500 to $3,999</option><option value="3">$4,000 to $5,999</option><option value="4">$6,000 or more</option><option value="9">Not sure</option></select></label>
+<label>Health insurance
+<select id="insurance"><option value="none">None</option><option value="some">Some, but cost is a problem</option><option value="good">Good coverage</option><option value="medicare">Medicare</option></select></label>
+<label>Housing
+<select id="housing"><option value="rent">Rent, and rent is hard to pay</option><option value="rentok">Rent, and rent is OK</option><option value="own">Own a home</option><option value="unstable">No stable housing, or at risk of losing it</option></select></label>
+<label>Work
+<select id="work"><option value="working">Working</option><option value="lost">Lost a job recently</option><option value="looking">Looking for work</option><option value="unable">Unable to work</option><option value="retired">Retired</option><option value="student">Student</option></select></label>
+</fieldset>
+<fieldset><legend>3. Check all that fit</legend>
+<label class="check"><input type="checkbox" id="pregnant"> Pregnant, or a baby under 1</label>
+<label class="check"><input type="checkbox" id="kid5"> Child under 5</label>
+<label class="check"><input type="checkbox" id="kid13"> Child age 5 to 12</label>
+<label class="check"><input type="checkbox" id="teen"> Child age 13 to 18</label>
+<label class="check"><input type="checkbox" id="childcare"> Paying for child care, or need child care to work or study</label>
+<label class="check"><input type="checkbox" id="disability"> Disability or serious health condition</label>
+<label class="check"><input type="checkbox" id="senior"> Age 60 or older in the household</label>
+<label class="check"><input type="checkbox" id="veteran"> Veteran or military family</label>
+<label class="check"><input type="checkbox" id="student"> Student, or planning college or career school</label>
+<label class="check"><input type="checkbox" id="bill"> Large medical or hospital bill</label>
+<label class="check"><input type="checkbox" id="denied"> Benefits denied, cut, delayed, or a legal problem</label>
+<label class="check"><input type="checkbox" id="utility"> Trouble paying heat, electric, phone, or internet</label>
+</fieldset>
+</div>
+
+<div id="business-fields" hidden>
+<fieldset><legend>2. Your business</legend>
+<label>Type
+<select id="btype"><option value="small">Small business</option><option value="startup">Startup or idea</option><option value="nonprofit">Nonprofit</option><option value="farm">Farm or food business</option></select></label>
+<label>Size
+<select id="bsize"><option value="solo">Just me</option><option value="small">2 to 20 workers</option><option value="mid">21 to 100 workers</option><option value="large">More than 100 workers</option></select></label>
+<label>What do you need most?
+<select id="bneed"><option value="grant">Grant money</option><option value="loan">A loan or line of credit</option><option value="start">Help starting</option><option value="grow">Help growing, hiring, or buying equipment</option><option value="disaster">Disaster or hardship help</option></select></label>
+<label class="check"><input type="checkbox" id="mwbe"> Minority, women, veteran, or disadvantaged owned</label>
+<label class="check"><input type="checkbox" id="localbiz"> Based in Syracuse or Onondaga County</label>
+</fieldset>
+</div>
+
+<p><button class="btn big" type="submit">Show what I may qualify for</button></p>
+</form>
+<section id="results" aria-live="polite"></section>
+
+<h2>How to use your results</h2>
+<ol>
+<li>Start with urgent needs: food, heat, housing, health coverage.</li>
+<li>Apply on the official link. Keep copies of everything.</li>
+<li>If denied, read the notice. Appeal deadlines are short. Ask for a fair hearing or legal help right away.</li>
+<li>Not sure? Dial 211. A person can sort local, state, and national programs with you.</li>
+</ol>
+<h2>Official starting points</h2>
+<ul>
+<li>New York benefits: <a href="https://www.mybenefits.ny.gov" rel="noopener" target="_blank">myBenefits.ny.gov</a> for SNAP, HEAP, Temporary Assistance, and screening.</li>
+<li>New York health coverage: <a href="https://nystateofhealth.ny.gov/individual/" rel="noopener" target="_blank">NY State of Health</a> for Medicaid, Essential Plan, and Child Health Plus. Enrollment is open all year for those programs.</li>
+<li>National benefits: <a href="https://www.usa.gov/benefits/index.html" rel="noopener" target="_blank">USA.gov benefits</a> and the <a href="https://www.usa.gov/benefit-finder/disability" rel="noopener" target="_blank">USAGov benefit finder</a>.</li>
+<li>Business: <a href="https://www.sba.gov" rel="noopener" target="_blank">U.S. Small Business Administration</a>. Most SBA help is loans through lenders, not grants to start a business.</li>
+</ul>
+<p>Sources checked December 9, 2026: NY State of Health, New York OTDA, USAGov, Social Security Administration guidance on USAGov, and SBA. Local Syracuse housing status comes from our <a href="../city-services/">city services page</a>, verified December 8, 2026.</p>
+<p><em>Free to use. No attribution required.</em></p>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p class="crisis-line">If you or someone you know is struggling, call or text <a href="tel:988"><strong>988</strong></a> (Suicide and Crisis Lifeline), free, confidential, 24/7.</p>
+<p>Views expressed here are my own and do not necessarily represent any affiliated institution. This page provides general information and does not constitute legal or financial advice. Program amounts, eligibility, and deadlines change. Confirm details with the administering office before applying.</p>
+<p><small>This page is shared under a <a href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0 1.0 Universal</a> public domain dedication: you may copy and adapt it freely, no attribution required.</small></p>
+</div></footer>
+<script>
+(function(){
+"use strict";
+function v(id){return document.getElementById(id).value;}
+function c(id){return document.getElementById(id).checked;}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+var kind=document.getElementById("kind");
+function toggle(){var b=kind.value==="business";document.getElementById("person-fields").hidden=b;document.getElementById("business-fields").hidden=!b;}
+kind.addEventListener("change",toggle);toggle();
+
+function incomeLevel(){
+  var band=parseInt(v("income"),10), size=parseInt(v("size"),10);
+  if(band===9) return "unsure";
+  var score=band - (size>=4?1:0) - (size>=6?1:0);
+  if(score<=1) return "low";
+  if(score<=2) return "mid";
+  return "higher";
+}
+function personResults(){
+  var scope=v("scope"), ny=scope!=="national", local=scope==="local";
+  var inc=incomeLevel(), low=inc==="low", mid=inc==="mid"||inc==="unsure", lowmid=low||mid;
+  var kids=c("pregnant")||c("kid5")||c("kid13")||c("teen");
+  var out=[];
+  function add(level,title,why,next,link,linkText,docs,deadline){out.push({level:level,title:title,why:why,next:next,link:link,linkText:linkText,docs:docs,deadline:deadline});}
+  if(v("insurance")==="none"||v("insurance")==="some"||lowmid||kids||c("pregnant")){
+    if(ny) add("Likely worth checking","Medicaid, Essential Plan, or Child Health Plus","New York covers many adults and almost all children at higher incomes than people expect. Kids can enroll all year.","Apply or compare plans at NY State of Health. Free enrollment help is listed there.","https://nystateofhealth.ny.gov/individual/","NY State of Health","ID, address, income proof, household members.","Medicaid, Essential Plan, and Child Health Plus: apply any time. Other plans: open enrollment or a life change.");
+    else add("Likely worth checking","Medicaid, CHIP, or Marketplace coverage","Children and lower income adults may get free or low cost coverage. Rules vary by state.","Start at USA.gov health coverage, then your state marketplace.","https://www.usa.gov/benefits/index.html","USA.gov benefits","ID, address, income proof, household members.","Medicaid and CHIP: apply any time in most states.");
+  }
+  if(lowmid) add(low?"Likely":"Possible","SNAP food benefits","Your income band may fit. Deductions for rent, utilities, child care, and medical costs can help.","Apply free. In New York use myBenefits. Elsewhere use your state SNAP office through USA.gov.",ny?"https://www.mybenefits.ny.gov":"https://www.usa.gov/benefits/index.html",ny?"myBenefits.ny.gov":"USA.gov benefits","ID, address, income, rent and utility costs.","Apply any time. Expedited help may come within 7 days if you have almost no money for food.");
+  if(c("pregnant")||c("kid5")) add(lowmid?"Likely":"Possible","WIC food and nutrition help","WIC serves pregnant people, new parents, babies, and children under 5. Working families can qualify. SNAP, Medicaid, or Essential Plan can make approval automatic in New York.","Call your local WIC clinic or dial 211. In CNY, use our WIC checker first.",local?"../wic/":"https://www.usa.gov/benefits/index.html",local?"Our WIC checker":"USA.gov benefits","ID, address, income or benefit proof, child birth record if asked.","Apply any time. Do not wait for a birthday or due date.");
+  if(lowmid&&(c("utility")||v("housing")!=="unstable")) add("Likely worth checking","HEAP and utility discounts","HEAP helps with heating and cooling. SNAP or HEAP can also unlock monthly utility discounts and phone or internet help.","In New York, Regular HEAP for 2026 to 2027 opened November 2, 2026. Emergency HEAP was scheduled to open January 4, 2027. Apply on myBenefits or call your county. Ask your utility about low income discounts.",ny?"https://www.mybenefits.ny.gov":"https://www.usa.gov/benefits/index.html",ny?"myBenefits.ny.gov":"USA.gov benefits","ID, income, utility bill, heating fuel type.","HEAP is seasonal and funds can run out. Apply early.");
+  if((c("kid5")||c("kid13")||c("childcare"))&&(v("work")==="working"||v("work")==="student"||c("student")||lowmid)) add("Possible","Child care help","New York Child Care Assistance can pay part of child care so parents can work or study. Income limits are higher than many expect.","Apply through your county social services office. In CNY, use our child care checker.",local?"../child-care/":(ny?"https://otda.ny.gov/workingfamilies/":"https://www.usa.gov/benefits/index.html"),local?"Our child care checker":"Official child care help","ID, income, work or school schedule, child care provider.","Apply any time. Waitlists and county rules vary.");
+  if(v("housing")==="rent"||v("housing")==="unstable"||low) add(v("housing")==="unstable"?"Urgent":"Possible","Housing help: public housing, vouchers, and emergency aid","Rent help is scarce and waitlists are long. Apply to more than one list. Emergency aid may help with arrears or a shutoff.","Dial 211 today if you may lose housing. In Syracuse, public housing is open and Section 8 was closed when checked December 8, 2026. Never pay for a voucher.",local?"../city-services/":"https://www.usa.gov/benefits/index.html",local?"Syracuse city services":"USA.gov housing help","ID, income, lease, rent arrears or eviction papers if any.","Waitlists open and close without much notice. Check monthly.");
+  if(v("work")==="working"||kids||lowmid) add("Possible","Tax credits and free tax prep","Earned Income, Child Tax, and Child and Dependent Care credits can be worth thousands, even if you owe no tax. Free VITA prep can claim them for you.","File a return even with low income. Use free tax prep, not a paid loan against your refund.",local?"../tax-prep/":"https://www.usa.gov/benefits/index.html",local?"Our tax help checker":"USA.gov benefits","ID, Social Security cards for filers and kids, income forms, child care receipts.","Tax season each year. You can often claim missed credits for prior years.");
+  if(c("disability")||c("senior")||v("work")==="unable"||v("work")==="retired") add("Possible","SSI, SSDI, and senior help","SSDI depends on work history and disability. SSI is for low income people who are disabled, blind, or 65 or older. You may qualify for both.","Use the Social Security questionnaire and apply online, by phone, or in person. Get free help before paying anyone.","https://www.usa.gov/social-security-disability","SSI and SSDI on USA.gov","Medical records, work history, income and bank records.","Apply as soon as you cannot work. Appeals have short deadlines.");
+  if(v("work")==="lost"||v("work")==="looking") add("Check now","Unemployment insurance","If you lost work through no fault of your own and worked enough, you may get weekly payments while you look for work.","File in the state where you worked, in the first week you are out of work. Certify every week.",ny?"https://dol.ny.gov/unemployment-insurance":"https://www.usa.gov/benefits/index.html",ny?"New York unemployment":"USA.gov benefits","ID, employer name and dates, pay records.","File right away. Waiting can cost weeks of benefits.");
+  if(c("student")||v("work")==="student"||c("teen")) add("Possible","Student aid: FAFSA, grants, and work study","FAFSA opens federal grants, work study, and loans. States and colleges use it for their own aid too. Filing is free.","File FAFSA every year. For 2026 to 2027, the federal deadline is June 30, 2027, but college and state deadlines are earlier.","https://www.usa.gov/fafsa","FAFSA on USA.gov","Tax return, income, school list, FSA ID.","File early. Some aid runs out.");
+  if(c("bill")||v("insurance")==="none") add("Possible","Hospital financial aid and medical bill help","New York hospitals must offer free or discounted care to many lower and middle income patients. Ask before you pay or borrow.","Ask the hospital for its financial assistance application in writing. In CNY, use our hospital bill checker.",local?"../hospital-bills/":"https://www.usa.gov/benefits/index.html",local?"Our hospital bill checker":"USA.gov benefits","Bill, income proof, insurance denial if any.","Ask right away. Do not ignore collection notices.");
+  if(c("denied")) add("Urgent if you got a notice","Appeals and free legal help","Denials and cuts can often be appealed for free. Benefits may continue if you appeal fast enough.","Read the deadline on your notice today. In CNY, use our appeals guide. Elsewhere dial 211 for legal aid.",local?"../appeals/":"https://www.usa.gov/benefits/index.html",local?"Our appeals guide":"USA.gov benefits","The notice, ID, proof you sent, proof of mailing.","Fair hearing and court deadlines can be days or weeks. Act now.");
+  if(c("veteran")) add("Possible","Veteran benefits","VA health care, disability pay, housing, and education benefits may apply even years after service.","Check VA eligibility and get free help from a county veteran service officer.","https://www.usa.gov/benefits/index.html","USA.gov benefits","Discharge papers, medical records, ID.","Apply any time. Some claims pay from the filing date.");
+  if(!out.length) add("Still check","Official benefit finder","Your answers did not point to one program, but rules have exceptions.","Run the official finder, or dial 211 and describe your situation.","https://www.usa.gov/benefits/index.html","USA.gov benefits","Income, household size, major bills.","Apply any time your income or household changes.");
+  return out;
+}
+function businessResults(){
+  var scope=v("scope"), ny=scope!=="national", out=[];
+  function add(level,title,why,next,link,linkText,docs,deadline){out.push({level:level,title:title,why:why,next:next,link:link,linkText:linkText,docs:docs,deadline:deadline});}
+  add("Start here","Free business counseling: SBDC and SCORE","Free counselors help with plans, loans, grants, and paperwork before you borrow or apply.","Find your local Small Business Development Center or SCORE mentor through SBA.","https://www.sba.gov","SBA.gov","Business plan or idea, last tax return if any, amount needed.","Any time.");
+  if(v("bneed")==="loan"||v("bneed")==="grow"||v("bneed")==="start") add("Possible","SBA backed loans and microloans","SBA does not usually lend directly. It backs bank loans and microloans, which can help smaller or newer businesses qualify.","Describe your need to SBA lender match, or ask your bank and a local microlender.","https://www.sba.gov","SBA loans","Tax returns, financial statements, business plan, owner ID, use of funds.","Rolling. Start before you run out of cash.");
+  if(v("bneed")==="grant"||v("btype")==="nonprofit") add("Possible, competitive","Grants: federal, state, and local","True grants are competitive and often for nonprofits, research, energy, workforce, or specific places. Be wary of anyone charging to find a grant.","Search Grants.gov for federal grants. In New York, check Empire State Development and your county. In CNY, see county grants.","https://www.grants.gov","Grants.gov","Registration, budget, project plan, financial statements, letters of support.","Each grant has its own deadline. Calendar them.");
+  if(ny) add("Possible","New York State business help","Empire State Development runs loans, tax credits, workforce, and regional programs. Rules and rounds change.","Check current ESD programs and your regional economic development council.","https://esd.ny.gov","Empire State Development","Business registration, tax ID, jobs and investment plan, financials.","Program rounds open and close. Check monthly.");
+  if(c("localbiz")||scope==="local") add("Possible","Local CNY and Onondaga County funding","County, city, and local lenders sometimes offer small grants, facade, equipment, and startup help that never makes national lists.","See our county grants page, then call the county or city economic development office and ask what is open now.","../../county-grants/","County grants and funding","Business plan, lease or site, budget, owner ID, tax returns.","Local rounds can be short. Ask now.");
+  if(c("mwbe")) add("Possible","Certification and set aside contracts","Minority, women, veteran, or disadvantaged owned firms may qualify for certification that helps win government contracts.","Get certified in New York and federally if you sell to government. Certification is free or low cost through official sites.",ny?"https://esd.ny.gov":"https://www.sba.gov",ny?"New York ESD":"SBA.gov","Ownership and control proof, tax returns, licenses, resumes.","Apply before bidding. Renew on time.");
+  if(v("bneed")==="disaster") add("Check now","Disaster loans and hardship help","After a declared disaster, SBA low interest loans may cover damage or lost income for businesses and nonprofits.","Check SBA disaster help for your county and deadline.","https://www.sba.gov","SBA disaster help","Loss records, tax returns, insurance, financial statements.","Disaster deadlines are firm. Apply early.");
+  if(v("btype")==="farm") add("Possible","Farm and food business programs","USDA and New York agriculture programs fund equipment, energy, markets, and conservation for farms and food businesses.","Check USDA rural development and New York agriculture grants with an SBDC counselor.","https://www.grants.gov","Grants.gov","Farm records, budget, site control, financials.","Seasonal rounds. Plan a year ahead.");
+  return out;
+}
+document.getElementById("checker").addEventListener("submit",function(e){
+  e.preventDefault();
+  var results=v("kind")==="business"?businessResults():personResults();
+  var html="<h2>Your estimate</h2><p>"+results.length+" programs to check. This is not a determination. Start at the top. Dial 211 if you want a person to help.</p>";
+  results.forEach(function(r){
+    html+='<article class="result"><p class="tag">'+esc(r.level)+'</p><h3>'+esc(r.title)+'</h3><p><strong>Why:</strong> '+esc(r.why)+'</p><p><strong>Next step:</strong> '+esc(r.next)+'</p><p><strong>Documents:</strong> '+esc(r.docs)+'</p><p><strong>Deadline:</strong> '+esc(r.deadline)+'</p><p><a class="btn" href="'+r.link+'" rel="noopener" target="_blank">'+esc(r.linkText)+'</a></p></article>';
+  });
+  html+='<p><button class="btn" type="button" onclick="window.print()">Print or save this list</button></p>';
+  var box=document.getElementById("results");box.innerHTML=html;box.scrollIntoView({behavior:"smooth"});
+});
+})();
+</script>
+</body>
+</html>
