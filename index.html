@@ -101,7 +101,7 @@
 
     <h2 id="contact">Contact</h2>
     <p>For officials, journalists, researchers, and organizations seeking AI evaluation or training: send a note below and I&rsquo;ll reply by email.</p>
-    <p><small>Privacy, in plain words: this form opens your email app with your message addressed to me. Nothing is sent until you press send in your email app, and nothing is stored on this website. Do not send private health or money details. This form is not for urgent or clinical matters and is not monitored for emergencies. If you need help right away, call or text <a href="tel:988">988</a>.</small></p>
+    <p><small>Privacy, in plain words: FormSubmit, a third party company, emails your message to me. If that fails, your email app opens with your message ready to send. Nothing is stored on this website. Do not send private health or money details. This form is not for urgent or clinical matters and is not monitored for emergencies. If you need help right away, call or text <a href="tel:988">988</a>.</small></p>
     <form class="contact-form" action="https://formsubmit.co/292d8a243da8f995949769a95b5c2282" method="POST">
       <label>Name
         <input type="text" name="name" required>
@@ -134,7 +134,28 @@ document.querySelectorAll('form.contact-form').forEach(function(f){
   var d=new FormData(f),lines=[];
   d.forEach(function(v,k){if(v&&k[0]!='_')lines.push(k+': '+v);});
   var subj=d.get('_subject')||'Website contact via cnyprogress';
-  window.location.href='mailto:sa81604917@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n\n'));
+  var btn=f.querySelector('button[type="submit"]');
+  var status=f.querySelector('.form-status');
+  if(!status){status=document.createElement('p');status.className='form-status';status.setAttribute('role','status');f.appendChild(status);}
+  if(btn)btn.disabled=true;
+  status.textContent='Sending...';
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+  function fallback(){
+   if(timer)clearTimeout(timer);
+   status.textContent='Direct sending did not work, so your email app will open with your message ready to send.';
+   if(btn)btn.disabled=false;
+   window.location.href='mailto:sa81604917@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n\n'));
+  }
+  fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:d,headers:{'Accept':'application/json'},signal:ctrl?ctrl.signal:undefined})
+   .then(function(r){return r.json();})
+   .then(function(j){
+    if(timer)clearTimeout(timer);
+    if(j&&(j.success==='true'||j.success===true)){status.textContent='Sent. Thank you.';f.reset();}
+    else fallback();
+    if(btn)btn.disabled=false;
+   })
+   .catch(fallback);
  });
 });
 </script>
