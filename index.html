@@ -101,7 +101,7 @@
 
     <h2 id="contact">Contact</h2>
     <p>For officials, journalists, researchers, and organizations seeking AI evaluation or training: send a note below and I&rsquo;ll reply by email.</p>
-    <p><small>Privacy, in plain words: this form uses FormSubmit, a third party company, to email your message to me. It is not stored on this website, but FormSubmit handles it on the way. Do not send private health or money details. This form is not for urgent or clinical matters and is not monitored for emergencies. If you need help right away, call or text <a href="tel:988">988</a>.</small></p>
+    <p><small>Privacy, in plain words: this form opens your email app with your message addressed to me. Nothing is sent until you press send in your email app, and nothing is stored on this website. Do not send private health or money details. This form is not for urgent or clinical matters and is not monitored for emergencies. If you need help right away, call or text <a href="tel:988">988</a>.</small></p>
     <form class="contact-form" action="https://formsubmit.co/292d8a243da8f995949769a95b5c2282" method="POST">
       <label>Name
         <input type="text" name="name" required>
@@ -127,5 +127,16 @@
       <p>Views expressed here are mine and do not necessarily represent any affiliated institution. This website provides general information and does not establish a treatment relationship or offer individual medical advice.</p>
     </div>
   <p><a href="/privacy/">Privacy</a> &middot; <a href="/accessibility/">Accessibility</a></p></footer>
+<script>
+document.querySelectorAll('form.contact-form').forEach(function(f){
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(f),lines=[];
+  d.forEach(function(v,k){if(v&&k[0]!='_')lines.push(k+': '+v);});
+  var subj=d.get('_subject')||'Website contact via cnyprogress';
+  window.location.href='mailto:sa81604917@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n\n'));
+ });
+});
+</script>
 </body>
 </html>

@@ -174,5 +174,16 @@
       <p><small>This page is shared under a <a href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0 1.0 Universal</a> public domain dedication: you may copy and adapt it freely, no attribution required.</small></p>
     </div>
   <p><a href="/privacy/">Privacy</a> &middot; <a href="/accessibility/">Accessibility</a></p></footer>
+<script>
+document.querySelectorAll('form.contact-form').forEach(function(f){
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(f),lines=[];
+  d.forEach(function(v,k){if(v&&k[0]!='_')lines.push(k+': '+v);});
+  var subj=d.get('_subject')||'Website contact via cnyprogress';
+  window.location.href='mailto:sa81604917@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n\n'));
+ });
+});
+</script>
 </body>
 </html>

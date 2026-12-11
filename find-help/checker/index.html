@@ -300,5 +300,16 @@ document.getElementById("checker").addEventListener("submit",function(e){
 });
 })();
 </script>
+<script>
+document.querySelectorAll('form.contact-form').forEach(function(f){
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(f),lines=[];
+  d.forEach(function(v,k){if(v&&k[0]!='_')lines.push(k+': '+v);});
+  var subj=d.get('_subject')||'Website contact via cnyprogress';
+  window.location.href='mailto:sa81604917@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n\n'));
+ });
+});
+</script>
 </body>
 </html>
