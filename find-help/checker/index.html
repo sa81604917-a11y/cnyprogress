@@ -53,7 +53,7 @@ fieldset{border:1px solid #999;border-radius:10px;margin:1rem 0;padding:1rem}leg
 <label>Household size
 <select id="size"><option value="">Choose one / not sure</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6 or more</option></select></label>
 <label>Household income each month, before tax. Best guess is fine.
-<select id="income"><option value="">Choose one / not sure</option><option value="0">Under $1,500</option><option value="1">$1,500 to $2,499</option><option value="2">$2,500 to $3,999</option><option value="3">$4,000 to $5,999</option><option value="4">$6,000 or more</option><option value="9">Not sure</option></select></label>
+<select id="income"><option value="">Choose one / not sure</option><option value="0">Under $1,500</option><option value="1">$1,500 to $2,499</option><option value="2">$2,500 to $3,999</option><option value="3">$4,000 to $5,999</option><option value="4">$6,000 to $6,999</option><option value="5">$7,000 to $8,999</option><option value="6">$9,000 or more</option><option value="9">Not sure</option></select></label>
 <label>Health insurance
 <select id="insurance"><option value="">Choose one / not sure</option><option value="none">None</option><option value="some">Some, but cost is a problem</option><option value="good">Good coverage</option><option value="medicare">Medicare</option></select></label>
 <label>Housing
@@ -62,26 +62,30 @@ fieldset{border:1px solid #999;border-radius:10px;margin:1rem 0;padding:1rem}leg
 <select id="work"><option value="">Choose one / not sure</option><option value="working">Working</option><option value="lost">Lost a job recently</option><option value="looking">Looking for work</option><option value="unable">Unable to work</option><option value="retired">Retired</option><option value="student">Student</option></select></label>
 </fieldset>
 <fieldset><legend>3. Check all that fit</legend>
+<h3>Safety and legal, urgent first</h3>
+<label class="check"><input type="checkbox" id="today"> Need food, shelter, or a bed today</label>
+<label class="check"><input type="checkbox" id="safety"> Not safe at home, or relationship abuse</label>
+<label class="check"><input type="checkbox" id="eviction"> Eviction, rent arrears, or landlord trouble</label>
+<label class="check"><input type="checkbox" id="denied"> Benefits denied, cut, delayed, or a legal problem</label>
+<label class="check"><input type="checkbox" id="idride"> Need state ID, bus fare help, or rides</label>
+<label class="check"><input type="checkbox" id="vote"> Register to vote, or check registration</label>
+<h3>Family</h3>
 <label class="check"><input type="checkbox" id="pregnant"> Pregnant, or a baby under 1</label>
 <label class="check"><input type="checkbox" id="kid5"> Child under 5</label>
 <label class="check"><input type="checkbox" id="kid13"> Child age 5 to 12</label>
 <label class="check"><input type="checkbox" id="teen"> Child age 13 to 18</label>
 <label class="check"><input type="checkbox" id="payscare"> I pay for child care or dependent care</label>
 <label class="check"><input type="checkbox" id="childcare"> I need child care so I can work or study</label>
+<h3>Money and bills</h3>
+<label class="check"><input type="checkbox" id="utility"> Trouble paying heat, electric, phone, or internet</label>
+<label class="check"><input type="checkbox" id="bill"> Large medical or hospital bill</label>
+<label class="check"><input type="checkbox" id="student"> Student, or planning college or career school</label>
+<h3>Health</h3>
 <label class="check"><input type="checkbox" id="disability"> Disability or serious health condition</label>
 <label class="check"><input type="checkbox" id="senior"> Age 60 or older in the household</label>
 <label class="check"><input type="checkbox" id="veteran"> Veteran or military family</label>
-<label class="check"><input type="checkbox" id="student"> Student, or planning college or career school</label>
-<label class="check"><input type="checkbox" id="bill"> Large medical or hospital bill</label>
-<label class="check"><input type="checkbox" id="denied"> Benefits denied, cut, delayed, or a legal problem</label>
-<label class="check"><input type="checkbox" id="utility"> Trouble paying heat, electric, phone, or internet</label>
 <label class="check"><input type="checkbox" id="mental"> Mental health or substance use help</label>
 <label class="check"><input type="checkbox" id="clinic"> Need a doctor, dentist, or clinic, low cost</label>
-<label class="check"><input type="checkbox" id="eviction"> Eviction, rent arrears, or landlord trouble</label>
-<label class="check"><input type="checkbox" id="today"> Need food, shelter, or a bed today</label>
-<label class="check"><input type="checkbox" id="safety"> Not safe at home, or relationship abuse</label>
-<label class="check"><input type="checkbox" id="vote"> Register to vote, or check registration</label>
-<label class="check"><input type="checkbox" id="idride"> Need state ID, bus fare help, or rides</label>
 </fieldset>
 </div>
 
@@ -101,6 +105,7 @@ fieldset{border:1px solid #999;border-radius:10px;margin:1rem 0;padding:1rem}leg
 <p><button class="btn big" type="submit">Show what I may qualify for</button></p>
 </form>
 <section id="results" aria-live="polite"></section>
+<p><button class="btn" type="button" onclick="window.print()">Copy or print my action plan</button> <small>Print or save your results after they appear above.</small></p>
 <h2 id="feedback">Feedback / suggest a service</h2>
 <p>Tell us what to fix or add. Missing programs, local services, grants, and clearer wording are welcome. Do not send sensitive health, financial, or legal details. Your checker answers are not sent. Email is optional, only if you want a reply.</p>
 <p><small>Privacy: FormSubmit, a third party company, emails your message to Sunny Aslam. If that fails, your email app opens with your message ready to send. Nothing is stored on this website.</small></p>
@@ -118,7 +123,7 @@ fieldset{border:1px solid #999;border-radius:10px;margin:1rem 0;padding:1rem}leg
 <input type="text" name="page_program" placeholder="Example: checker, SNAP, eviction">
 </label>
 <label>What is wrong, missing, or unclear?
-<textarea name="message" rows="4" required></textarea></label>
+<textarea name="message" rows="4" required placeholder="Do not send private health or money details."></textarea></label>
 <label>Email, optional
 <input type="email" name="email">
 </label>
@@ -127,7 +132,7 @@ fieldset{border:1px solid #999;border-radius:10px;margin:1rem 0;padding:1rem}leg
 <input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_url" value="https://cnyprogress.org/find-help/checker/">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-<button class="btn" type="submit">Send feedback</button>
+<p><small>Do not send private health or money details.</small></p><button class="btn" type="submit">Send feedback</button>
 </form>
 
 
@@ -247,7 +252,7 @@ function personResults(){
     }
   })();
   if(c("pregnant")||c("kid5")) add(lowmid?"Likely":"Possible","WIC food and nutrition help","WIC serves pregnant people, new parents, babies, and children under 5. Working families can qualify."+(ny?" If you already receive SNAP, Medicaid, or New York\u2019s Essential Plan, you meet WIC\u2019s income requirement. Contact a WIC clinic to finish applying.":" If you already receive SNAP or Medicaid, you may meet WIC income rules. Contact a WIC clinic to finish applying."),(co&&croute("WIC"))?"Contact "+ctext(croute("WIC"))+".":local?"Call your local WIC clinic or dial 211. In CNY, use our WIC checker first.":"Call your local WIC clinic in "+s.name+", or dial 211.",(co&&croute("WIC"))?croute("WIC").url:local?"../wic/":R.wic,(co&&croute("WIC"))?co.name+" County WIC":local?"Our WIC checker":s.name+" WIC route","ID, address, income or benefit proof, child birth record if asked.","Apply any time. Do not wait for a birthday or due date.");
-  if(lowmid&&(c("utility")||v("housing")==="rent"||v("housing")==="rentok"||v("housing")==="own")) add("Likely worth checking","HEAP and utility discounts","HEAP helps with heating and cooling. SNAP or HEAP can also unlock monthly utility discounts and phone or internet help.",ny?"In New York, Regular HEAP for 2026 to 2027 opened November 2, 2026. Emergency HEAP was scheduled to open January 4, 2027. Apply on myBenefits or call your county. Ask your utility about low income discounts.":"Dates and amounts vary in "+s.name+". Check the "+s.name+" benefits route, call 211, and ask your utility about low income discounts.",R.benefits,s.name+" benefits route","ID, income, utility bill, heating fuel type.","HEAP is seasonal and funds can run out. Apply early.",c("utility")?1:2,c("utility")?[["Call 211","tel:211"]]:[]);
+  if((lowmid||(parseInt(v("size"),10)>=4&&parseInt(v("income"),10)===4)||(parseInt(v("size"),10)>=6&&parseInt(v("income"),10)<=5))&&(c("utility")||v("housing")==="rent"||v("housing")==="rentok"||v("housing")==="own")) add("Likely worth checking","HEAP and utility discounts","HEAP helps with heating and cooling. SNAP or HEAP can also unlock monthly utility discounts and phone or internet help.",ny?"In New York, Regular HEAP for 2026 to 2027 opened November 2, 2026. Emergency HEAP was scheduled to open January 4, 2027. Apply on myBenefits or call your county. Ask your utility about low income discounts.":"Dates and amounts vary in "+s.name+". Check the "+s.name+" benefits route, call 211, and ask your utility about low income discounts.",R.benefits,s.name+" benefits route","ID, income, utility bill, heating fuel type.","HEAP is seasonal and funds can run out. Apply early.",c("utility")?1:2,c("utility")?[["Call 211","tel:211"]]:[]);
   if((c("kid5")||c("kid13")||c("childcare")||c("payscare"))&&(v("work")==="working"||v("work")==="student"||c("student")||lowmid)){var cr=croute("Child care");add("Possible","Child care help",(ny?"New York Child Care Assistance":"Child care assistance in "+s.name)+" can pay part of child care so parents can work or study. Income limits are higher than many expect."+(c("payscare")?" You already pay for care, so ask about help with that bill.":""),cr?"Apply through "+ctext(cr)+".":(co&&co.name==="Onondaga")?"Apply through Onondaga County DSS. Use our child care checker.":ny?"Apply through your county social services office or the New York child care route.":"Apply through the "+s.name+" child care route, or call 211 for local offices.",cr?cr.url:(co&&co.name==="Onondaga")?"../child-care/":R.childcare,cr?co.name+" County child care":(co&&co.name==="Onondaga")?"Our child care checker":s.name+" child care route","ID, income, work or school schedule, child care provider.","Apply any time. Waitlists and local rules vary.",2,cr&&cr.phone?[["Call "+co.name+" child care","tel:"+cr.phone.replace(/[^0-9]/g,"")]]:[]);}
   if(v("housing")==="rent"||v("housing")==="unstable"||low){var hr=croute("Housing");add(v("housing")==="unstable"?"Urgent":"Possible","Housing help: public housing, vouchers, and emergency aid","Rent help is scarce and waitlists are long. Apply to more than one list. Emergency aid may help with arrears or a shutoff.","Dial 211 today if you may lose housing."+(hr?" In "+co.name+" County: "+ctext(hr)+".":(co&&co.name==="Onondaga")?" In Syracuse, public housing is open and Section 8 was closed when checked December 8, 2026.":"")+" Never pay for a voucher.",hr?hr.url:(co&&co.name==="Onondaga")?"../city-services/":R.housing,hr?co.name+" County housing route":(co&&co.name==="Onondaga")?"Syracuse city services":s.name+" housing authorities","ID, income, lease, rent arrears or eviction papers if any.","Waitlists open and close without much notice. Check monthly.",v("housing")==="unstable"?1:2,(v("housing")==="unstable"?[["Call 211 now","tel:211"]]:[]).concat(hr&&hr.phone?[["Call housing route","tel:"+hr.phone.replace(/[^0-9]/g,"")]]:[["Search housing authorities",R.housing]]));}
   if(v("work")==="working"||kids||lowmid) add("Possible","Tax credits and free tax prep","Earned Income, Child Tax, and Child and Dependent Care credits can be worth thousands, even if you owe no tax. Free VITA prep can claim them for you.","File a return even with low income. Use free tax prep, not a paid loan against your refund.",local?"../tax-prep/":"https://www.usa.gov/benefits/index.html",local?"Our tax help checker":"USA.gov benefits","ID, Social Security cards for filers and kids, income forms, child care receipts.","Tax season each year. You can often claim missed credits for prior years.");
