@@ -438,6 +438,11 @@
     var itemized = radio("itemized") || "unsure";
     var faApplied = radio("faApplied") || "unsure";
     var billedEntered = entered("billedAmount");
+    if (!billedEntered && !entered("oweAmount") && !entered("income")) {
+      var resB = document.getElementById("results");
+      resB.innerHTML = '<div class="result-card warn"><h3>Enter at least one amount</h3><p>Add the billed amount, what you owe, or your yearly income, then check again. Blank fields cannot give a useful estimate.</p></div>';
+      resB.classList.add("show"); document.getElementById("billedAmount").focus(); return;
+    }
     var oweEntered = entered("oweAmount");
     var incomeEntered = entered("income");
     var householdEntered = entered("householdSize");
